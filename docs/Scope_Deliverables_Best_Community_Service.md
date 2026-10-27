@@ -2,7 +2,7 @@
 
 **Best Community Service Platform**  
 SE 3290: Software Project Management · Group 7 · Iowa State University  
-Version 4.0 — October 27, 2026
+Version 4.1 — October 27, 2026
 
 
 ## Deliverable 1: Project Scope Statement
@@ -11,7 +11,7 @@ Version 4.0 — October 27, 2026
 |---|---|
 | Project Title | Best Community Service Platform |
 | Prepared by / Date | Group 7 — October 27, 2026 |
-| Version | 4.0. Reorganizes the scope into 5 core services, common utilities, and package services; replaces Senior Care with general Home Care. |
+| Version | 4.1. Shuttle is a volunteer-driver ride service; adds ISU club examples. 4.0 reorganized the scope into 5 core services, common utilities, and package services; replaces Senior Care with general Home Care. |
 
 ### Project Justification
 
@@ -22,11 +22,11 @@ Best Community Service is a non-profit that supports the local community from it
 | Item | Detail |
 |---|---|
 | Wants (project description and customer notes) | Five core services — Donations, Home Care, Rooms, Classes, Shuttle — built on common off-the-shelf utilities (Calendar, List, Form, Search, Notifications), and packages that combine services such as Room & Shuttle. |
-| Needs (elaborated by our team) | Packages: Class + Shuttle, Room + Catering from a third-party vendor, Community Event + Shuttle. Home Care for anyone (yard work such as raking leaves, chores, errands) delivered by cleared volunteers. A month calendar that breaks down into week, day, and list views, filtered by service and role. Conflict-free scheduling of rooms, vehicles, volunteers, and equipment. Fees and donations by link-out to the ISU Student Organization Marketplace and ISU Foundation. ISU student orgs as volunteer partners. |
+| Needs (elaborated by our team) | Packages: Class + Shuttle, Room + Catering from a third-party vendor, Community Event + Shuttle. Home Care for anyone (yard work such as raking leaves, chores, errands) delivered by cleared volunteers. Shuttle as free rides from volunteer drivers (not a bus route). ISU student orgs such as the Asian Student Union and the Japanese Association as volunteer partners. A month calendar that breaks down into week, day, and list views, filtered by service and role. Conflict-free scheduling of rooms, vehicles, volunteers, and equipment. Fees and donations by link-out to the ISU Student Organization Marketplace and ISU Foundation. ISU student orgs as volunteer partners. |
 
 ### Service Model
 
-- **5 core services:** Rooms (with community events and add-ons for equipment and outside catering), Classes, Shuttle, Home Care, Donations.
+- **5 core services:** Rooms (with community events and add-ons for equipment and outside catering), Classes, Shuttle (volunteer drivers), Home Care, Donations.
 - **Supporting services:** Volunteering (powers Home Care, Classes, Shuttle, and events), Organizations & Partners, Reporting & Awards.
 - **Common utilities (COTS):** Calendar, List, Form, Search, Notifications — shared by every service.
 - **Packages (composite services):** Class + Shuttle; Room + Catering (third-party vendor); Community Event + Shuttle.
@@ -36,8 +36,8 @@ Best Community Service is a non-profit that supports the local community from it
 
 - **Community member:** books rooms, classes, and rides; requests home help (ISU or community account).
 - **Donor:** gives through the ISU Foundation, known or anonymous.
-- **Volunteer:** teaches, drives, does home-help jobs, staffs events.
-- **ISU org officer / adviser:** leads a partner org’s volunteering and events.
+- **Volunteer:** teaches, drives neighbors in their own car, does home-help jobs, staffs events.
+- **ISU org officer / adviser:** leads a partner org’s volunteering and events (e.g., Asian Student Union, Japanese Association).
 - **Staff:** Service Coordinators (Rooms, Classes, Shuttle, Home Care, Volunteers), Finance Manager, Program Director.
 - **Student Engagement Staff / System Administrator:** ISU oversight of org events and awards; technical operations. Appendix A–B.
 
@@ -72,7 +72,7 @@ Best Community Service is a non-profit that supports the local community from it
 
 ## Deliverable 2: Work Breakdown Structure (WBS)
 
-Level 0 is the Home Page. Services 1–5 are the five core services; 6–8 are supporting services; 9 holds the composite/package services; 10 the common utilities (COTS); 11 the platform services; 12 the legacy data migration. Following the SE 3290 guidance, 13–15 separate planning & managing, the working prototype, and system build & deployment. (WP) marks work packages. Total: **164 elements, 118 work packages**.
+Level 0 is the Home Page. Services 1–5 are the five core services; 6–8 are supporting services; 9 holds the composite/package services; 10 the common utilities (COTS); 11 the platform services; 12 the legacy data migration. Following the SE 3290 guidance, 13–15 separate planning & managing, the working prototype, and system build & deployment. (WP) marks work packages. Total: **170 elements, 122 work packages**.
 
 - **Home Page (Level 0)**
 - **1 Service 1: Rooms**
@@ -104,15 +104,15 @@ Level 0 is the Home Page. Services 1–5 are the five core services; 6–8 are s
     - 2.4.1 Instructor assignment *(WP)*
     - 2.4.2 Materials & announcements *(WP)*
 - **3 Service 3: Shuttle**
-  - 3.1 Routes & Timetable
-    - 3.1.1 Timetable *(WP)*
-    - 3.1.2 Seat reservation *(WP)*
-  - 3.2 Ride Requests
-    - 3.2.1 Ride request form *(WP)*
-    - 3.2.2 Ride tracking *(WP)*
-  - 3.3 Dispatch & Drivers
-    - 3.3.1 Driver eligibility *(WP)*
-    - 3.3.2 Dispatch board *(WP)*
+  - 3.1 Ride Requests
+    - 3.1.1 Ride request form *(WP)*
+    - 3.1.2 Ride tracking & notices *(WP)*
+  - 3.2 Volunteer Drivers
+    - 3.2.1 Driver eligibility *(WP)*
+    - 3.2.2 Driver availability & ride offers *(WP)*
+  - 3.3 Matching
+    - 3.3.1 Ride matching *(WP)*
+    - 3.3.2 Conflict-free driver schedules *(WP)*
   - 3.4 Trip Records
     - 3.4.1 Trip log *(WP)*
     - 3.4.2 Driver hours *(WP)*
@@ -167,6 +167,12 @@ Level 0 is the Home Page. Services 1–5 are the five core services; 6–8 are s
     - 8.5.1 Scorecards *(WP)*
     - 8.5.2 Nominations & judging *(WP)*
     - 8.5.3 Results & badges *(WP)*
+  - 8.6 Staff Check-in & Attendance
+    - 8.6.1 Check-in pages *(WP)*
+    - 8.6.2 Attendance pages *(WP)*
+  - 8.7 Periodic Stats Reports
+    - 8.7.1 Week / month / year report views *(WP)*
+    - 8.7.2 Scheduled report delivery *(WP)*
 - **9 Composite / Package Services**
   - 9.1 Class + Shuttle *(WP)*
   - 9.2 Room + Catering (third-party vendor) *(WP)*
@@ -276,25 +282,25 @@ The scope baseline is the approved Scope Statement (Deliverable 1), the WBS (Del
 | 2.4 | Instructors | Volunteer instructors. | Every class has a cleared instructor. | classes app | 6 |
 | 2.4.1 | Instructor assignment (WP) | Assign volunteers with instructor clearance. | Uncleared volunteers cannot be assigned. | classes/instructors.py | 6.2.2 |
 | 2.4.2 | Materials & announcements (WP) | Visible to enrolled students only. | Access restricted. | features/classes/ClassPage | 11.8 |
-| 3 | Shuttle | Scheduled shuttle routes and door-to-door rides, including event and class shuttles. | Riders book seats or rides; every trip has a cleared driver. | transport app, features/shuttle | 6, 10 |
-| 3.1 | Routes & Timetable | Scheduled routes. | Timetable public; seats bookable. | transport/shuttles.py | 11.7 |
-| 3.1.1 | Timetable (WP) | Routes, stops, and times shown in List and Calendar views. | Next departures correct. | reuses 10.1, 10.2 | 10.1, 10.2 |
-| 3.1.2 | Seat reservation (WP) | Reserve a seat on a run. | Never exceeds capacity. | POST /api/v1/shuttles/{id}/reserve/ | 10.3 |
-| 3.2 | Ride Requests | On-demand rides. | Tracked from request to completion. | transport/rides.py | 10.3 |
-| 3.2.1 | Ride request form (WP) | Pickup, drop-off, time, return trip, mobility needs. | Mobility needs visible to dispatch. | reuses 10.3 | 10.3 |
-| 3.2.2 | Ride tracking (WP) | Status changes with notifications. | Rider notified at each change. | reuses 10.5 | 10.5 |
-| 3.3 | Dispatch & Drivers | Assign cleared drivers and vehicles. | No double-booking. | features/shuttle/Dispatch | 3.2 |
-| 3.3.1 | Driver eligibility (WP) | License, insurance, background check. | Expired clearances block assignment. | transport/drivers.py | 6.2.2 |
-| 3.3.2 | Dispatch board (WP) | Assign driver and vehicle; overlap blocked by exclusion constraint. | Double-booking rejected by the database. | transport/dispatch.py | 3.3.1, 11.11 |
-| 3.4 | Trip Records | Trip log and driver hours. | Every trip closed with outcome. | transport/trips.py | 3.3 |
-| 3.4.1 | Trip log (WP) | Times, miles, no-shows. | Feeds shuttle dashboard. | transport/trips.py | 3.3.2 |
-| 3.4.2 | Driver hours (WP) | Completed trips add volunteer hours. | Hours appear after verification. | transport/trips.py | 6.3.1 |
+| 3 | Shuttle | Free rides given by volunteer drivers in their own vehicles — to classes, appointments, errands, and events. Not a fixed bus route. | Riders request rides; every ride is matched to a cleared volunteer driver. | rides app, features/shuttle | 6, 10 |
+| 3.1 | Ride Requests | Riders ask for a ride. | Tracked from request to drop-off. | rides/requests.py | 10.3 |
+| 3.1.1 | Ride request form (WP) | Pickup, drop-off, date and time, return trip, mobility needs (e.g., wheelchair-friendly vehicle), companion; can be requested for someone else. | Required fields validated; needs visible to drivers. | reuses 10.3 | 10.3 |
+| 3.1.2 | Ride tracking & notices (WP) | Status (Requested, Matched, On the way, Completed, Cancelled) with notifications to rider and driver. | Rider notified at each change. | reuses 10.5 | 10.5 |
+| 3.2 | Volunteer Drivers | Neighbors who sign up to drive. | Only cleared drivers can take rides. | rides/drivers.py | 6.2 |
+| 3.2.1 | Driver eligibility (WP) | Valid license, insurance, background check, and vehicle details (seats, wheelchair-friendly). | Expired clearances block new rides. | rides/drivers.py | 6.2.2 |
+| 3.2.2 | Driver availability & ride offers (WP) | Drivers post available hours on the shared Calendar and can claim open ride requests that fit. | Claimed rides appear on the driver’s calendar. | reuses 10.1 | 10.1, 3.2.1 |
+| 3.3 | Matching | Pair rides with drivers. | Every accepted ride has one driver. | rides/matching.py | 3.1, 3.2 |
+| 3.3.1 | Ride matching (WP) | Suggest drivers by time, area, and vehicle needs; the Shuttle Coordinator can assign or reassign. | Unmatched rides flagged 24 hours ahead. | features/shuttle/Matching | 3.2.2 |
+| 3.3.2 | Conflict-free driver schedules (WP) | A driver cannot be booked for overlapping rides (exclusion constraint). | Double-booking rejected by the database. | rides/schedule.py | 3.3.1, 11.11 |
+| 3.4 | Trip Records | Trip log and driver hours. | Every ride closed with outcome. | rides/trips.py | 3.3 |
+| 3.4.1 | Trip log (WP) | Pickup and drop-off times, no-shows, notes. | Feeds the Shuttle dashboard. | rides/trips.py | 3.3.2 |
+| 3.4.2 | Driver hours (WP) | Completed rides add volunteer hours for the driver. | Hours appear after verification. | rides/trips.py | 6.3.1 |
 | 4 | Home Care | General help at home for anyone who needs it — yard work like raking leaves, light chores, errands, and friendly visits — delivered mostly by volunteers. | Home help is requested, matched, completed, and logged safely. | homecare app, features/homecare | 6, 10 |
 | 4.1 | Home Help Requests | Request and review. | Every request reviewed by the Home Care Coordinator. | homecare/requests.py | 10.3 |
 | 4.1.1 | Request form (WP) | Task type (yard work, chores, errands, visits), address, preferred dates, access notes; can be submitted for someone else. | Consent captured; required fields validated. | reuses 10.3 | 10.3 |
 | 4.1.2 | Review & scheduling (WP) | Coordinator accepts, schedules, or refers out; one-off jobs or recurring help. | Decision recorded with reason. | homecare/review.py | 4.1.1 |
 | 4.2 | Volunteer Matching | Match tasks to volunteers. | Only cleared volunteers matched for in-home tasks. | homecare/matching.py | 6.2 |
-| 4.2.1 | Task matching & group jobs (WP) | Match by skill and availability; group jobs such as leaf-raking days for ISU orgs. | Group sign-ups fill the job without overbooking. | homecare/jobs.py | 6.1.2, 11.11 |
+| 4.2.1 | Task matching & group jobs (WP) | Match by skill and availability; group jobs such as a leaf-raking day staffed by an ISU org (e.g., the Asian Student Union). | Group sign-ups fill the job without overbooking. | homecare/jobs.py | 6.1.2, 11.11 |
 | 4.2.2 | In-home clearance (WP) | Tasks inside a home require a background check; outdoor yard work requires orientation only. | Clearance rules enforced server-side. | homecare/rules.py | 6.2.2 |
 | 4.3 | Job Management | Deliver and record jobs. | Every job closed as done or missed. | homecare/jobs.py | 4.2 |
 | 4.3.1 | Check-in/out & notes (WP) | Volunteer checks in and out; short job notes. | Notes visible to the coordinator and requester only. | features/homecare/Job | 4.2.1 |
@@ -326,11 +332,11 @@ The scope baseline is the approved Scope Statement (Deliverable 1), the WBS (Del
 | 6.3.1 | Hours logging (WP) | From shift, trip, and job check-in/out. | Edits audited. | volunteers/hours.py | 6.1.2 |
 | 6.3.2 | Hours verification (WP) | Coordinator verifies; org adviser co-verifies org hours. | Unverified hours excluded from scorecards. | features/volunteer/HoursReview | 6.3.1, 7.3 |
 | 6.4 | Service Transcript (WP) | Downloadable verified hours. | PDF matches verified hours. | features/volunteer/Transcript | 6.3.2 |
-| 7 | Organizations & Partners (supporting) | ISU student orgs and community partners that volunteer and co-host. | Org roles and recognition follow ISU rules. | orgs app | 11.1, 11.2 |
+| 7 | Organizations & Partners (supporting) | ISU student orgs (examples: Asian Student Union, Japanese Association) and community partners that volunteer and co-host. | Org roles and recognition follow ISU rules. | orgs app | 11.1, 11.2 |
 | 7.1 | Partner Directory & Profiles (WP) | Public directory with services supported and badges. | Only Active orgs listed. | features/orgs/Directory | 10.2 |
 | 7.2 | Recognition & Renewal (WP) | ISU tier and renewal checklist (5+ members, President, Treasurer, eligible adviser). | Inactive orgs cannot host public events or enter awards. | orgs/recognition.py | 7.3 |
 | 7.3 | Roster & Roles (WP) | Officers and adviser, org-scoped and time-bound. | One President and one Treasurer at a time. | orgs/roles.py | 11.2 |
-| 7.4 | Service Commitments (WP) | An org adopts a recurring service (e.g., monthly leaf-raking day). | Commitment shifts appear on the board. | orgs/commitments.py | 6.1 |
+| 7.4 | Service Commitments (WP) | An org adopts a recurring service — e.g., the Asian Student Union runs a monthly leaf-raking day; the Japanese Association teaches a Japanese language and culture class. | Commitment shifts appear on the board. | orgs/commitments.py | 6.1 |
 | 8 | Reporting, Impact & Awards (supporting) | Dashboards, impact, finances, and partner awards. | Numbers reconcile with source records. | analytics, awards apps | 1–7 |
 | 8.1 | Service Dashboards (WP) | Per-core-service metrics. | Coordinators see their service; Director sees all. | features/stats | 1–5 |
 | 8.2 | Volunteer & Org Impact (WP) | Verified hours and people served. | Matches verified hours. | analytics/impact.py | 6.3.2 |
@@ -340,13 +346,19 @@ The scope baseline is the approved Scope Statement (Deliverable 1), the WBS (Del
 | 8.5.1 | Scorecards (WP) | Frozen at the cycle deadline. | Frozen scorecards do not change. | awards/scorecard.py | 8.2 |
 | 8.5.2 | Nominations & judging (WP) | President nominates, adviser verifies, committee judges with recusal. | Recused judges cannot see the nomination. | awards/judging.py | 8.5.1, 7.3 |
 | 8.5.3 | Results & badges (WP) | Winners published; badges on partner profiles. | Badges link to the award. | features/awards | 8.5.2 |
+| 8.6 | Staff Check-in & Attendance | Admin screens for checking people in and reviewing attendance for events, class sessions, volunteer shifts, rides, and home-care jobs. | Every occurrence has a check-in page and an attendance record. | features/staff/attendance | 1.3.3, 9.6 |
+| 8.6.1 | Check-in pages (WP) | Staff console and kiosk per occurrence: look up by ISU card, NetID, QR, or name; walk-ins and guests; live headcount against capacity. | Check-in confirmed in under 1 second; duplicates blocked. | features/staff/CheckIn | 1.3.3, 10.2 |
+| 8.6.2 | Attendance pages (WP) | Per-occurrence attendance lists (present, late, no-show), corrections with a reason, no-show follow-up, CSV/PDF export. | Corrections audited; totals match check-ins. | features/staff/Attendance | 8.6.1, 11.3 |
+| 8.7 | Periodic Stats Reports | Weekly, monthly, and yearly reports per core service and organization-wide. | Report numbers match source records. | analytics/reports.py, features/staff/Reports | 8.1, 8.6 |
+| 8.7.1 | Week / month / year report views (WP) | Attendance, bookings, rides, home-care jobs, enrollments, volunteer hours, fees and gifts; switch period, compare with the previous period, filter by service, org, or role. | Period totals reconcile with daily records. | features/staff/Reports | 8.6.2, 10.2 |
+| 8.7.2 | Scheduled report delivery (WP) | Weekly, monthly, and yearly PDF/CSV reports emailed to the Program Director and coordinators; role-filtered. | Reports arrive on schedule with only permitted data. | analytics/tasks.py | 8.7.1, 10.5, 11.5 |
 | 9 | Composite / Package Services | Packages combine core services in one request; plus cross-service hubs. | Each package and hub passes an end-to-end test. | packages app, features/packages | 1–5, 10 |
-| 9.1 | Class + Shuttle (WP) | Enroll in a class and book a shuttle ride there and back. | One request creates a linked enrollment and ride(s). | packages/class_shuttle.py | 2.2, 3.1, 3.2 |
+| 9.1 | Class + Shuttle (WP) | Enroll in a class and request a volunteer ride there and back. | One request creates a linked enrollment and ride(s). | packages/class_shuttle.py | 2.2, 3.1, 3.2 |
 | 9.2 | Room + Catering (third-party vendor) (WP) | Book a room, then choose an approved outside caterer for that booking. | Booking and vendor request linked; vendor paid directly. | packages/room_catering.py | 1.2, 1.4.2 |
-| 9.3 | Community Event + Shuttle (WP) | Register for an event and add rides for yourself or guests. | Registration and rides linked; event shuttle capacity respected. | packages/event_shuttle.py | 1.3.3, 3.1 |
+| 9.3 | Community Event + Shuttle (WP) | Register for an event and request volunteer rides for yourself or guests. | Registration and rides linked; rides matched to volunteer drivers. | packages/event_shuttle.py | 1.3.3, 3.1 |
 | 9.4 | Service Request Hub (WP) | Track every request and package in one place. | All request types visible with status. | features/requests | 1–5 |
 | 9.5 | Personal Dashboard (WP) | My requests, bookings, shifts, hours, gifts, and my calendar. | Each role sees the right widgets. | features/home/Dashboard | 9.4, 10.1 |
-| 9.6 | Staff Portal & Role-based Views (WP) | Role switcher; coordinator, Finance, Director, Student Engagement, Org Officer, Adviser, and System Admin views, each with a role-filtered calendar. | Each view shows only permitted data (Appendix B). | features/staff | 11.2, 10.1 |
+| 9.6 | Staff Portal & Role-based Views (WP) | Role switcher; coordinator, Finance, Director, Student Engagement, Org Officer, Adviser, and System Admin views, each with a role-filtered calendar, check-in and attendance pages (8.6), and period reports (8.7). | Each view shows only permitted data (Appendix B). | features/staff | 11.2, 10.1 |
 | 10 | Common Utilities (COTS) | Reusable commercial off-the-shelf style components used by every service. | Every service uses these instead of custom copies. | features/shared | 11 |
 | 10.1 | Calendar | Central calendar — the platform’s main way to see what is happening. | One calendar engine for all services and roles. | features/shared/calendar | 11.11 |
 | 10.1.1 | Month view (WP) | Month grid with color-coded service chips, legend, today marker, and service filters. | Every booking, class, ride, job, and event appears on the right day. | CalendarMonth | 11.11 |
@@ -399,7 +411,7 @@ The scope baseline is the approved Scope Statement (Deliverable 1), the WBS (Del
 | 14.1.1 | Home, services, and login (WP) | Home with search, 5 cores, packages, month calendar; services list; login. | Matches wireframe. | Figma | 13.3.1 |
 | 14.1.2 | Core service screens (WP) | Rooms, Classes, Shuttle, Home Care, Donations with request forms. | All 5 request flows clickable. | Figma | 13.3.1 |
 | 14.1.3 | Packages and calendar screens (WP) | Package flows and month/week/day/list calendar. | Each package flow clickable. | Figma | 13.3.1 |
-| 14.1.4 | Dashboard and role views (WP) | Personal dashboard and role-based views (supporting). | Role switcher works. | Figma | 13.3.1 |
+| 14.1.4 | Dashboard and role views (WP) | Personal dashboard and role-based views, including staff check-in, attendance, and weekly/monthly/yearly report screens (supporting). | Role switcher works. | Figma | 13.3.1 |
 | 14.2 | Validation & iteration (WP) | Review and refine. | Feedback addressed. | review notes | 14.1 |
 | 14.3 | Submission package (WP) | HTML source and screenshots. | Submitted on time. | source, screenshots | 14.2 |
 | 15 | System Build, Testing & Deployment | Building and deploying the complete system. | System deployed and accepted. | — | 1–12 |
@@ -464,7 +476,7 @@ Events are hosted in rooms. Student-org events follow ISU Event Authorization; s
 | 3 | Adviser Review | Adviser | Student-org events with a risk flag. |
 | 4 | Student Engagement / Director Review | Reviewer | ISU reference recorded; catering vendor must be approved when food is served. |
 | 5 | Approved / Changes / Denied | Reviewer | Approval blocked while checklist items are open. |
-| 6 | Published | System | Appears on the community calendar; registration and event shuttle open. |
+| 6 | Published | System | Appears on the community calendar; registration and volunteer ride requests open. |
 
 ### Appendix D: Payments & Donations
 

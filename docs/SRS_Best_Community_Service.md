@@ -2,18 +2,18 @@
 
 **Best Community Service Platform**  
 SE 3290: Software Project Management · Group 7 · Iowa State University  
-Version 3.0 (Draft) — October 27, 2026
+Version 3.1 (Draft) — October 27, 2026
 
 
 ## 1. Introduction
 
 ### 1.1 Purpose
 
-This document specifies the requirements of the Best Community Service Platform, reorganized around five core services, common utilities, and package services (Scope Deliverables v4.0, WBS 13.2).
+This document specifies the requirements of the Best Community Service Platform, reorganized around five core services, common utilities, and package services (Scope Deliverables v4.1, WBS 13.2).
 
 ### 1.2 Scope
 
-An interactive website for Best Community Service, a non-profit that supports the local community from its own building. Five core services — Rooms, Classes, Shuttle, Home Care, Donations — share common utilities (Calendar, List, Form, Search, Notifications) and combine into packages. Volunteers, including ISU student organizations, power Home Care, Classes, Shuttle, and events. Fees and donations link out to the ISU Student Organization Marketplace and ISU Foundation. Map/Location is backlog.
+An interactive website for Best Community Service, a non-profit that supports the local community from its own building. Five core services — Rooms, Classes, Shuttle, Home Care, Donations — share common utilities (Calendar, List, Form, Search, Notifications) and combine into packages. Volunteers, including ISU student organizations such as the Asian Student Union and the Japanese Association, power Home Care, Classes, Shuttle, and events. Fees and donations link out to the ISU Student Organization Marketplace and ISU Foundation. Map/Location is backlog.
 
 ### 1.3 Definitions
 
@@ -34,12 +34,12 @@ An interactive website for Best Community Service, a non-profit that supports th
 |---|---|---|
 | 1 | Rooms (core) | Room and hall rental; community events hosted in rooms; equipment and third-party catering add-ons. |
 | 2 | Classes (core) | Spanish, arts and crafts, and painting classes taught by volunteers. |
-| 3 | Shuttle (core) | Scheduled routes and door-to-door rides, including class and event shuttles. |
+| 3 | Shuttle (core) | Free rides given by volunteer drivers — to classes, appointments, errands, and events. |
 | 4 | Home Care (core) | Volunteer help at home: yard work like raking leaves, chores, errands, visits. |
 | 5 | Donations (core) | ISU Foundation giving, FundISU campaigns, in-kind gifts, sponsorships. |
 | 6 | Volunteering (supporting) | The volunteer workforce behind Home Care, Classes, Shuttle, and events. |
-| 7 | Organizations & Partners (supporting) | ISU student orgs and community partners. |
-| 8 | Reporting, Impact & Awards (supporting) | Dashboards, impact, finances, Community Impact Award. |
+| 7 | Organizations & Partners (supporting) | ISU student orgs (e.g., Asian Student Union, Japanese Association) and community partners. |
+| 8 | Reporting, Impact & Awards (supporting) | Dashboards; staff check-in and attendance pages; weekly/monthly/yearly reports; impact, finances, Community Impact Award. |
 | 9 | Packages (composite) | Class + Shuttle; Room + Catering (third-party vendor); Community Event + Shuttle; request hub; staff role views. |
 | 10 | Common utilities (COTS) | Calendar (month → week/day/list), List, Form, Search, Notifications. |
 | 11 | Platform services | SSO, permissions, audit, API, jobs, payment link-out, scheduling engine. |
@@ -60,11 +60,11 @@ An interactive website for Best Community Service, a non-profit that supports th
 
 - Best Community Service is a recognized ISU campus organization (OI-1).
 - Shuttle and Home Care are free; Rooms and some Classes charge fees; catering is paid to vendors directly.
-- User roles and permissions follow Scope Deliverables v4.0, Appendices A–B.
+- User roles and permissions follow Scope Deliverables v4.1, Appendices A–B.
 
 ## 3. Specific Requirements
 
-68 functional requirements (63 Must), each traced to Scope Deliverables v4.0.
+72 functional requirements (66 Must), each traced to Scope Deliverables v4.1.
 
 #### 1. Rooms
 
@@ -98,13 +98,13 @@ An interactive website for Best Community Service, a non-profit that supports th
 
 | ID | Requirement | Priority | WBS |
 |---|---|---|---|
-| FR-3.1 | The system shall show shuttle routes, stops, and times in list and calendar views. | Must | 3.1.1 |
-| FR-3.2 | Members shall reserve shuttle seats without exceeding vehicle capacity. | Must | 3.1.2 |
-| FR-3.3 | Members shall request door-to-door rides with pickup, drop-off, time, return trip, and mobility needs. | Must | 3.2.1 |
-| FR-3.4 | Riders shall be notified at each ride status change. | Must | 3.2.2 |
-| FR-3.5 | Only drivers with a current license, insurance, and background-check clearance shall be assignable. | Must | 3.3.1 |
-| FR-3.6 | The Shuttle Coordinator shall assign drivers and vehicles; the database shall reject overlapping assignments. | Must | 3.3.2 |
-| FR-3.7 | Drivers shall close each trip with outcome; completed trips add pending volunteer hours. | Must | 3.4.1–3.4.2 |
+| FR-3.1 | Members shall request rides with pickup, drop-off, date and time, return trip, mobility needs, and companion, for themselves or someone else. | Must | 3.1.1 |
+| FR-3.2 | Riders and drivers shall be notified at each ride status change (Requested, Matched, On the way, Completed, Cancelled). | Must | 3.1.2 |
+| FR-3.3 | Only volunteers with a valid license, insurance, background check, and registered vehicle shall be able to drive. | Must | 3.2.1 |
+| FR-3.4 | Volunteer drivers shall post their available hours on the shared Calendar and claim open ride requests that fit. | Must | 3.2.2 |
+| FR-3.5 | The system shall suggest drivers by time, area, and vehicle needs; the Shuttle Coordinator can assign or reassign; unmatched rides are flagged 24 hours ahead. | Must | 3.3.1 |
+| FR-3.6 | The database shall reject overlapping rides for the same driver. | Must | 3.3.2 |
+| FR-3.7 | Drivers shall close each ride with outcome; completed rides add pending volunteer hours. | Must | 3.4.1–3.4.2 |
 
 #### 4. Home Care
 
@@ -112,7 +112,7 @@ An interactive website for Best Community Service, a non-profit that supports th
 |---|---|---|---|
 | FR-4.1 | Anyone (or someone on their behalf) shall request home help by task type — yard work such as raking leaves, light chores, errands, or friendly visits — with address, dates, and access notes. | Must | 4.1.1 |
 | FR-4.2 | The Home Care Coordinator shall accept, schedule (one-off or recurring), or refer out each request with a recorded reason. | Must | 4.1.2 |
-| FR-4.3 | The system shall match jobs to volunteers by skill and availability and support group jobs (e.g., a leaf-raking day) filled by ISU org sign-ups. | Must | 4.2.1 |
+| FR-4.3 | The system shall match jobs to volunteers by skill and availability and support group jobs (e.g., a leaf-raking day) filled by ISU org sign-ups such as the Asian Student Union. | Must | 4.2.1 |
 | FR-4.4 | Tasks inside a home shall require a background check; outdoor yard work shall require orientation only; rules enforced server-side. | Must | 4.2.2 |
 | FR-4.5 | Volunteers shall check in and out of each job and leave short notes. | Must | 4.3.1 |
 | FR-4.6 | The system shall alert the coordinator when a job is not checked in within 15 minutes of its start. | Must | 4.3.2 |
@@ -144,7 +144,7 @@ An interactive website for Best Community Service, a non-profit that supports th
 |---|---|---|---|
 | FR-7.1 | The system shall show a directory of Active partner orgs; Student Engagement sets tier and renewal status. | Must | 7.1–7.2 |
 | FR-7.2 | Presidents shall assign officers; the database allows one President and one Treasurer at a time. | Must | 7.3 |
-| FR-7.3 | Orgs should adopt recurring services (e.g., a monthly leaf-raking day) that create shifts automatically. | Should | 7.4 |
+| FR-7.3 | Orgs should adopt recurring services that create shifts automatically — e.g., the Asian Student Union’s monthly leaf-raking day or a Japanese Association culture class. | Should | 7.4 |
 
 #### 8. Reporting, Impact & Awards (supporting)
 
@@ -153,15 +153,19 @@ An interactive website for Best Community Service, a non-profit that supports th
 | FR-8.1 | Each coordinator shall see a dashboard for their core service; the Program Director sees all. | Must | 8.1 |
 | FR-8.2 | The system shall report verified hours, people served, fees, and gifts, reconciled to references; exports are role-filtered and audited. | Must | 8.2–8.4 |
 | FR-8.3 | The system shall run award cycles from frozen scorecards to published winners with automatic judge recusal. | Must | 8.5 |
+| FR-8.4 | Staff shall have a check-in page for every event, class session, volunteer shift, ride, and home-care job, with lookup by ISU card, NetID, QR, or name, walk-ins, guests, and a live headcount. | Must | 8.6.1 |
+| FR-8.5 | Staff shall review and correct attendance per occurrence (present, late, no-show); corrections require a reason and are audited; lists export to CSV/PDF. | Must | 8.6.2 |
+| FR-8.6 | Staff shall view weekly, monthly, and yearly reports per service and organization-wide, compare with the previous period, and filter by service, org, or role. | Must | 8.7.1 |
+| FR-8.7 | The system should email scheduled weekly, monthly, and yearly reports to the Program Director and coordinators, filtered to each role. | Should | 8.7.2 |
 
 #### 9. Packages (composite services)
 
 | ID | Requirement | Priority | WBS |
 |---|---|---|---|
-| FR-9.1 | Class + Shuttle: one request shall create an enrollment and linked shuttle ride(s) to and from the class. | Must | 9.1 |
+| FR-9.1 | Class + Shuttle: one request shall create an enrollment and linked volunteer ride request(s) to and from the class. | Must | 9.1 |
 | FR-9.2 | Room + Catering: one request shall create a room booking and a linked request to an approved third-party caterer. | Must | 9.2 |
-| FR-9.3 | Community Event + Shuttle: one request shall register the member (and guests) and add event shuttle rides within capacity. | Must | 9.3 |
-| FR-9.4 | If any part of a package fails (e.g., no shuttle seats), the member shall be told before confirming and may keep the rest. | Must | 9.1–9.3 |
+| FR-9.3 | Community Event + Shuttle: one request shall register the member (and guests) and request volunteer rides, matched to drivers who signed up for the event. | Must | 9.3 |
+| FR-9.4 | If any part of a package fails (e.g., no volunteer driver available), the member shall be told before confirming and may keep the rest. | Must | 9.1–9.3 |
 | FR-9.5 | Members shall track every request and package in one Service Request Hub and a personal dashboard. | Must | 9.4–9.5 |
 | FR-9.6 | Staff shall switch between role-based views; each shows only permitted data and a role-filtered calendar. | Must | 9.6 |
 
@@ -203,7 +207,7 @@ An interactive website for Best Community Service, a non-profit that supports th
 | NFR-3 | Availability | 99.5% uptime; daily backups (RPO ≤ 24 h, RTO ≤ 4 h); missed-job alerts keep running during deploys. |
 | NFR-4 | Security | HTTPS (TLS 1.2+); OWASP ASVS Level 2; rate limiting; scanning in GitLab CI. |
 | NFR-5 | Privacy | Home-help addresses and clearance documents restricted and audited; FERPA for student data; anonymous donors never exposed. |
-| NFR-6 | Safety | No uncleared volunteer can be assigned to driving, teaching, or in-home tasks. |
+| NFR-6 | Safety | No uncleared volunteer can drive riders, teach, or do in-home tasks. |
 | NFR-7 | Payments | No card data stored or processed; payments happen on Marketplace, Foundation, or vendor pages. |
 | NFR-8 | Accessibility | WCAG 2.1 AA, including the calendar (keyboard navigation between days, screen-reader day summaries). |
 | NFR-9 | Brand | Cardinal with white text; gold as non-text accent only, never next to black; no pink tints. |

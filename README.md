@@ -3,19 +3,21 @@
 SE 3290 Group 7. A community services website organized around:
 
 - **5 core services:** Rooms (with community events and equipment / third-party catering add-ons),
-  Classes, Shuttle, Home Care (volunteer yard work, chores, errands), and Donations.
+  Classes, Shuttle (free rides from volunteer drivers), Home Care (volunteer yard work, chores, errands),
+  and Donations.
 - **Common utilities (COTS):** Calendar (month view that breaks down into week, day, and list),
   List, Form, Search, Notifications.
 - **Packages:** Class + Shuttle, Room + Catering (third-party vendor), Community Event + Shuttle.
-- **Supporting services:** volunteering (ISU student organizations as partners), reporting, and awards.
+- **Supporting services:** volunteering (ISU student organizations such as the Asian Student Union and
+  the Japanese Association as partners), reporting, and awards.
   Fees and donations link out to the ISU Student Organization Marketplace and the ISU Foundation.
 
 ## Documentation
 
 | Document | Formats |
 |---|---|
-| Scope Deliverables v4.0 (Scope Statement, WBS, WBS Dictionary, Appendices A–D) | [Markdown](docs/Scope_Deliverables_Best_Community_Service.md) · [PDF](docs/Scope_Deliverables_Best_Community_Service.pdf) · [Word](docs/Scope_Deliverables_Best_Community_Service.docx) |
-| Software Requirements Specification v3.0 | [Markdown](docs/SRS_Best_Community_Service.md) · [PDF](docs/SRS_Best_Community_Service.pdf) · [Word](docs/SRS_Best_Community_Service.docx) |
+| Scope Deliverables v4.1 (Scope Statement, WBS, WBS Dictionary, Appendices A–D) | [Markdown](docs/Scope_Deliverables_Best_Community_Service.md) · [PDF](docs/Scope_Deliverables_Best_Community_Service.pdf) · [Word](docs/Scope_Deliverables_Best_Community_Service.docx) |
+| Software Requirements Specification v3.1 | [Markdown](docs/SRS_Best_Community_Service.md) · [PDF](docs/SRS_Best_Community_Service.pdf) · [Word](docs/SRS_Best_Community_Service.docx) |
 
 Earlier versions (the ISU org events platform) are in [`docs/archive/`](docs/archive/).
 
