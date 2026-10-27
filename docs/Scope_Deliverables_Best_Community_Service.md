@@ -1,0 +1,480 @@
+# Scope Management Deliverables
+
+**Best Community Service Platform**  
+SE 3290: Software Project Management · Group 7 · Iowa State University  
+Version 4.0 — October 27, 2026
+
+
+## Deliverable 1: Project Scope Statement
+
+| Item | Detail |
+|---|---|
+| Project Title | Best Community Service Platform |
+| Prepared by / Date | Group 7 — October 27, 2026 |
+| Version | 4.0. Reorganizes the scope into 5 core services, common utilities, and package services; replaces Senior Care with general Home Care. |
+
+### Project Justification
+
+Best Community Service is a non-profit that supports the local community from its own building with paid staff, volunteers, small fees, and donations. People cannot find or book its services online, and services that naturally go together — a class and a ride to it, a room and catering for it — are arranged separately. This project builds an interactive website organized around five core services that can be combined into packages, with one shared calendar showing everything that happens.
+
+### Customer Wants vs. Needs
+
+| Item | Detail |
+|---|---|
+| Wants (project description and customer notes) | Five core services — Donations, Home Care, Rooms, Classes, Shuttle — built on common off-the-shelf utilities (Calendar, List, Form, Search, Notifications), and packages that combine services such as Room & Shuttle. |
+| Needs (elaborated by our team) | Packages: Class + Shuttle, Room + Catering from a third-party vendor, Community Event + Shuttle. Home Care for anyone (yard work such as raking leaves, chores, errands) delivered by cleared volunteers. A month calendar that breaks down into week, day, and list views, filtered by service and role. Conflict-free scheduling of rooms, vehicles, volunteers, and equipment. Fees and donations by link-out to the ISU Student Organization Marketplace and ISU Foundation. ISU student orgs as volunteer partners. |
+
+### Service Model
+
+- **5 core services:** Rooms (with community events and add-ons for equipment and outside catering), Classes, Shuttle, Home Care, Donations.
+- **Supporting services:** Volunteering (powers Home Care, Classes, Shuttle, and events), Organizations & Partners, Reporting & Awards.
+- **Common utilities (COTS):** Calendar, List, Form, Search, Notifications — shared by every service.
+- **Packages (composite services):** Class + Shuttle; Room + Catering (third-party vendor); Community Event + Shuttle.
+- **Payments:** Link-out only: ISU Student Organization Marketplace for fees; ISU Foundation for donations; no card data stored.
+
+### User Roles (Personas)
+
+- **Community member:** books rooms, classes, and rides; requests home help (ISU or community account).
+- **Donor:** gives through the ISU Foundation, known or anonymous.
+- **Volunteer:** teaches, drives, does home-help jobs, staffs events.
+- **ISU org officer / adviser:** leads a partner org’s volunteering and events.
+- **Staff:** Service Coordinators (Rooms, Classes, Shuttle, Home Care, Volunteers), Finance Manager, Program Director.
+- **Student Engagement Staff / System Administrator:** ISU oversight of org events and awards; technical operations. Appendix A–B.
+
+### In Scope
+
+- WBS 1–11: core, supporting, package services, common utilities, platform services, including staff functions for the full system.
+- Migration of legacy Makerspace Tracker events data (12).
+- **Planning & managing:** SRS, design document, PM plan (13).
+- **Working prototype:** Figma user-side screens (14).
+- **Building & deploying:** client, server, database, hosting, CI/CD, testing, training (15).
+
+### Out of Scope / Backlog
+
+- Map / location utility (backlog for a later release).
+- In-house catering kitchen operations (catering is provided by approved third-party vendors).
+- Medical care; payroll and HR; storing or processing card data; native mobile apps.
+- Back-office screens and backend data in the graded prototype.
+
+### Acceptance Criteria
+
+- Every work package meets its acceptance criteria.
+- Each core service and each package passes an end-to-end test.
+- Every booking, class, ride, job, and event appears correctly on the month, week, day, and list calendar views, filtered by role.
+- No room, vehicle, volunteer, or equipment unit can be double-booked; no uncleared volunteer can be assigned.
+- Automated tests cover every permission-matrix cell; recorded fees and gifts reconcile with references.
+
+### Constraints & Assumptions
+
+- Stack: Django 5.2 LTS + DRF 3.15, Next.js 15 + MUI v6 + TypeScript, PostgreSQL 17, Redis 7, Zustand; pytest, Vitest, Playwright; Docker, Kubernetes (Helm), GitLab CI.
+- ISU policies (student org recognition, event authorization, Marketplace, Foundation), FERPA, ISU brand colors, WCAG 2.1 AA.
+- Assumes Best Community Service is a recognized ISU campus organization; Shuttle and Home Care are free; Rooms and some Classes charge fees; caterers are approved outside vendors paid directly.
+
+## Deliverable 2: Work Breakdown Structure (WBS)
+
+Level 0 is the Home Page. Services 1–5 are the five core services; 6–8 are supporting services; 9 holds the composite/package services; 10 the common utilities (COTS); 11 the platform services; 12 the legacy data migration. Following the SE 3290 guidance, 13–15 separate planning & managing, the working prototype, and system build & deployment. (WP) marks work packages. Total: **164 elements, 118 work packages**.
+
+- **Home Page (Level 0)**
+- **1 Service 1: Rooms**
+  - 1.1 Room Catalog & Availability
+    - 1.1.1 Room catalog *(WP)*
+    - 1.1.2 Availability *(WP)*
+  - 1.2 Room Booking
+    - 1.2.1 Booking request & approval *(WP)*
+    - 1.2.2 Rental fee & agreement *(WP)*
+  - 1.3 Community Events
+    - 1.3.1 Event form & risk questionnaire *(WP)*
+    - 1.3.2 Event approval *(WP)*
+    - 1.3.3 Registration & check-in *(WP)*
+  - 1.4 Room Add-ons
+    - 1.4.1 Equipment add-on *(WP)*
+    - 1.4.2 Catering vendor add-on *(WP)*
+    - 1.4.3 Food safety & vendor approval *(WP)*
+- **2 Service 2: Classes**
+  - 2.1 Class Catalog
+    - 2.1.1 Class listings *(WP)*
+    - 2.1.2 Search & filters *(WP)*
+  - 2.2 Enrollment
+    - 2.2.1 Enroll & waitlist *(WP)*
+    - 2.2.2 Class fees *(WP)*
+  - 2.3 Sessions & Attendance
+    - 2.3.1 Session schedule & changes *(WP)*
+    - 2.3.2 Attendance *(WP)*
+  - 2.4 Instructors
+    - 2.4.1 Instructor assignment *(WP)*
+    - 2.4.2 Materials & announcements *(WP)*
+- **3 Service 3: Shuttle**
+  - 3.1 Routes & Timetable
+    - 3.1.1 Timetable *(WP)*
+    - 3.1.2 Seat reservation *(WP)*
+  - 3.2 Ride Requests
+    - 3.2.1 Ride request form *(WP)*
+    - 3.2.2 Ride tracking *(WP)*
+  - 3.3 Dispatch & Drivers
+    - 3.3.1 Driver eligibility *(WP)*
+    - 3.3.2 Dispatch board *(WP)*
+  - 3.4 Trip Records
+    - 3.4.1 Trip log *(WP)*
+    - 3.4.2 Driver hours *(WP)*
+- **4 Service 4: Home Care**
+  - 4.1 Home Help Requests
+    - 4.1.1 Request form *(WP)*
+    - 4.1.2 Review & scheduling *(WP)*
+  - 4.2 Volunteer Matching
+    - 4.2.1 Task matching & group jobs *(WP)*
+    - 4.2.2 In-home clearance *(WP)*
+  - 4.3 Job Management
+    - 4.3.1 Check-in/out & notes *(WP)*
+    - 4.3.2 Missed-job alerts *(WP)*
+  - 4.4 Privacy & Safety
+    - 4.4.1 Restricted requester details *(WP)*
+    - 4.4.2 Incident reporting *(WP)*
+- **5 Service 5: Donations**
+  - 5.1 Giving
+    - 5.1.1 Donate page *(WP)*
+    - 5.1.2 FundISU campaigns *(WP)*
+  - 5.2 In-Kind Donations
+    - 5.2.1 In-kind offer form *(WP)*
+    - 5.2.2 Inventory hand-off *(WP)*
+  - 5.3 Sponsorships
+    - 5.3.1 Sponsorship tracking *(WP)*
+    - 5.3.2 Sponsor recognition *(WP)*
+  - 5.4 Gift Records & Thanks
+    - 5.4.1 Gift records *(WP)*
+    - 5.4.2 Recognition & thanks *(WP)*
+- **6 Service 6: Volunteering (supporting)**
+  - 6.1 Opportunities
+    - 6.1.1 Opportunity board *(WP)*
+    - 6.1.2 Individual & group sign-up *(WP)*
+  - 6.2 Profiles & Clearances
+    - 6.2.1 Skills & availability *(WP)*
+    - 6.2.2 Clearance verification *(WP)*
+  - 6.3 Hours
+    - 6.3.1 Hours logging *(WP)*
+    - 6.3.2 Hours verification *(WP)*
+  - 6.4 Service Transcript *(WP)*
+- **7 Service 7: Organizations & Partners (supporting)**
+  - 7.1 Partner Directory & Profiles *(WP)*
+  - 7.2 Recognition & Renewal *(WP)*
+  - 7.3 Roster & Roles *(WP)*
+  - 7.4 Service Commitments *(WP)*
+- **8 Service 8: Reporting, Impact & Awards (supporting)**
+  - 8.1 Service Dashboards *(WP)*
+  - 8.2 Volunteer & Org Impact *(WP)*
+  - 8.3 Financial Summary *(WP)*
+  - 8.4 Exports *(WP)*
+  - 8.5 Scorecards & Awards
+    - 8.5.1 Scorecards *(WP)*
+    - 8.5.2 Nominations & judging *(WP)*
+    - 8.5.3 Results & badges *(WP)*
+- **9 Composite / Package Services**
+  - 9.1 Class + Shuttle *(WP)*
+  - 9.2 Room + Catering (third-party vendor) *(WP)*
+  - 9.3 Community Event + Shuttle *(WP)*
+  - 9.4 Service Request Hub *(WP)*
+  - 9.5 Personal Dashboard *(WP)*
+  - 9.6 Staff Portal & Role-based Views *(WP)*
+- **10 Common Utilities (COTS)**
+  - 10.1 Calendar
+    - 10.1.1 Month view *(WP)*
+    - 10.1.2 Week, day, and list breakdown *(WP)*
+    - 10.1.3 Personal and role-filtered calendars *(WP)*
+    - 10.1.4 iCal feeds *(WP)*
+  - 10.2 List *(WP)*
+  - 10.3 Form *(WP)*
+  - 10.4 Search *(WP)*
+  - 10.5 Notifications *(WP)*
+- **11 Platform Services**
+  - 11.1 Identity & Accounts *(WP)*
+  - 11.2 Permission Engine *(WP)*
+  - 11.3 Audit Logging *(WP)*
+  - 11.4 REST API & OpenAPI *(WP)*
+  - 11.5 Background Jobs *(WP)*
+  - 11.6 App Shell & Design System *(WP)*
+  - 11.7 Data Layer *(WP)*
+  - 11.8 File Storage *(WP)*
+  - 11.9 System Settings *(WP)*
+  - 11.10 Payment Link-out *(WP)*
+  - 11.11 Scheduling & Resource Booking Engine *(WP)*
+- **12 Data Migration (Legacy Makerspace Tracker)**
+  - 12.1 Data mapping *(WP)*
+  - 12.2 ETL scripts *(WP)*
+  - 12.3 Validation & reconciliation *(WP)*
+  - 12.4 Cutover & archive *(WP)*
+- **13 Project Management (Planning & Managing the Work)**
+  - 13.1 Initiation
+    - 13.1.1 Project charter & stakeholders *(WP)*
+    - 13.1.2 Personas & role definitions *(WP)*
+  - 13.2 Software Requirements Specification
+    - 13.2.1 Customer Wants *(WP)*
+    - 13.2.2 Detailed requirements (Needs) *(WP)*
+  - 13.3 Design Document
+    - 13.3.1 High-level wireframe *(WP)*
+    - 13.3.2 Detailed screen list *(WP)*
+    - 13.3.3 Use-case diagram *(WP)*
+    - 13.3.4 Use cases (Cockburn format) *(WP)*
+  - 13.4 Project Management Plan
+    - 13.4.1 Scope statement & baseline *(WP)*
+    - 13.4.2 WBS & activity list *(WP)*
+    - 13.4.3 Schedule & budget *(WP)*
+    - 13.4.4 Risk breakdown structure & matrix *(WP)*
+  - 13.5 Monitoring & Change Control *(WP)*
+  - 13.6 Stakeholder Coordination *(WP)*
+  - 13.7 Project Closure *(WP)*
+- **14 Working Prototype**
+  - 14.1 Prototype Screens
+    - 14.1.1 Home, services, and login *(WP)*
+    - 14.1.2 Core service screens *(WP)*
+    - 14.1.3 Packages and calendar screens *(WP)*
+    - 14.1.4 Dashboard and role views *(WP)*
+  - 14.2 Validation & iteration *(WP)*
+  - 14.3 Submission package *(WP)*
+- **15 System Build, Testing & Deployment**
+  - 15.1 Frontend development *(WP)*
+  - 15.2 Backend development *(WP)*
+  - 15.3 Database provisioning *(WP)*
+  - 15.4 Hosting & environments *(WP)*
+  - 15.5 CI/CD pipeline *(WP)*
+  - 15.6 Testing & QA *(WP)*
+  - 15.7 Deployment *(WP)*
+  - 15.8 Documentation & training *(WP)*
+
+## Deliverable 3: Scope Baseline
+
+The scope baseline is the approved Scope Statement (Deliverable 1), the WBS (Deliverable 2), and the WBS Dictionary below. Changes go through change control.
+
+### WBS Dictionary
+
+| ID | Element | Description | Deliverable / Acceptance Criteria | Components | Depends On |
+|---|---|---|---|---|---|
+| 0 | Home Page | Search bar, the 5 core services, “Better together” packages, a month community calendar, how-it-works, and ways to get involved. | Home page shows all 5 cores, 3 packages, and the month calendar; renders for every role. | Next.js: app/(home) | — |
+| 1 | Rooms | Rent rooms and the hall for events, meetings, weddings, and memorials; community events are hosted in rooms; equipment and outside catering are room add-ons. | A room can be found, booked, paid for, and used, with add-ons, without double-booking. | rooms app, features/rooms | 10, 11 |
+| 1.1 | Room Catalog & Availability | What can be booked and when. | Catalog matches bookable rooms. | rooms/models.py | 11.7 |
+| 1.1.1 | Room catalog (WP) | Rooms with capacity, layout, photos, accessibility, and fee. | All active rooms listed. | features/rooms/Catalog | 11.8 |
+| 1.1.2 | Availability (WP) | Availability shown in the shared Calendar (month/week/day). | Calendar matches confirmed bookings. | reuses 10.1 | 10.1, 11.11 |
+| 1.2 | Room Booking | Request, approve, and pay. | Bookings never overlap. | rooms/bookings.py | 11.11 |
+| 1.2.1 | Booking request & approval (WP) | Request a slot with the shared Form; Rooms Coordinator approves; overlaps blocked by exclusion constraint. | Overlapping bookings rejected by the database. | POST /api/v1/rooms/{id}/book/ | 1.1.2, 10.3 |
+| 1.2.2 | Rental fee & agreement (WP) | Renter accepts rules; fee paid by link-out to the ISU Student Organization Marketplace. | Confirmed only after agreement and payment reference. | rooms/fees.py | 11.10 |
+| 1.3 | Community Events | Events hosted in rooms by staff or partner orgs. | Events are approved before publishing. | events app | 1.2 |
+| 1.3.1 | Event form & risk questionnaire (WP) | Audience and risk flags (alcohol, food, raffle, animals, fireworks/flame, vendors, tents, minors). | Answers drive the approval path. | features/events/EventForm | 10.3 |
+| 1.3.2 | Event approval (WP) | Student-org events: ISU Student Engagement authorization; staff events: Program Director. See Appendix C. | Approval blocked while checklist items are open. | authorization app | 1.3.1, 7.3 |
+| 1.3.3 | Registration & check-in (WP) | Register (incl. guests) and kiosk check-in by ISU card, NetID, or QR. | Capacity respected; duplicates prevented. | features/checkin/Kiosk | 11.1 |
+| 1.4 | Room Add-ons | Optional extras attached to a booking. | Add-ons appear on the booking and calendar. | rooms/addons.py | 1.2 |
+| 1.4.1 | Equipment add-on (WP) | Tables, chairs, AV, tents from inventory; quantities reserved per booking. | Reserved quantity never exceeds stock. | equipment app | 1.2.1, 11.11 |
+| 1.4.2 | Catering vendor add-on (WP) | Choose an approved third-party caterer; request is handed to the vendor; renter pays the vendor directly. | Only approved vendors selectable; vendor confirmation recorded. | vendors app | 1.2.1 |
+| 1.4.3 | Food safety & vendor approval (WP) | Vendor list maintained with ISU food-safety requirements; allergen info shown. | Unapproved vendors hidden. | vendors/approval.py | 1.3.2 |
+| 2 | Classes | Spanish, arts and crafts, and painting classes taught by volunteers. | People can find, enroll in, and attend classes. | classes app, features/classes | 6, 10 |
+| 2.1 | Class Catalog | Public list of classes. | Every active class shows schedule, fee, seats. | GET /api/v1/classes/ | 10.2 |
+| 2.1.1 | Class listings (WP) | Subject, level, age group, schedule, location, instructor, fee or free. | All fields display. | classes/models.py | 11.7 |
+| 2.1.2 | Search & filters (WP) | Uses shared Search and List. | Filters combine correctly. | reuses 10.2, 10.4 | 10.2, 10.4 |
+| 2.2 | Enrollment | Enroll, waitlist, fees. | No overbooking. | classes/enrollment.py | 2.1 |
+| 2.2.1 | Enroll & waitlist (WP) | Enroll up to capacity; automatic waitlist promotion. | Waitlist promotes in order. | POST /api/v1/classes/{id}/enroll/ | 10.3 |
+| 2.2.2 | Class fees (WP) | Paid classes link out to the Marketplace; seat held until payment reference recorded. | Unpaid holds expire. | classes/fees.py | 11.10 |
+| 2.3 | Sessions & Attendance | Sessions on the shared Calendar; attendance. | Attendance per session. | classes/sessions.py | 2.2 |
+| 2.3.1 | Session schedule & changes (WP) | Sessions appear on student calendars; changes trigger notifications. | Every change notifies enrolled students. | reuses 10.1, 10.5 | 10.1, 10.5 |
+| 2.3.2 | Attendance (WP) | Instructor marks attendance or students check in by QR. | Totals match check-ins. | reuses 1.3.3 | 1.3.3 |
+| 2.4 | Instructors | Volunteer instructors. | Every class has a cleared instructor. | classes app | 6 |
+| 2.4.1 | Instructor assignment (WP) | Assign volunteers with instructor clearance. | Uncleared volunteers cannot be assigned. | classes/instructors.py | 6.2.2 |
+| 2.4.2 | Materials & announcements (WP) | Visible to enrolled students only. | Access restricted. | features/classes/ClassPage | 11.8 |
+| 3 | Shuttle | Scheduled shuttle routes and door-to-door rides, including event and class shuttles. | Riders book seats or rides; every trip has a cleared driver. | transport app, features/shuttle | 6, 10 |
+| 3.1 | Routes & Timetable | Scheduled routes. | Timetable public; seats bookable. | transport/shuttles.py | 11.7 |
+| 3.1.1 | Timetable (WP) | Routes, stops, and times shown in List and Calendar views. | Next departures correct. | reuses 10.1, 10.2 | 10.1, 10.2 |
+| 3.1.2 | Seat reservation (WP) | Reserve a seat on a run. | Never exceeds capacity. | POST /api/v1/shuttles/{id}/reserve/ | 10.3 |
+| 3.2 | Ride Requests | On-demand rides. | Tracked from request to completion. | transport/rides.py | 10.3 |
+| 3.2.1 | Ride request form (WP) | Pickup, drop-off, time, return trip, mobility needs. | Mobility needs visible to dispatch. | reuses 10.3 | 10.3 |
+| 3.2.2 | Ride tracking (WP) | Status changes with notifications. | Rider notified at each change. | reuses 10.5 | 10.5 |
+| 3.3 | Dispatch & Drivers | Assign cleared drivers and vehicles. | No double-booking. | features/shuttle/Dispatch | 3.2 |
+| 3.3.1 | Driver eligibility (WP) | License, insurance, background check. | Expired clearances block assignment. | transport/drivers.py | 6.2.2 |
+| 3.3.2 | Dispatch board (WP) | Assign driver and vehicle; overlap blocked by exclusion constraint. | Double-booking rejected by the database. | transport/dispatch.py | 3.3.1, 11.11 |
+| 3.4 | Trip Records | Trip log and driver hours. | Every trip closed with outcome. | transport/trips.py | 3.3 |
+| 3.4.1 | Trip log (WP) | Times, miles, no-shows. | Feeds shuttle dashboard. | transport/trips.py | 3.3.2 |
+| 3.4.2 | Driver hours (WP) | Completed trips add volunteer hours. | Hours appear after verification. | transport/trips.py | 6.3.1 |
+| 4 | Home Care | General help at home for anyone who needs it — yard work like raking leaves, light chores, errands, and friendly visits — delivered mostly by volunteers. | Home help is requested, matched, completed, and logged safely. | homecare app, features/homecare | 6, 10 |
+| 4.1 | Home Help Requests | Request and review. | Every request reviewed by the Home Care Coordinator. | homecare/requests.py | 10.3 |
+| 4.1.1 | Request form (WP) | Task type (yard work, chores, errands, visits), address, preferred dates, access notes; can be submitted for someone else. | Consent captured; required fields validated. | reuses 10.3 | 10.3 |
+| 4.1.2 | Review & scheduling (WP) | Coordinator accepts, schedules, or refers out; one-off jobs or recurring help. | Decision recorded with reason. | homecare/review.py | 4.1.1 |
+| 4.2 | Volunteer Matching | Match tasks to volunteers. | Only cleared volunteers matched for in-home tasks. | homecare/matching.py | 6.2 |
+| 4.2.1 | Task matching & group jobs (WP) | Match by skill and availability; group jobs such as leaf-raking days for ISU orgs. | Group sign-ups fill the job without overbooking. | homecare/jobs.py | 6.1.2, 11.11 |
+| 4.2.2 | In-home clearance (WP) | Tasks inside a home require a background check; outdoor yard work requires orientation only. | Clearance rules enforced server-side. | homecare/rules.py | 6.2.2 |
+| 4.3 | Job Management | Deliver and record jobs. | Every job closed as done or missed. | homecare/jobs.py | 4.2 |
+| 4.3.1 | Check-in/out & notes (WP) | Volunteer checks in and out; short job notes. | Notes visible to the coordinator and requester only. | features/homecare/Job | 4.2.1 |
+| 4.3.2 | Missed-job alerts (WP) | Alert the coordinator when a job is not checked in. | Alert within 15 minutes of start. | homecare/tasks.py | 10.5 |
+| 4.4 | Privacy & Safety | Protect requester information. | Access limited and audited. | homecare/permissions.py | 11.2 |
+| 4.4.1 | Restricted requester details (WP) | Addresses and access notes visible only to the coordinator, assigned volunteers, and Program Director. | Every view audited. | homecare/permissions.py | 11.2, 11.3 |
+| 4.4.2 | Incident reporting (WP) | Report safety concerns; escalate to Program Director. | Acknowledged within one business day. | homecare/incidents.py | 11.3 |
+| 5 | Donations | Gifts from known and anonymous donors, in-kind donations, and sponsorships, processed through the ISU Foundation (Appendix D). | Giving links out correctly; gifts recorded and acknowledged. | donations app, features/donate | 11 |
+| 5.1 | Giving | Online giving by link-out. | Donate page always reaches the Foundation page. | features/donate | 11.10 |
+| 5.1.1 | Donate page (WP) | Links to the ISU Foundation designation (tax-deductible; Foundation issues receipts). | Link opens the correct designation. | features/donate/DonatePage | 11.10 |
+| 5.1.2 | FundISU campaigns (WP) | Project campaigns linked to FundISU with progress. | Goal and progress shown. | donations/campaigns.py | 5.1.1 |
+| 5.2 | In-Kind Donations | Goods offered. | Every offer accepted or declined with a reason. | donations/inkind.py | 10.3 |
+| 5.2.1 | In-kind offer form (WP) | Items, photos, pickup details. | Finance Manager reviews each offer. | reuses 10.3 | 10.3, 11.8 |
+| 5.2.2 | Inventory hand-off (WP) | Accepted equipment goes to the room equipment inventory. | Item appears in inventory. | donations/inkind.py | 1.4.1 |
+| 5.3 | Sponsorships | Corporate sponsorships via the ISU Foundation. | No solicitation before Foundation approval. | donations/sponsors.py | 11.10 |
+| 5.3.1 | Sponsorship tracking (WP) | Record requests and Foundation corporate office decisions. | “Solicited” blocked until approved. | donations/sponsors.py | 11.10 |
+| 5.3.2 | Sponsor recognition (WP) | Logos on events and pages with permission. | Only approved sponsors shown. | features/donate/Sponsors | 5.3.1 |
+| 5.4 | Gift Records & Thanks | Records reconciled with Foundation reports. | Monthly totals reconcile. | donations/gifts.py | 11.3 |
+| 5.4.1 | Gift records (WP) | Import or enter gifts from Foundation/Workday reports; anonymous gifts without identity. | Totals match reports. | donations/gifts.py | 11.10 |
+| 5.4.2 | Recognition & thanks (WP) | Opt-in donor wall and thank-you notifications. | Anonymous donors never displayed. | reuses 10.5 | 5.4.1, 10.5 |
+| 6 | Volunteering (supporting) | The volunteer workforce behind Home Care, Classes, Shuttle, and Events — not a standalone service. | Volunteers sign up, get cleared, serve, and see verified hours. | volunteers app | 10, 11 |
+| 6.1 | Opportunities | Shifts and jobs from every service. | Shifts show requirements and open spots. | GET /api/v1/opportunities/ | 10.2 |
+| 6.1.1 | Opportunity board (WP) | Instructor, driver, home-help, event crew shifts in List and Calendar views. | Filters by service and date. | reuses 10.1, 10.2 | 10.1, 10.2 |
+| 6.1.2 | Individual & group sign-up (WP) | Org officers sign up groups (e.g., leaf-raking day). | Spots never exceed the limit. | POST /api/v1/shifts/{id}/signup/ | 6.1.1, 7.3 |
+| 6.2 | Profiles & Clearances | Skills, availability, clearances. | No volunteer serves without required clearances. | volunteers/clearances.py | 11.1 |
+| 6.2.1 | Skills & availability (WP) | Skills (e.g., Spanish, yard work), weekly availability. | Editable by the volunteer only. | features/volunteer/Profile | 11.1 |
+| 6.2.2 | Clearance verification (WP) | Volunteer Coordinator verifies training, background check, driver verification; expiry tracked. | Expiring clearances flagged 30 days ahead. | volunteers/clearances.py | 11.8 |
+| 6.3 | Hours | Logged and verified hours. | Only verified hours count. | volunteers/hours.py | 6.1 |
+| 6.3.1 | Hours logging (WP) | From shift, trip, and job check-in/out. | Edits audited. | volunteers/hours.py | 6.1.2 |
+| 6.3.2 | Hours verification (WP) | Coordinator verifies; org adviser co-verifies org hours. | Unverified hours excluded from scorecards. | features/volunteer/HoursReview | 6.3.1, 7.3 |
+| 6.4 | Service Transcript (WP) | Downloadable verified hours. | PDF matches verified hours. | features/volunteer/Transcript | 6.3.2 |
+| 7 | Organizations & Partners (supporting) | ISU student orgs and community partners that volunteer and co-host. | Org roles and recognition follow ISU rules. | orgs app | 11.1, 11.2 |
+| 7.1 | Partner Directory & Profiles (WP) | Public directory with services supported and badges. | Only Active orgs listed. | features/orgs/Directory | 10.2 |
+| 7.2 | Recognition & Renewal (WP) | ISU tier and renewal checklist (5+ members, President, Treasurer, eligible adviser). | Inactive orgs cannot host public events or enter awards. | orgs/recognition.py | 7.3 |
+| 7.3 | Roster & Roles (WP) | Officers and adviser, org-scoped and time-bound. | One President and one Treasurer at a time. | orgs/roles.py | 11.2 |
+| 7.4 | Service Commitments (WP) | An org adopts a recurring service (e.g., monthly leaf-raking day). | Commitment shifts appear on the board. | orgs/commitments.py | 6.1 |
+| 8 | Reporting, Impact & Awards (supporting) | Dashboards, impact, finances, and partner awards. | Numbers reconcile with source records. | analytics, awards apps | 1–7 |
+| 8.1 | Service Dashboards (WP) | Per-core-service metrics. | Coordinators see their service; Director sees all. | features/stats | 1–5 |
+| 8.2 | Volunteer & Org Impact (WP) | Verified hours and people served. | Matches verified hours. | analytics/impact.py | 6.3.2 |
+| 8.3 | Financial Summary (WP) | Fees and gifts by reference. | Totals match references. | analytics/finance.py | 5.4.1, 11.10 |
+| 8.4 | Exports (WP) | Role-filtered CSV/PDF; audited. | Only permitted fields. | exports app | 11.2, 11.3 |
+| 8.5 | Scorecards & Awards | Community Impact Award and other categories. | A cycle runs end to end. | awards app | 8.2 |
+| 8.5.1 | Scorecards (WP) | Frozen at the cycle deadline. | Frozen scorecards do not change. | awards/scorecard.py | 8.2 |
+| 8.5.2 | Nominations & judging (WP) | President nominates, adviser verifies, committee judges with recusal. | Recused judges cannot see the nomination. | awards/judging.py | 8.5.1, 7.3 |
+| 8.5.3 | Results & badges (WP) | Winners published; badges on partner profiles. | Badges link to the award. | features/awards | 8.5.2 |
+| 9 | Composite / Package Services | Packages combine core services in one request; plus cross-service hubs. | Each package and hub passes an end-to-end test. | packages app, features/packages | 1–5, 10 |
+| 9.1 | Class + Shuttle (WP) | Enroll in a class and book a shuttle ride there and back. | One request creates a linked enrollment and ride(s). | packages/class_shuttle.py | 2.2, 3.1, 3.2 |
+| 9.2 | Room + Catering (third-party vendor) (WP) | Book a room, then choose an approved outside caterer for that booking. | Booking and vendor request linked; vendor paid directly. | packages/room_catering.py | 1.2, 1.4.2 |
+| 9.3 | Community Event + Shuttle (WP) | Register for an event and add rides for yourself or guests. | Registration and rides linked; event shuttle capacity respected. | packages/event_shuttle.py | 1.3.3, 3.1 |
+| 9.4 | Service Request Hub (WP) | Track every request and package in one place. | All request types visible with status. | features/requests | 1–5 |
+| 9.5 | Personal Dashboard (WP) | My requests, bookings, shifts, hours, gifts, and my calendar. | Each role sees the right widgets. | features/home/Dashboard | 9.4, 10.1 |
+| 9.6 | Staff Portal & Role-based Views (WP) | Role switcher; coordinator, Finance, Director, Student Engagement, Org Officer, Adviser, and System Admin views, each with a role-filtered calendar. | Each view shows only permitted data (Appendix B). | features/staff | 11.2, 10.1 |
+| 10 | Common Utilities (COTS) | Reusable commercial off-the-shelf style components used by every service. | Every service uses these instead of custom copies. | features/shared | 11 |
+| 10.1 | Calendar | Central calendar — the platform’s main way to see what is happening. | One calendar engine for all services and roles. | features/shared/calendar | 11.11 |
+| 10.1.1 | Month view (WP) | Month grid with color-coded service chips, legend, today marker, and service filters. | Every booking, class, ride, job, and event appears on the right day. | CalendarMonth | 11.11 |
+| 10.1.2 | Week, day, and list breakdown (WP) | Month breaks down into week, day, and list views with the same filters. | Switching views keeps the date and filters. | ViewToggle | 10.1.1 |
+| 10.1.3 | Personal and role-filtered calendars (WP) | Public community calendar, personal calendar, and role calendars that show only what the role may see. | Private bookings show as “Reserved”; restricted items hidden. | calendar/permissions.py | 10.1.2, 11.2 |
+| 10.1.4 | iCal feeds (WP) | Personal and per-service subscriptions. | Feeds import into Outlook and Google Calendar. | GET /api/v1/calendar.ics | 10.1.3 |
+| 10.2 | List (WP) | Sortable, filterable, paginated lists and tables. | Keyboard accessible; filters reflected in the URL. | features/shared/list | 11.4 |
+| 10.3 | Form (WP) | Accessible form framework with validation, saved drafts, and multi-step package forms. | WCAG-labelled fields; errors announced. | features/shared/form | 11.4 |
+| 10.4 | Search (WP) | Site-wide keyword and semantic (pgvector) search across rooms, classes, rides, help, and events. | Relevant results for test queries. | search app | 11.7 |
+| 10.5 | Notifications (WP) | Email and in-app notifications and reminders for every request and status change. | Recipients match role rules; jobs retry on failure. | notifications app, Celery | 11.5 |
+| 11 | Platform Services | Infrastructure behind the utilities and services. | All services use these consistently. | — | — |
+| 11.1 | Identity & Accounts (WP) | ISU SSO for NetID users; email-verified community accounts. | No ISU passwords stored. | accounts app | — |
+| 11.2 | Permission Engine (WP) | Role-, org-, and service-scoped access. Appendix A–B. | Tests cover every permission-matrix cell. | accounts/permissions.py | 11.1 |
+| 11.3 | Audit Logging (WP) | Append-only log of sensitive actions. | Every sensitive action logged. | audit app | 11.2 |
+| 11.4 | REST API & OpenAPI (WP) | Versioned /api/v1 with OpenAPI 3 schema. | Contract tests pass. | DRF, drf-spectacular | 11.2 |
+| 11.5 | Background Jobs (WP) | Scheduled and async jobs. | Jobs retry on failure. | Celery + Redis 7 | 11.4 |
+| 11.6 | App Shell & Design System (WP) | Next.js App Router, Zustand, MUI with ISU brand tokens; WCAG 2.1 AA. | Accessibility audit passes. | Next.js 15 + MUI v6 | — |
+| 11.7 | Data Layer (WP) | PostgreSQL 17 with pgvector and btree_gist. | Migrations run cleanly. | Django ORM | — |
+| 11.8 | File Storage (WP) | Photos, documents, clearances; restricted access. | Restricted files served only to permitted roles. | django-storages | 11.7 |
+| 11.9 | System Settings (WP) | Fees, hold periods, lead times, vendor list, privacy thresholds. | Editable by authorized roles only. | settings app | 11.7 |
+| 11.10 | Payment Link-out (WP) | Fees link out to the ISU Student Organization Marketplace; donations to the ISU Foundation; references recorded; no card data. | Every paid item has a reference. | payments app | 11.7 |
+| 11.11 | Scheduling & Resource Booking Engine (WP) | Conflict-free booking of rooms, vehicles, drivers, volunteers, and equipment (btree_gist exclusion constraints); feeds the Calendar. | No resource can be double-booked. | scheduling app | 11.7 |
+| 12 | Data Migration (Legacy Makerspace Tracker) | Import historical events data. | Migrated data reconciles. | migration tooling | 11.7 |
+| 12.1 | Data mapping (WP) | Map legacy tables; makerspace-staff roles not migrated. | Mapping approved. | mapping spec | 11.7 |
+| 12.2 | ETL scripts (WP) | Idempotent management commands. | Re-runs create no duplicates. | manage.py import_legacy_* | 12.1 |
+| 12.3 | Validation & reconciliation (WP) | Counts and attendance compared. | Counts match. | reconciliation report | 12.2 |
+| 12.4 | Cutover & archive (WP) | Final import; legacy read-only. | History present. | cutover checklist | 12.3, 15.7 |
+| 13 | Project Management (Planning & Managing the Work) | Planning and managing artifacts mapped to the SE 3290 deliverables. | All PM artifacts approved. | — | — |
+| 13.1 | Initiation | Charter, stakeholders, personas. | Charter approved. | charter | — |
+| 13.1.1 | Project charter & stakeholders (WP) | Objectives, sponsor, roles, milestones. | Charter signed off. | charter | — |
+| 13.1.2 | Personas & role definitions (WP) | Personas and Appendix A. | Each role mapped to permissions. | Appendix A | 13.1.1 |
+| 13.2 | Software Requirements Specification | Wants → Needs; list of services. | Every service traced to requirements. | SRS | 13.1 |
+| 13.2.1 | Customer Wants (WP) | Project description and customer notes. | Wants agreed. | SRS: Wants | 13.1.2 |
+| 13.2.2 | Detailed requirements (Needs) (WP) | Functional and non-functional requirements, packages, utilities. | Requirements testable and traceable. | SRS: Needs | 13.2.1 |
+| 13.3 | Design Document | User-facing design. | Consistent with the SRS. | design document | 13.2 |
+| 13.3.1 | High-level wireframe (WP) | Main screens and connections. | All prototype screens included. | Figma | 13.2.2 |
+| 13.3.2 | Detailed screen list (WP) | Contents of each screen. | Every screen in 14.1 described. | screen list | 13.3.1 |
+| 13.3.3 | Use-case diagram (WP) | Roles and main use cases. | All roles represented. | UML diagram | 13.1.2 |
+| 13.3.4 | Use cases (Cockburn format) (WP) | Main and alternate scenario per use case. | Covers each core service and package. | use-case document | 13.3.3 |
+| 13.4 | Project Management Plan | Scope, WBS, schedule, budget, risk. | PM plan approved. | PM plan | 13.2 |
+| 13.4.1 | Scope statement & baseline (WP) | This document. | Baseline approved. | this document | 13.2 |
+| 13.4.2 | WBS & activity list (WP) | Work packages into activities. | Each work package has activities. | activity list | 13.4.1 |
+| 13.4.3 | Schedule & budget (WP) | For the complete system, not only the prototype. | Estimates cover WBS 1–15. | Gantt, budget | 13.4.2 |
+| 13.4.4 | Risk breakdown structure & matrix (WP) | Risks with responses. | Top risks have owners. | RBS, risk matrix | 13.4.1 |
+| 13.5 | Monitoring & Change Control (WP) | Status, backlog, change requests. | Changes approved before work. | change log | 13.4 |
+| 13.6 | Stakeholder Coordination (WP) | Student Engagement, ISU Foundation, Marketplace/COA, catering vendors. | Rules signed off. | meeting notes | 13.2 |
+| 13.7 | Project Closure (WP) | Final presentation, report, lessons learned. | Deliverables accepted. | final report | 14, 15 |
+| 14 | Working Prototype | Interactive user-facing mockup in Figma (plus HTML source and screenshots). | All user-side screens navigable; submitted. | Figma prototype | 13.3 |
+| 14.1 | Prototype Screens | Screens from the design screen list. | Every listed screen present. | Figma frames | 13.3.2 |
+| 14.1.1 | Home, services, and login (WP) | Home with search, 5 cores, packages, month calendar; services list; login. | Matches wireframe. | Figma | 13.3.1 |
+| 14.1.2 | Core service screens (WP) | Rooms, Classes, Shuttle, Home Care, Donations with request forms. | All 5 request flows clickable. | Figma | 13.3.1 |
+| 14.1.3 | Packages and calendar screens (WP) | Package flows and month/week/day/list calendar. | Each package flow clickable. | Figma | 13.3.1 |
+| 14.1.4 | Dashboard and role views (WP) | Personal dashboard and role-based views (supporting). | Role switcher works. | Figma | 13.3.1 |
+| 14.2 | Validation & iteration (WP) | Review and refine. | Feedback addressed. | review notes | 14.1 |
+| 14.3 | Submission package (WP) | HTML source and screenshots. | Submitted on time. | source, screenshots | 14.2 |
+| 15 | System Build, Testing & Deployment | Building and deploying the complete system. | System deployed and accepted. | — | 1–12 |
+| 15.1 | Frontend development (WP) | Next.js + MUI + TypeScript features. | UI criteria met. | frontend/ | 14, 11.6 |
+| 15.2 | Backend development (WP) | Django apps and DRF endpoints. | API criteria met. | backend/ | 11.2, 11.4 |
+| 15.3 | Database provisioning (WP) | PostgreSQL 17; backups and restore tests. | Backups restore. | PostgreSQL 17 | 11.7 |
+| 15.4 | Hosting & environments (WP) | Docker on Kubernetes via Helm; domain and TLS. | Production over HTTPS. | Docker, Kubernetes (Helm) | — |
+| 15.5 | CI/CD pipeline (WP) | Lint, tests, builds, deploys. | Failing builds blocked. | GitLab CI | 15.1, 15.2 |
+| 15.6 | Testing & QA (WP) | pytest + factory-boy, Vitest, Playwright, permission-matrix, accessibility, security, UAT. | All criteria verified. | test plan, results | 15.1–15.3 |
+| 15.7 | Deployment (WP) | Release with rollback plan. | Smoke test passes. | deployment checklist | 15.4–15.6 |
+| 15.8 | Documentation & training (WP) | Guides for staff, volunteers, org officers; developer docs. | Docs delivered; training held. | guides | 15.7 |
+
+## Supporting Detail
+
+### Appendix A: Roles
+
+Org roles are scoped to an organization and expire at term end; coordinator roles are scoped to one service.
+
+| Role | Scope | Who | Main responsibilities |
+|---|---|---|---|
+| Public Visitor | System | Anyone, not signed in | Browse services, packages, community calendar, donate page. |
+| Member | System | ISU SSO or email-verified account | Book rooms, classes, rides, packages; request home help; own calendar. |
+| Volunteer | Per role | Member with approved profile | Shifts and jobs matching clearances; sees only assigned home-help details. |
+| Org Officer | Per org | ISU student org officer | Org events, group sign-ups, roster, nominations (President). |
+| Adviser | Per org | Half-time+ permanent ISU employee | Endorse risk-flagged org events; co-verify hours and nominations. |
+| Service Coordinator | Per service | Staff: Rooms, Classes, Shuttle, Home Care, or Volunteers | Run their service, approvals, dispatch/matching, vendor list (Rooms), verify hours, record fees. |
+| Finance Manager | Organization | Staff | Payment references, gifts, sponsorships, in-kind offers, reports. |
+| Program Director | Organization | Staff lead | All services; approves staff events; reports; award committee. |
+| Student Engagement Staff | Campus | ISU Memorial Union Student Engagement | Authorize student-org events; org recognition; co-run awards. |
+| System Administrator | System | Platform IT | SSO, settings, migration, audit log; no business approvals. |
+
+### Appendix B: Permission Matrix
+
+✓ allowed · Own own records · Org own org · Svc own service · Assigned only assigned jobs · — not allowed. Every signed-in role inherits Member rights.
+
+| Permission | Pub | Mbr | Vol | Off | Adv | Coord | Fin | Dir | SE | Admin |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Browse services, packages, community calendar | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Book / enroll / request / start a package | — | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — |
+| Own calendar, requests, hours, gifts | — | Own | Own | Own | Own | Own | Own | Own | Own | — |
+| Volunteer sign-up | — | Apply | ✓ | Group | ✓ | ✓ | ✓ | ✓ | — | — |
+| Approve, assign, dispatch, match | — | — | — | — | — | Svc | — | ✓ | — | — |
+| See home-help requester details | — | — | Assigned | — | — | HomeCare | — | ✓ | — | — |
+| Manage catalogs and vendor list | — | — | — | — | — | Svc | — | ✓ | — | — |
+| Verify clearances / hours | — | — | — | — | Org hrs | Svc | — | ✓ | — | — |
+| Create / edit events | — | — | — | Org | — | Rooms | — | ✓ | — | — |
+| Authorize student-org events | — | — | — | — | — | — | — | — | ✓ | — |
+| Record payment references | — | — | — | Org | — | Svc | ✓ | ✓ | — | — |
+| Donations & sponsorships | — | — | — | — | — | — | ✓ | View | — | — |
+| Org recognition & awards config | — | — | — | — | — | — | — | ✓ | ✓ | — |
+| Role-filtered staff calendar & reports | — | — | — | Org | Org | Svc | Finance | ✓ | Orgs | — |
+| Settings, SSO, migration, audit log | — | — | — | — | — | — | — | — | — | ✓ |
+
+### Appendix C: Event Approval Workflow
+
+Events are hosted in rooms. Student-org events follow ISU Event Authorization; staff events are approved by the Program Director.
+
+| Step | Status | Actor | Rule |
+|---|---|---|---|
+| 1 | Draft | Org officer or Rooms Coordinator | Event details plus audience & risk questionnaire; a room booking is attached. |
+| 2 | Classified | System | Student-org members-only, no flags → no authorization; student-org open to non-members → ISU authorization; staff-hosted → Program Director. |
+| 3 | Adviser Review | Adviser | Student-org events with a risk flag. |
+| 4 | Student Engagement / Director Review | Reviewer | ISU reference recorded; catering vendor must be approved when food is served. |
+| 5 | Approved / Changes / Denied | Reviewer | Approval blocked while checklist items are open. |
+| 6 | Published | System | Appears on the community calendar; registration and event shuttle open. |
+
+### Appendix D: Payments & Donations
+
+Payments are link-out only; the platform never handles card data.
+
+| Money type | Channel | What the platform does |
+|---|---|---|
+| Room rental, class fees, equipment | ISU Student Organization Marketplace (link-out) | Links to the item; staff record the reference; booking confirms. |
+| Catering (Room + Catering package) | Paid directly to the approved third-party vendor | Hands the request to the vendor and records the vendor’s confirmation. |
+| Charitable donations | ISU Foundation (link-out; receipts from the Foundation) | Donate page links out; gifts recorded from Foundation reports. |
+| Project crowdfunding | FundISU | Campaign pages link out and show progress. |
+| Sponsorships | ISU Foundation (corporate office approves first) | Tracks requests; blocks solicitation until approved. |
+| Free services (Shuttle, Home Care) | None | No payment step; optional donation prompt. |
