@@ -2,24 +2,27 @@
 
 SE 3290 Group 7. A community services website organized around:
 
-- **5 core services:** Rooms (with community events and equipment / third-party catering add-ons),
-  Classes, Shuttle (free rides from volunteer drivers), Home Care (volunteer yard work, chores, errands),
-  and Donations.
+- **5 core services:** Community Events (with or without a room; an event at the center waits as
+  "Pending room" until its booking is confirmed), Rooms (with equipment and third-party catering add-ons),
+  Classes, Shuttle (free rides from volunteer drivers), and Home Care (volunteer yard work, chores, errands).
 - **Common utilities (COTS):** Calendar (month view that breaks down into week, day, and list),
   List, Form, Search, Notifications.
-- **Packages:** Class + Shuttle, Room + Catering (third-party vendor), Community Event + Shuttle.
-- **Supporting services:** volunteering (ISU student organizations such as the Asian Student Union and
-  the Japanese Association as partners), reporting, and awards.
+- **Packages (at least one per core service):** Community Event + Shuttle, Host an Event, Room + Catering
+  (third-party vendor), Class + Shuttle, Errand Run (Home Care + Shuttle).
+- **Supporting services:** Donations and Giving (its own Give page), volunteering, an Organizations
+  directory with pages for ISU student orgs (such as the Asian Student Union and the Japanese Association)
+  and campus centers (such as the Pappajohn Center for Entrepreneurship and the Student Innovation Center),
+  reporting, and awards.
   Fees and donations link out to the ISU Student Organization Marketplace and the ISU Foundation.
 
 ## Documentation
 
 | Document | Formats |
 |---|---|
-| Scope Deliverables v4.1 (Scope Statement, WBS, WBS Dictionary, Appendices A–D) | [Markdown](docs/Scope_Deliverables_Best_Community_Service.md) · [PDF](docs/Scope_Deliverables_Best_Community_Service.pdf) · [Word](docs/Scope_Deliverables_Best_Community_Service.docx) |
-| Software Requirements Specification v3.1 | [Markdown](docs/SRS_Best_Community_Service.md) · [PDF](docs/SRS_Best_Community_Service.pdf) · [Word](docs/SRS_Best_Community_Service.docx) |
+| Scope Deliverables v4.2 (Scope Statement, WBS, WBS Dictionary, Appendices A–D) | [Markdown](docs/Scope_Deliverables_Best_Community_Service.md) · [PDF](docs/Scope_Deliverables_Best_Community_Service.pdf) · [Word](docs/Scope_Deliverables_Best_Community_Service.docx) |
+| Software Requirements Specification v3.2 | [Markdown](docs/SRS_Best_Community_Service.md) · [PDF](docs/SRS_Best_Community_Service.pdf) · [Word](docs/SRS_Best_Community_Service.docx) |
 
-Earlier versions (the ISU org events platform) are in [`docs/archive/`](docs/archive/).
+Earlier versions (Scope v4.1, SRS v3.1, and the ISU org events platform) are in [`docs/archive/`](docs/archive/).
 
 This repository is the **foundation**: project structure, tooling, CI, and a health check. No product
 features yet.
