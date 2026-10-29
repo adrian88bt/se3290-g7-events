@@ -2,14 +2,14 @@
 
 **Best Community Service Platform**  
 SE 3290: Software Project Management · Group 7 · Iowa State University  
-Version 3.2 (Draft) — October 28, 2026
+Version 3.3 (Draft) — October 29, 2026
 
 
 ## 1. Introduction
 
 ### 1.1 Purpose
 
-This document specifies the requirements of the Best Community Service Platform, organized around five core services, supporting services, common utilities, and package services (Scope Deliverables v4.2, WBS 14.2).
+This document specifies the requirements of the Best Community Service Platform, organized around five core services, supporting services, common utilities, and package services (Scope Deliverables v4.3, WBS 14.2).
 
 ### 1.2 Scope
 
@@ -22,6 +22,7 @@ An interactive website for Best Community Service, a non-profit that supports th
 | Core service | One of the five primary services: Community Events, Rooms, Classes, Shuttle, Home Care. |
 | Package | A composite request that combines core services (e.g., Class + Shuttle). Every core service has at least one. |
 | Pending room | Status of an event at the center whose room booking is not yet confirmed; hidden from the public until confirmed. |
+| Check-in station | One of several check-in points at a single event (for example Station A at the main entrance), each with its own kiosk; every check-in records its station. |
 | Organization page | Public page for a student org or campus center with its events, volunteer roles, news, and about details. |
 | Common utility (COTS) | A shared, off-the-shelf style component used by every service: Calendar, List, Form, Search, Notifications. |
 | Third-party vendor | An approved outside caterer paid directly by the renter. |
@@ -63,11 +64,11 @@ An interactive website for Best Community Service, a non-profit that supports th
 
 - Best Community Service is a recognized ISU campus organization (OI-1).
 - Shuttle, Home Care, and most Community Events are free; Rooms and some Classes charge fees; catering is paid to vendors directly.
-- User roles and permissions follow Scope Deliverables v4.2, Appendices A–B.
+- User roles and permissions follow Scope Deliverables v4.3, Appendices A–B.
 
 ## 3. Specific Requirements
 
-84 functional requirements (76 Must), each traced to Scope Deliverables v4.2.
+90 functional requirements (81 Must), each traced to Scope Deliverables v4.3.
 
 #### 1. Community Events
 
@@ -81,6 +82,12 @@ An interactive website for Best Community Service, a non-profit that supports th
 | FR-1.6 | If the room booking for a pending event is declined, the organizer shall be notified and may pick another room or switch to “No room needed”. | Must | 1.2.2 |
 | FR-1.7 | Users shall browse upcoming events and filter them by organization, category, and “no room needed”, with a mini month calendar. | Must | 1.3.1 |
 | FR-1.8 | Members and guests shall register for events and check in at a kiosk by ISU card, NetID, QR, or name, without duplicates. | Must | 1.3.2 |
+| FR-1.9 | Organizers shall add one or more check-in stations to an event (for example Stations A, B, C, and D), each with a name, location, and open hours, and each with its own kiosk link and QR code. | Must | 1.3.3 |
+| FR-1.10 | Each station kiosk shall work like the MST v1 tap-in page: check in by ISU card tap, NetID, QR, or guest name, enforce the event’s access key when set, and show the station name, its count, and recent check-ins. | Must | 1.3.3 |
+| FR-1.11 | Every check-in shall record the event, the station, and the time; a person shall count once toward the event’s unique attendees no matter how many stations they visit, while each station visit is still recorded. | Must | 1.3.3 |
+| FR-1.12 | Staff shall view event check-in statistics for all stations combined or for any selected stations: total check-ins, unique attendees, check-ins per station, and hourly buckets. | Must | 1.3.4 |
+| FR-1.13 | Station statistics should include major, classification, and college breakdowns as in the MST v1 event stats page, and per-station totals shall add up to the event total. | Should | 1.3.4 |
+| FR-1.14 | Staff shall export check-ins for the selected stations to CSV. | Must | 1.3.4 |
 
 #### 2. Rooms
 

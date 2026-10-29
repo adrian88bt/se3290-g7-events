@@ -19,10 +19,10 @@ SE 3290 Group 7. A community services website organized around:
 
 | Document | Formats |
 |---|---|
-| Scope Deliverables v4.2 (Scope Statement, WBS, WBS Dictionary, Appendices A–D) | [Markdown](docs/Scope_Deliverables_Best_Community_Service.md) · [PDF](docs/Scope_Deliverables_Best_Community_Service.pdf) · [Word](docs/Scope_Deliverables_Best_Community_Service.docx) |
-| Software Requirements Specification v3.2 | [Markdown](docs/SRS_Best_Community_Service.md) · [PDF](docs/SRS_Best_Community_Service.pdf) · [Word](docs/SRS_Best_Community_Service.docx) |
+| Scope Deliverables v4.3 (Scope Statement, WBS, WBS Dictionary, Appendices A–D) | [Markdown](docs/Scope_Deliverables_Best_Community_Service.md) · [PDF](docs/Scope_Deliverables_Best_Community_Service.pdf) · [Word](docs/Scope_Deliverables_Best_Community_Service.docx) |
+| Software Requirements Specification v3.3 | [Markdown](docs/SRS_Best_Community_Service.md) · [PDF](docs/SRS_Best_Community_Service.pdf) · [Word](docs/SRS_Best_Community_Service.docx) |
 
-Earlier versions (Scope v4.1, SRS v3.1, and the ISU org events platform) are in [`docs/archive/`](docs/archive/).
+Earlier versions (Scope v4.1–v4.2, SRS v3.1–v3.2, and the ISU org events platform) are in [`docs/archive/`](docs/archive/).
 
 This repository is the **foundation**: project structure, tooling, CI, and a health check. No product
 features yet.

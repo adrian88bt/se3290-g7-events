@@ -2,7 +2,7 @@
 
 **Best Community Service Platform**  
 SE 3290: Software Project Management · Group 7 · Iowa State University  
-Version 4.2 — October 28, 2026
+Version 4.3 — October 29, 2026
 
 
 ## Deliverable 1: Project Scope Statement
@@ -10,8 +10,8 @@ Version 4.2 — October 28, 2026
 | Item | Detail |
 |---|---|
 | Project Title | Best Community Service Platform |
-| Prepared by / Date | Group 7 — October 28, 2026 |
-| Version | 4.2. Community Events becomes a core service, separate from Rooms and linked to it by “Pending room”; Home Care ranks below Community Events; Donations becomes a supporting Give service; every core service has a package (adds Host an Event and Errand Run); adds the Organizations directory and org pages, including campus centers. 4.1 made Shuttle a volunteer-driver service; 4.0 reorganized the scope into core services, utilities, and packages. |
+| Prepared by / Date | Group 7 — October 29, 2026 |
+| Version | 4.3. Adds multi-station event check-in (WBS 1.3.3) and per-station check-in statistics (1.3.4), modeled on the MST v1 tap-in and event stats pages. 4.2: Community Events becomes a core service, separate from Rooms and linked to it by “Pending room”; Home Care ranks below Community Events; Donations becomes a supporting Give service; every core service has a package (adds Host an Event and Errand Run); adds the Organizations directory and org pages, including campus centers. 4.1 made Shuttle a volunteer-driver service; 4.0 reorganized the scope into core services, utilities, and packages. |
 
 ### Project Justification
 
@@ -73,7 +73,7 @@ Best Community Service is a non-profit that supports the local community from it
 
 ## Deliverable 2: Work Breakdown Structure (WBS)
 
-Level 0 is the Home Page. Services 1–5 are the five core services, led by Community Events; 6–9 are supporting services (6 is Donations and Giving); 10 holds the package services, with at least one package per core service; 11 the common utilities (COTS); 12 the platform services; 13 the legacy data migration. Following the SE 3290 guidance, 14–16 separate planning & managing, the working prototype, and system build & deployment. (WP) marks work packages. Total: **181 elements, 129 work packages**.
+Level 0 is the Home Page. Services 1–5 are the five core services, led by Community Events; 6–9 are supporting services (6 is Donations and Giving); 10 holds the package services, with at least one package per core service; 11 the common utilities (COTS); 12 the platform services; 13 the legacy data migration. Following the SE 3290 guidance, 14–16 separate planning & managing, the working prototype, and system build & deployment. (WP) marks work packages. Total: **183 elements, 131 work packages**.
 
 - **Home Page (Level 0)**
 - **1 Service 1: Community Events**
@@ -86,6 +86,8 @@ Level 0 is the Home Page. Services 1–5 are the five core services, led by Comm
   - 1.3 Discovery & Attendance
     - 1.3.1 Event listings & filters *(WP)*
     - 1.3.2 Registration & check-in *(WP)*
+    - 1.3.3 Multi-station check-in *(WP)*
+    - 1.3.4 Station check-in statistics *(WP)*
 - **2 Service 2: Rooms**
   - 2.1 Room Catalog & Availability
     - 2.1.1 Room catalog *(WP)*
@@ -276,6 +278,8 @@ The scope baseline is the approved Scope Statement (Deliverable 1), the WBS (Del
 | 1.3 | Discovery & Attendance | Find, register for, and check into events. | Capacity respected. | features/events | 1.1 |
 | 1.3.1 | Event listings & filters (WP) | Upcoming events with filters by organization, category, and “no room needed”, plus a mini month calendar. | Filters combine; results match the calendar. | reuses 11.1, 11.2 | 11.1, 11.2 |
 | 1.3.2 | Registration & check-in (WP) | Register (incl. guests) and kiosk check-in by ISU card, NetID, or QR. | Capacity respected; duplicates prevented. | features/checkin/Kiosk | 12.1 |
+| 1.3.3 | Multi-station check-in (WP) | One event can have several check-in stations (e.g., Station A main entrance, B food trucks, C crafts, D volunteer desk). Organizers add stations with a name, location, and open hours; each station gets its own kiosk link and QR. The kiosk works like the MST v1 tap-in page: ISU card tap, NetID, QR, or guest name, with an optional access key. | Every check-in records the event and the station; a person counts once per event however many stations they visit; a kiosk shows only its own station. | features/checkin/StationKiosk, events/stations.py | 1.3.2, 12.11 |
+| 1.3.4 | Station check-in statistics (WP) | Event stats for all stations combined or any selected stations: total check-ins, unique attendees, per-station counts, hourly buckets, and major, classification, and college breakdowns as in MST v1 event stats; CSV export. | Per-station totals add up to the event total; filters change every chart and table; export matches the selected stations. | features/checkin/StationStats, analytics/checkins.py | 1.3.3, 9.7.1 |
 | 2 | Rooms | Rent rooms and the hall for meetings, weddings, memorials, celebrations, and events; equipment and outside catering are room add-ons. A booking can also be posted as a public community event (1.2.2). | A room can be found, booked, paid for, and used, with add-ons, without double-booking. | rooms app, features/rooms | 11, 12 |
 | 2.1 | Room Catalog & Availability | What can be booked and when. | Catalog matches bookable rooms. | rooms/models.py | 12.7 |
 | 2.1.1 | Room catalog (WP) | Rooms with capacity, layout, photos, accessibility, and fee. | All active rooms listed. | features/rooms/Catalog | 12.8 |
@@ -433,7 +437,7 @@ The scope baseline is the approved Scope Statement (Deliverable 1), the WBS (Del
 | 15.1.1 | Home, services, and login (WP) | Home with search, 5 cores, 5 packages, month calendar, and Give band; services list; login. | Matches wireframe. | Figma | 14.3.1 |
 | 15.1.2 | Core service screens (WP) | Community Events, Rooms, Classes, Shuttle, and Home Care, each with a request form and a Packages section; a separate Give (Donations) page. | All 5 request flows clickable. | Figma | 14.3.1 |
 | 15.1.3 | Packages and calendar screens (WP) | Package flows and month/week/day/list calendar. | Each package flow clickable. | Figma | 14.3.1 |
-| 15.1.4 | Dashboard and role views (WP) | Personal dashboard and role-based views, including staff check-in, attendance, and weekly/monthly/yearly report screens (supporting). | Role switcher works. | Figma | 14.3.1 |
+| 15.1.4 | Dashboard and role views (WP) | Personal dashboard and role-based views, including staff check-in, multi-station kiosk check-in and per-station stats, attendance, and weekly/monthly/yearly report screens (supporting). | Role switcher works. | Figma | 14.3.1 |
 | 15.1.5 | Organization screens (WP) | Organizations directory and org pages: Asian Student Union, Japanese Association, Engineers Without Borders, Pappajohn Center for Entrepreneurship, Student Innovation Center. | Every directory card opens its org page. | Figma | 14.3.1 |
 | 15.2 | Validation & iteration (WP) | Review and refine. | Feedback addressed. | review notes | 15.1 |
 | 15.3 | Submission package (WP) | HTML source and screenshots. | Submitted on time. | source, screenshots | 15.2 |
