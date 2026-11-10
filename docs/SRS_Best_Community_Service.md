@@ -2,14 +2,14 @@
 
 **Best Community Service Platform**  
 SE 3290: Software Project Management · Group 7 · Iowa State University  
-Version 3.3 (Draft) — October 29, 2026
+Version 3.4 (Draft) — November 10, 2026
 
 
 ## 1. Introduction
 
 ### 1.1 Purpose
 
-This document specifies the requirements of the Best Community Service Platform, organized around five core services, supporting services, common utilities, and package services (Scope Deliverables v4.3, WBS 14.2).
+This document specifies the requirements of the Best Community Service Platform, organized around five core services, supporting services, common utilities, and package services (Scope Deliverables v4.4, WBS 14.2).
 
 ### 1.2 Scope
 
@@ -27,6 +27,7 @@ An interactive website for Best Community Service, a non-profit that supports th
 | Common utility (COTS) | A shared, off-the-shelf style component used by every service: Calendar, List, Form, Search, Notifications. |
 | Third-party vendor | An approved outside caterer paid directly by the renter. |
 | Clearance | A verified volunteer requirement (training, background check, driver verification) with expiry. |
+| Prototype I / Prototype II | The submitted Figma prototype (I) and its revised copy (II) with step-by-step service flows, service-state screens, and the refreshed color system (WBS 15). |
 | Must / Should / Could | Required / important but deferrable / nice to have. |
 
 ## 2. Overall Description
@@ -64,11 +65,11 @@ An interactive website for Best Community Service, a non-profit that supports th
 
 - Best Community Service is a recognized ISU campus organization (OI-1).
 - Shuttle, Home Care, and most Community Events are free; Rooms and some Classes charge fees; catering is paid to vendors directly.
-- User roles and permissions follow Scope Deliverables v4.3, Appendices A–B.
+- User roles and permissions follow Scope Deliverables v4.4, Appendices A–B.
 
 ## 3. Specific Requirements
 
-90 functional requirements (81 Must), each traced to Scope Deliverables v4.3.
+90 functional requirements (81 Must), each traced to Scope Deliverables v4.4.
 
 #### 1. Community Events
 
@@ -205,7 +206,7 @@ An interactive website for Best Community Service, a non-profit that supports th
 | FR-11.3 | The system shall provide a public community calendar, a personal calendar, and role-filtered staff calendars; private bookings show as “Reserved” and public events show their room when they have one. | Must | 11.1.3 |
 | FR-11.4 | The system could provide personal and per-service iCal feeds. | Could | 11.1.4 |
 | FR-11.5 | All lists and tables shall support sorting, filtering, pagination, and keyboard use. | Must | 11.2 |
-| FR-11.6 | All forms shall use one accessible form framework with labelled fields, announced errors, saved drafts, and multi-step package forms. | Must | 11.3 |
+| FR-11.6 | All forms shall use one accessible form framework with labelled fields, announced errors, saved drafts, and multi-step package forms; every core service request shall be a step-by-step flow with a step indicator, Back and Next actions, and a review step before submitting. | Must | 11.3, 15.1.6 |
 | FR-11.7 | A site-wide search shall find events, rooms, classes, rides, home help, and organizations by keyword and meaning (pgvector). | Must | 11.4 |
 | FR-11.8 | The system shall send email and in-app notifications and reminders for every request and status change, including when a pending event publishes. | Must | 11.5 |
 
@@ -236,8 +237,8 @@ An interactive website for Best Community Service, a non-profit that supports th
 | NFR-5 | Privacy | Home-help addresses and clearance documents restricted and audited; FERPA for student data; anonymous donors never exposed. |
 | NFR-6 | Safety | No uncleared volunteer can drive riders, teach, or do in-home tasks. |
 | NFR-7 | Payments | No card data stored or processed; payments happen on Marketplace, Foundation, or vendor pages. |
-| NFR-8 | Accessibility | WCAG 2.1 AA, including the calendar (keyboard navigation between days, screen-reader day summaries). |
-| NFR-9 | Brand and style | ISU Web Style and Story Guide: cardinal with white text; gold as non-text accent only, never next to black; header with utility row and site bar (3–7 links); Oxford comma, no ampersands, spaced en dashes in site copy. |
+| NFR-8 | Accessibility | WCAG 2.1 AA, including the calendar (keyboard navigation between days, screen-reader day summaries); text contrast of at least 4.5:1 (3:1 for large text) and 3:1 for controls; color is never the only cue (calendar chips have labels and a legend). |
+| NFR-9 | Brand and style | ISU Web Style and Story Guide with a 60-30-10 color distribution: neutral backgrounds (about 60%), cardinal and burgundy brand areas with ISU browns (about 30%), and accents (about 10%). Buttons are cardinal with white text, or white with cardinal text on dark bands; gold only as a non-text accent, never next to black; ISU secondary colors (blue, navy, green, khaki) only as calendar service colors. Header with utility row and a white site bar (3–7 links); Oxford comma, no ampersands, spaced en dashes in site copy. |
 | NFR-10 | Usability | Any core service or package can be requested in under 3 minutes (UAT). |
 | NFR-11 | Maintainability | Services use the shared utilities; coverage ≥ 80% backend / ≥ 70% frontend; Playwright E2E per core service and package. |
 
@@ -251,6 +252,7 @@ An interactive website for Best Community Service, a non-profit that supports th
 | OI-4 | Confirm Student Engagement lead times and our proposed adviser step, including for room-linked pending events. |
 | OI-5 | Confirm with the Pappajohn Center for Entrepreneurship and the Student Innovation Center what they want on their org pages; the prototype uses example content. |
 | OI-6 | Schedule the Map / Location utility (currently backlog). |
+| OI-7 | Confirm with the instructor which prototype is graded; Prototype II is the current design and Prototype I is kept as submitted. |
 
 ### Approval
 

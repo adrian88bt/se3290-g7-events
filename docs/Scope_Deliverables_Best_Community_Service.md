@@ -2,7 +2,7 @@
 
 **Best Community Service Platform**  
 SE 3290: Software Project Management · Group 7 · Iowa State University  
-Version 4.3 — October 29, 2026
+Version 4.4 — November 10, 2026
 
 
 ## Deliverable 1: Project Scope Statement
@@ -10,8 +10,8 @@ Version 4.3 — October 29, 2026
 | Item | Detail |
 |---|---|
 | Project Title | Best Community Service Platform |
-| Prepared by / Date | Group 7 — October 29, 2026 |
-| Version | 4.3. Adds multi-station event check-in (WBS 1.3.3) and per-station check-in statistics (1.3.4), modeled on the MST v1 tap-in and event stats pages. 4.2: Community Events becomes a core service, separate from Rooms and linked to it by “Pending room”; Home Care ranks below Community Events; Donations becomes a supporting Give service; every core service has a package (adds Host an Event and Errand Run); adds the Organizations directory and org pages, including campus centers. 4.1 made Shuttle a volunteer-driver service; 4.0 reorganized the scope into core services, utilities, and packages. |
+| Prepared by / Date | Group 7 — November 10, 2026 |
+| Version | 4.4. Adds Prototype II, a revised copy of the working prototype: step-by-step flows for the five core services (WBS 15.1.6), service-state and utility screens such as notifications, search results, waitlist, room agreement and fee, declined room, and package failure (15.1.7), and a 60-30-10 color system with ISU browns, red-and-white buttons, and a WCAG 2.1 AA contrast audit (15.4). Prototype I stays as submitted. 4.3: Adds multi-station event check-in (WBS 1.3.3) and per-station check-in statistics (1.3.4), modeled on the MST v1 tap-in and event stats pages. 4.2: Community Events becomes a core service, separate from Rooms and linked to it by “Pending room”; Home Care ranks below Community Events; Donations becomes a supporting Give service; every core service has a package (adds Host an Event and Errand Run); adds the Organizations directory and org pages, including campus centers. 4.1 made Shuttle a volunteer-driver service; 4.0 reorganized the scope into core services, utilities, and packages. |
 
 ### Project Justification
 
@@ -46,7 +46,7 @@ Best Community Service is a non-profit that supports the local community from it
 - WBS 1–12: core, supporting, package services, common utilities, platform services, including staff functions for the full system.
 - Migration of legacy Makerspace Tracker events data (13).
 - **Planning & managing:** SRS, design document, PM plan (14).
-- **Working prototype:** Figma user-side screens (15).
+- **Working prototype:** Figma user-side screens (15): Prototype I (as submitted) and Prototype II (step-by-step service flows, service-state screens, and the refreshed color system).
 - **Building & deploying:** client, server, database, hosting, CI/CD, testing, training (16).
 
 ### Out of Scope / Backlog
@@ -73,7 +73,7 @@ Best Community Service is a non-profit that supports the local community from it
 
 ## Deliverable 2: Work Breakdown Structure (WBS)
 
-Level 0 is the Home Page. Services 1–5 are the five core services, led by Community Events; 6–9 are supporting services (6 is Donations and Giving); 10 holds the package services, with at least one package per core service; 11 the common utilities (COTS); 12 the platform services; 13 the legacy data migration. Following the SE 3290 guidance, 14–16 separate planning & managing, the working prototype, and system build & deployment. (WP) marks work packages. Total: **183 elements, 131 work packages**.
+Level 0 is the Home Page. Services 1–5 are the five core services, led by Community Events; 6–9 are supporting services (6 is Donations and Giving); 10 holds the package services, with at least one package per core service; 11 the common utilities (COTS); 12 the platform services; 13 the legacy data migration. Following the SE 3290 guidance, 14–16 separate planning & managing, the working prototype, and system build & deployment. (WP) marks work packages. Total: **186 elements, 134 work packages**.
 
 - **Home Page (Level 0)**
 - **1 Service 1: Community Events**
@@ -247,8 +247,11 @@ Level 0 is the Home Page. Services 1–5 are the five core services, led by Comm
     - 15.1.3 Packages and calendar screens *(WP)*
     - 15.1.4 Dashboard and role views *(WP)*
     - 15.1.5 Organization screens *(WP)*
+    - 15.1.6 Step-by-step core service flows *(WP)*
+    - 15.1.7 Service states and utility screens *(WP)*
   - 15.2 Validation & iteration *(WP)*
   - 15.3 Submission package *(WP)*
+  - 15.4 Prototype II design system and accessibility pass *(WP)*
 - **16 System Build, Testing & Deployment**
   - 16.1 Frontend development *(WP)*
   - 16.2 Backend development *(WP)*
@@ -432,15 +435,18 @@ The scope baseline is the approved Scope Statement (Deliverable 1), the WBS (Del
 | 14.5 | Monitoring & Change Control (WP) | Status, backlog, change requests. | Changes approved before work. | change log | 14.4 |
 | 14.6 | Stakeholder Coordination (WP) | Student Engagement, ISU Foundation, Marketplace/COA, catering vendors. | Rules signed off. | meeting notes | 14.2 |
 | 14.7 | Project Closure (WP) | Final presentation, report, lessons learned. | Deliverables accepted. | final report | 15, 16 |
-| 15 | Working Prototype | Interactive user-facing mockup in Figma (plus HTML source and screenshots). | All user-side screens navigable; submitted. | Figma prototype | 14.3 |
+| 15 | Working Prototype | Interactive user-facing mockup in Figma, as Prototype I (submitted) and Prototype II (revised), plus HTML source and screenshots. | All user-side screens navigable; submitted. | Figma prototype | 14.3 |
 | 15.1 | Prototype Screens | Screens from the design screen list. | Every listed screen present. | Figma frames | 14.3.2 |
 | 15.1.1 | Home, services, and login (WP) | Home with search, 5 cores, 5 packages, month calendar, and Give band; services list; login. | Matches wireframe. | Figma | 14.3.1 |
 | 15.1.2 | Core service screens (WP) | Community Events, Rooms, Classes, Shuttle, and Home Care, each with a request form and a Packages section; a separate Give (Donations) page. | All 5 request flows clickable. | Figma | 14.3.1 |
 | 15.1.3 | Packages and calendar screens (WP) | Package flows and month/week/day/list calendar. | Each package flow clickable. | Figma | 14.3.1 |
 | 15.1.4 | Dashboard and role views (WP) | Personal dashboard and role-based views, including staff check-in, multi-station kiosk check-in and per-station stats, attendance, and weekly/monthly/yearly report screens (supporting). | Role switcher works. | Figma | 14.3.1 |
 | 15.1.5 | Organization screens (WP) | Organizations directory and org pages: Asian Student Union, Japanese Association, Engineers Without Borders, Pappajohn Center for Entrepreneurship, Student Innovation Center. | Every directory card opens its org page. | Figma | 14.3.1 |
+| 15.1.6 | Step-by-step core service flows (WP) | Prototype II: four linked steps for each core service, with a step indicator, Back and Next, and a summary panel – event registration (40a–40d), room booking (41a–41d), class enrollment (42a–42d), ride request (43a–43d), and home help request (44a–44d). | Every request button on a core page opens its flow; each flow ends on the dashboard and calendar. | Figma (Prototype II) | 15.1.2, 11.3 |
+| 15.1.7 | Service states and utility screens (WP) | Search results (45), notifications (46), ride not matched in a package (40e), room agreement and fee (41e), booking confirmed and pending event published (41f), room declined (41g), and class waitlist (42e). | Each screen traces to its SRS requirement (FR-11.7, FR-11.8, FR-10.7, FR-2.4, FR-1.5, FR-1.6, FR-3.3). | Figma (Prototype II) | 15.1.6 |
 | 15.2 | Validation & iteration (WP) | Review and refine. | Feedback addressed. | review notes | 15.1 |
 | 15.3 | Submission package (WP) | HTML source and screenshots. | Submitted on time. | source, screenshots | 15.2 |
+| 15.4 | Prototype II design system and accessibility pass (WP) | 60-30-10 color distribution: neutral backgrounds, cardinal and burgundy brand areas, and ISU browns for giving and staff areas; ISU secondary colors only on the calendar; cardinal buttons with white text; contrast audit of every text layer. | No text below WCAG 2.1 AA contrast; Prototype I unchanged. | Figma (Prototype II) | 15.2 |
 | 16 | System Build, Testing & Deployment | Building and deploying the complete system. | System deployed and accepted. | — | 1–13 |
 | 16.1 | Frontend development (WP) | Next.js + MUI + TypeScript features. | UI criteria met. | frontend/ | 15, 12.6 |
 | 16.2 | Backend development (WP) | Django apps and DRF endpoints. | API criteria met. | backend/ | 12.2, 12.4 |
