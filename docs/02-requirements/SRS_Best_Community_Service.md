@@ -2,7 +2,7 @@
 
 **Best Community Service Platform**  
 SE 3290: Software Project Management · Group 7 · Iowa State University  
-Version 3.5 (Draft) — November 12, 2026  
+Version 3.6 (Draft) — November 13, 2026  
 Prepared in the format of IEEE Std 830-1998 and ISO/IEC/IEEE 29148:2018
 
 ## Revision History
@@ -15,6 +15,7 @@ Prepared in the format of IEEE Std 830-1998 and ISO/IEC/IEEE 29148:2018
 | 3.3 | October 29, 2026 | Multi-station event check-in and per-station statistics (FR-1.9 to FR-1.14). | Group 7 |
 | 3.4 | November 10, 2026 | Prototype II: step-by-step request flows (FR-11.6), contrast targets (NFR-8), 60-30-10 color rules (NFR-9), OI-7. | Group 7 |
 | 3.5 | November 12, 2026 | Restructured to the IEEE 830 / ISO/IEC/IEEE 29148 outline: references, product perspective, user characteristics, constraints, apportioning, external interface requirements, verification methods, and quality attributes. NFR-9 allows ISU secondary colors for status badges; adds NFR-12 Portability. | Group 7 |
+| 3.6 | November 13, 2026 | Benchmarked against the Student Innovation Center’s LibCal and event request process [11]: community event proposals and review times (FR-1.15 to FR-1.19), room booking tiers, windows, and daily limits, and a room door panel (FR-2.9 to FR-2.11), featured org programs (FR-8.7), calendar search and filters (FR-11.9); FR-2.3 and FR-11.4 revised; OI-9. | Group 7 |
 
 ## 1. Introduction
 
@@ -64,6 +65,7 @@ The platform shall let the community find and request services in under three mi
 | [8] | U.S. Department of Education, Family Educational Rights and Privacy Act (FERPA). |
 | [9] | Iowa State University Student Engagement, student organization recognition and event authorization policies. |
 | [10] | Makerspace Tracker (MST v1) event tap-in and event statistics pages (legacy system). |
+| [11] | Group 7, How the Student Innovation Center Hosts Events (benchmark research), November 13, 2026. |
 
 ### 1.5 Overview
 
@@ -180,7 +182,7 @@ The platform is a new, self-contained web application for Best Community Service
 
 ### 3.2 Functional Requirements
 
-90 functional requirements (81 Must), organized by service and traced to Scope Deliverables v4.4 [3]. Verification: T = test, D = demonstration, I = inspection, A = analysis.
+100 functional requirements (85 Must), organized by service and traced to Scope Deliverables v4.4 [3]. Verification: T = test, D = demonstration, I = inspection, A = analysis.
 
 #### 3.2.1 Community Events
 
@@ -200,6 +202,11 @@ The platform is a new, self-contained web application for Best Community Service
 | FR-1.12 | Staff shall view event check-in statistics for all stations combined or for any selected stations: total check-ins, unique attendees, check-ins per station, and hourly buckets. | Must | T | 1.3.4 |
 | FR-1.13 | Station statistics should include major, classification, and college breakdowns as in the MST v1 event stats page, and per-station totals shall add up to the event total. | Should | T | 1.3.4 |
 | FR-1.14 | Staff shall export check-ins for the selected stations to CSV. | Must | T | 1.3.4 |
+| FR-1.15 | Community members without an organization shall propose an event through a short form (name, host, date, description, and where it is); proposals are reviewed by the Events Coordinator before they publish. Org officers and staff use the full event builder. | Must | T | 1.1.1 |
+| FR-1.16 | The system shall tell the requester the review time when an event proposal or event-space request is sent: a reply within 3 business days, with requests sent Friday to Sunday reviewed the next Monday, and a note that a request does not guarantee a room. | Should | I | 1.1.2 |
+| FR-1.17 | Event requests should include setup and promotion options: AV needs, signs or a banner, listing on the community calendar, and a request to be featured. | Should | T | 1.1.1, 2.3.1 |
+| FR-1.18 | Each event page shall show its audience tags (for example All ages, Families, Seniors, ISU students) and category, and users shall filter events by audience. | Should | D | 1.3.1 |
+| FR-1.19 | Event pages shall offer “Add to calendar” as an .ics file and a Google Calendar link; staff may mark events as Featured, and the Events page and calendar shall filter by Featured. | Should | T | 1.3.1, 11.1.4 |
 
 #### 3.2.2 Rooms
 
@@ -207,12 +214,15 @@ The platform is a new, self-contained web application for Best Community Service
 |---|---|---|---|---|
 | FR-2.1 | The system shall list rooms with capacity, layout, photos, accessibility features, and fee. | Must | D | 2.1.1 |
 | FR-2.2 | Room availability shall be shown in the shared Calendar in month, week, and day views. | Must | T | 2.1.2 |
-| FR-2.3 | Members shall request a room time slot through the shared Form; the Rooms Coordinator approves; the database shall reject overlapping bookings. | Must | T | 2.2.1 |
+| FR-2.3 | Members shall request a room time slot through the shared Form; bookings of rooms set to review are approved by the Rooms Coordinator (FR-2.9); the database shall reject overlapping bookings. | Must | T | 2.2.1 |
 | FR-2.4 | A booking shall be confirmed only after the renter accepts the rental agreement and a Marketplace payment reference is recorded. | Must | T | 2.2.2 |
 | FR-2.5 | A renter should be able to post the booking as a public community event, which follows the Pending-room rule (FR-1.5). | Should | T | 2.2.1, 1.2.2 |
 | FR-2.6 | Renters should add equipment (tables, chairs, AV, tents) to a booking; reserved quantities shall never exceed stock. | Should | T | 2.3.1 |
 | FR-2.7 | Renters shall be able to choose an approved third-party caterer for a booking; the request is sent to the vendor and the renter pays the vendor directly. | Must | T | 2.3.2 |
 | FR-2.8 | Only vendors on the approved list (meeting ISU food-safety requirements) shall be selectable; allergen information shall be displayed. | Must | T | 2.3.3 |
+| FR-2.9 | Each room shall have a booking tier set by the Rooms Coordinator: “Books instantly” (self-service, such as meeting rooms) or “Needs review” with the approving role named (such as halls and outdoor spaces); the tier shall show on room cards and in the booking summary. | Must | T | 2.2.1 |
+| FR-2.10 | Each room type shall have a booking window and a daily limit, enforced when booking; defaults are meeting rooms up to 30 days ahead and 3 hours a day per member, and review spaces up to 90 days ahead (OI-9). | Must | T | 2.2.1, 12.11 |
+| FR-2.11 | A room door panel could show the room’s current status, the time it is free until, and today’s bookings (private bookings shown as “Reserved”), and let a signed-in member book an instant-tier room for 30 or 60 minutes. | Could | D | 2.1.2 |
 
 #### 3.2.3 Classes
 
@@ -281,6 +291,7 @@ The platform is a new, self-contained web application for Best Community Service
 | FR-8.4 | Student Engagement shall set each student org’s tier and renewal status; inactive orgs cannot host public events. | Must | T | 8.2 |
 | FR-8.5 | Presidents shall assign officers; the database allows one President and one Treasurer at a time. | Must | T | 8.3 |
 | FR-8.6 | Orgs should adopt recurring services that create shifts automatically — e.g., the Asian Student Union’s monthly leaf-raking day, a Japanese Association culture class, or a Pappajohn Center workshop. | Should | T | 8.4 |
+| FR-8.7 | An org page should feature a recurring signature program (for example a Repair Café at the Student Innovation Center) with its next date, partners, volunteer roles, sign-up, and “Add to calendar”. | Should | D | 8.1.2, 8.4 |
 
 #### 3.2.9 Reporting, Impact & Awards (supporting)
 
@@ -315,11 +326,12 @@ The platform is a new, self-contained web application for Best Community Service
 | FR-11.1 | The Calendar shall provide a month view with color-coded service chips, a legend, a today marker, and service filters. | Must | D | 11.1.1 |
 | FR-11.2 | The month view shall break down into week, day, and list views, keeping the selected date and filters. | Must | T | 11.1.2 |
 | FR-11.3 | The system shall provide a public community calendar, a personal calendar, and role-filtered staff calendars; private bookings show as “Reserved” and public events show their room when they have one. | Must | D | 11.1.3 |
-| FR-11.4 | The system could provide personal and per-service iCal feeds. | Could | D | 11.1.4 |
+| FR-11.4 | The system should provide personal and per-service iCal feeds, offered as “Subscribe (.ics)” on every calendar view. | Should | D | 11.1.4 |
 | FR-11.5 | All lists and tables shall support sorting, filtering, pagination, and keyboard use. | Must | T | 11.2 |
 | FR-11.6 | All forms shall use one accessible form framework with labelled fields, announced errors, saved drafts, and multi-step package forms; every core service request shall be a step-by-step flow with a step indicator, Back and Next actions, and a review step before submitting. | Must | T | 11.3, 15.1.6 |
 | FR-11.7 | A site-wide search shall find events, rooms, classes, rides, home help, and organizations by keyword and meaning (pgvector). | Must | T | 11.4 |
 | FR-11.8 | The system shall send email and in-app notifications and reminders for every request and status change, including when a pending event publishes. | Must | T | 11.5 |
+| FR-11.9 | Every calendar view shall have a search field and a filter panel (services, cost and access, host, and Featured); search results shall dim non-matching items on the calendar and list the matches below it. | Must | T | 11.1.1, 11.4 |
 
 #### 3.2.12 Platform Services
 
@@ -387,22 +399,23 @@ See section 2.4 for the technology stack and policies the design shall follow.
 | OI-6 | Schedule the Map / Location utility (currently backlog). |
 | OI-7 | Confirm with the instructor which prototype is graded; Prototype II is the current design and Prototype I is kept as submitted. |
 | OI-8 | Choose the email and text-message providers for notifications (SI-4). |
+| OI-9 | Confirm room booking tiers, booking windows, daily limits, and whether door panels will be installed (FR-2.9 to FR-2.11). |
 
 ## Appendix B: Traceability Summary
 
 | Section | Service | Requirements | Must | WBS |
 |---|---|---|---|---|
-| 3.2.1 | Community Events | 14 | 13 | 1 |
-| 3.2.2 | Rooms | 8 | 6 | 2 |
+| 3.2.1 | Community Events | 19 | 14 | 1 |
+| 3.2.2 | Rooms | 11 | 8 | 2 |
 | 3.2.3 | Classes | 8 | 7 | 3 |
 | 3.2.4 | Shuttle | 7 | 7 | 4 |
 | 3.2.5 | Home Care | 8 | 8 | 5 |
 | 3.2.6 | Donations and Giving (supporting) | 5 | 4 | 6 |
 | 3.2.7 | Volunteering (supporting) | 4 | 4 | 7 |
-| 3.2.8 | Organizations & Partners (supporting) | 6 | 4 | 8 |
+| 3.2.8 | Organizations & Partners (supporting) | 7 | 4 | 8 |
 | 3.2.9 | Reporting, Impact & Awards (supporting) | 7 | 6 | 9 |
 | 3.2.10 | Packages (composite services) | 9 | 9 | 10 |
-| 3.2.11 | Common Utilities (COTS) | 8 | 7 | 11 |
+| 3.2.11 | Common Utilities (COTS) | 9 | 8 | 11 |
 | 3.2.12 | Platform Services | 5 | 5 | 12 |
 | 3.2.13 | Data Migration | 1 | 1 | 13 |
 

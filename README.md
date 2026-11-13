@@ -17,15 +17,18 @@ SE 3290 Group 7. A community services website organized around:
 
 ## Documentation
 
+Documents live in [`docs/`](docs/), one numbered folder per document. See [`docs/README.md`](docs/README.md) for what each one is for.
+
 | Document | Formats |
 |---|---|
-| Scope Deliverables v4.4 (Scope Statement, WBS, WBS Dictionary, Appendices A–D) | [Markdown](docs/Scope_Deliverables_Best_Community_Service.md) · [PDF](docs/Scope_Deliverables_Best_Community_Service.pdf) · [Word](docs/Scope_Deliverables_Best_Community_Service.docx) |
-| Software Requirements Specification v3.5 (IEEE 830 / ISO/IEC/IEEE 29148 format) | [Markdown](docs/SRS_Best_Community_Service.md) · [PDF](docs/SRS_Best_Community_Service.pdf) · [Word](docs/SRS_Best_Community_Service.docx) |
-| Planned Features for Stakeholders (as of November 13, 2026) | [Markdown](docs/Stakeholder_Feature_Overview.md) · [PDF](docs/Stakeholder_Feature_Overview.pdf) · [Word](docs/Stakeholder_Feature_Overview.docx) |
-| Working Prototype submission (Prototype I and Prototype II, screen descriptions and screenshots) | [PDF](docs/Working_Prototype.pdf) |
-| Project schedule (ClickUp Gantt chart) | [PDF](docs/Project_Schedule_ClickUp.pdf) |
+| Scope Deliverables v4.4 (Scope Statement, WBS, WBS Dictionary, Appendices A–D) | [Markdown](docs/01-scope/Scope_Deliverables_Best_Community_Service.md) · [PDF](docs/01-scope/Scope_Deliverables_Best_Community_Service.pdf) · [Word](docs/01-scope/Scope_Deliverables_Best_Community_Service.docx) |
+| Software Requirements Specification v3.6 (IEEE 830 / ISO/IEC/IEEE 29148 format) | [Markdown](docs/02-requirements/SRS_Best_Community_Service.md) · [PDF](docs/02-requirements/SRS_Best_Community_Service.pdf) · [Word](docs/02-requirements/SRS_Best_Community_Service.docx) |
+| Working Prototype submission (Prototype I and Prototype II, screen descriptions and screenshots) | [PDF](docs/03-prototype/Working_Prototype.pdf) |
+| Project schedule (ClickUp Gantt chart) | [PDF](docs/04-schedule/Project_Schedule_ClickUp.pdf) |
+| Planned Features for Stakeholders (as of November 13, 2026) | [Markdown](docs/05-stakeholders/Stakeholder_Feature_Overview.md) · [PDF](docs/05-stakeholders/Stakeholder_Feature_Overview.pdf) · [Word](docs/05-stakeholders/Stakeholder_Feature_Overview.docx) |
+| How the Student Innovation Center Hosts Events (benchmark research) | [Markdown](docs/06-research/SIC_Event_Hosting_Research.md) · [PDF](docs/06-research/SIC_Event_Hosting_Research.pdf) · [Word](docs/06-research/SIC_Event_Hosting_Research.docx) |
 
-Earlier versions (Scope v4.1–v4.3, SRS v3.1–v3.4, and the ISU org events platform) are in [`docs/archive/`](docs/archive/).
+Earlier versions (Scope v4.1–v4.3, SRS v3.1–v3.5, and the ISU org events platform) are in [`docs/archive/`](docs/archive/).
 
 This repository is the **foundation**: project structure, tooling, CI, and a health check. No product
 features yet.
@@ -55,7 +58,7 @@ frontend/           Next.js app (App Router)
   src/stores/       Zustand stores
   e2e/              Playwright tests
 deploy/helm/        Kubernetes chart (placeholder)
-docs/               SRS and Scope Deliverables
+docs/               project documents, one numbered folder each (see docs/README.md)
 .github/workflows/  GitHub Actions CI (mirrors .gitlab-ci.yml)
 .gitlab-ci.yml      GitLab CI
 ```
