@@ -15,7 +15,7 @@ Prepared in the format of IEEE Std 830-1998 and ISO/IEC/IEEE 29148:2018
 | 3.3 | October 29, 2026 | Multi-station event check-in and per-station statistics (FR-1.9 to FR-1.14). | Group 7 |
 | 3.4 | November 10, 2026 | Prototype II: step-by-step request flows (FR-11.6), contrast targets (NFR-8), 60-30-10 color rules (NFR-9), OI-7. | Group 7 |
 | 3.5 | November 12, 2026 | Restructured to the IEEE 830 / ISO/IEC/IEEE 29148 outline: references, product perspective, user characteristics, constraints, apportioning, external interface requirements, verification methods, and quality attributes. NFR-9 allows ISU secondary colors for status badges; adds NFR-12 Portability. | Group 7 |
-| 3.6 | November 13, 2026 | Benchmarked against the Student Innovation Center’s LibCal and event request process [11]: community event proposals and review times (FR-1.15 to FR-1.19), room booking tiers, windows, and daily limits, and a room door panel (FR-2.9 to FR-2.11), featured org programs (FR-8.7), calendar search and filters (FR-11.9); FR-2.3 and FR-11.4 revised; OI-9. | Group 7 |
+| 3.6 | November 13, 2026 | Benchmarked against the Student Innovation Center’s LibCal and event request process [11]: community event proposals and review times (FR-1.15 to FR-1.19), room booking tiers, windows, and daily limits (FR-2.9, FR-2.10), featured org programs (FR-8.7), calendar search and filters (FR-11.9); FR-2.3 and FR-11.4 revised; OI-9. | Group 7 |
 
 ## 1. Introduction
 
@@ -182,7 +182,7 @@ The platform is a new, self-contained web application for Best Community Service
 
 ### 3.2 Functional Requirements
 
-100 functional requirements (85 Must), organized by service and traced to Scope Deliverables v4.4 [3]. Verification: T = test, D = demonstration, I = inspection, A = analysis.
+99 functional requirements (85 Must), organized by service and traced to Scope Deliverables v4.4 [3]. Verification: T = test, D = demonstration, I = inspection, A = analysis.
 
 #### 3.2.1 Community Events
 
@@ -222,7 +222,6 @@ The platform is a new, self-contained web application for Best Community Service
 | FR-2.8 | Only vendors on the approved list (meeting ISU food-safety requirements) shall be selectable; allergen information shall be displayed. | Must | T | 2.3.3 |
 | FR-2.9 | Each room shall have a booking tier set by the Rooms Coordinator: “Books instantly” (self-service, such as meeting rooms) or “Needs review” with the approving role named (such as halls and outdoor spaces); the tier shall show on room cards and in the booking summary. | Must | T | 2.2.1 |
 | FR-2.10 | Each room type shall have a booking window and a daily limit, enforced when booking; defaults are meeting rooms up to 30 days ahead and 3 hours a day per member, and review spaces up to 90 days ahead (OI-9). | Must | T | 2.2.1, 12.11 |
-| FR-2.11 | A room door panel could show the room’s current status, the time it is free until, and today’s bookings (private bookings shown as “Reserved”), and let a signed-in member book an instant-tier room for 30 or 60 minutes. | Could | D | 2.1.2 |
 
 #### 3.2.3 Classes
 
@@ -399,14 +398,14 @@ See section 2.4 for the technology stack and policies the design shall follow.
 | OI-6 | Schedule the Map / Location utility (currently backlog). |
 | OI-7 | Confirm with the instructor which prototype is graded; Prototype II is the current design and Prototype I is kept as submitted. |
 | OI-8 | Choose the email and text-message providers for notifications (SI-4). |
-| OI-9 | Confirm room booking tiers, booking windows, daily limits, and whether door panels will be installed (FR-2.9 to FR-2.11). |
+| OI-9 | Confirm room booking tiers, booking windows, and daily limits (FR-2.9, FR-2.10). |
 
 ## Appendix B: Traceability Summary
 
 | Section | Service | Requirements | Must | WBS |
 |---|---|---|---|---|
 | 3.2.1 | Community Events | 19 | 14 | 1 |
-| 3.2.2 | Rooms | 11 | 8 | 2 |
+| 3.2.2 | Rooms | 10 | 8 | 2 |
 | 3.2.3 | Classes | 8 | 7 | 3 |
 | 3.2.4 | Shuttle | 7 | 7 | 4 |
 | 3.2.5 | Home Care | 8 | 8 | 5 |

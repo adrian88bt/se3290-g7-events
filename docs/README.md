@@ -5,7 +5,7 @@ SE 3290 Group 7, Best Community Service. Folders are numbered in the order the p
 | Folder | Document | What it is for |
 |---|---|---|
 | [`01-scope/`](01-scope/) | Scope Deliverables v4.4 | Scope Statement, Work Breakdown Structure (186 elements), WBS Dictionary, and Appendices A–D. Defines what the project will and will not deliver. |
-| [`02-requirements/`](02-requirements/) | Software Requirements Specification v3.6 | What the system shall do, in IEEE 830 / ISO/IEC/IEEE 29148 format: 100 functional requirements, quality attributes, open issues, and traceability to the WBS. |
+| [`02-requirements/`](02-requirements/) | Software Requirements Specification v3.6 | What the system shall do, in IEEE 830 / ISO/IEC/IEEE 29148 format: 99 functional requirements, quality attributes, open issues, and traceability to the WBS. |
 | [`03-prototype/`](03-prototype/) | Working Prototype submission (PDF only) | Screen descriptions and screenshots of Prototype I (as submitted) and Prototype II (current design) from Figma. |
 | [`04-schedule/`](04-schedule/) | Project schedule (PDF only) | ClickUp Gantt chart screenshots: milestones, dependencies, and task owners. |
 | [`05-stakeholders/`](05-stakeholders/) | Planned Features for Stakeholders | A plain-language overview of planned features, who they serve, the timeline, and decisions needed from stakeholders. |

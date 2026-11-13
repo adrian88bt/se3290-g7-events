@@ -73,7 +73,7 @@ SICTR's model mostly confirms our design. The main gap: SICTR makes people use t
 | One Event Request Form covers space, AV, catering, signage, tours, partners, calendar listing | Host an Event package (room, publish, catering) and the event builder (55a–55g) | Add AV needs, signage, and "list on the calendar" to the builder and the community proposal form (64b) |
 | Staff reply with availability; "does not guarantee a reservation" | 64c says "in review" | Keep, and say the response time (SICTR: Friday–Sunday requests wait until Monday) |
 | Events Calendar with List and Month views, search, tags, featured filter | Calendar with search, filters, and four views | Add a "Featured" toggle and tag chips such as Public |
-| Electronic panels outside each room | Multi-station kiosks for event check-in | Optional: a room-door panel view showing today's bookings |
+| Electronic panels outside each room | Multi-station kiosks for event check-in | Not adopted here; room door panels are a separate project |
 | LibCal event pages show audience, category, sponsors, iCal and Google Calendar buttons | Event detail and registration (40a) | Add Audience tags and "Add to calendar" on event pages |
 | Signature programs get their own page with partners and volunteer sign-up | Org pages (27–31) and Community Needs (60) | Let an org page feature a recurring program, such as a Repair Café, with volunteer roles |
 | Approval for special spaces (Launch Pad needs a dean) | Student Engagement and adviser approval | Add a per-room "needs approval by" setting |
