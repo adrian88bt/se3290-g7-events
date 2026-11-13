@@ -21,6 +21,9 @@ SE 3290 Group 7. A community services website organized around:
 |---|---|
 | Scope Deliverables v4.4 (Scope Statement, WBS, WBS Dictionary, Appendices A–D) | [Markdown](docs/Scope_Deliverables_Best_Community_Service.md) · [PDF](docs/Scope_Deliverables_Best_Community_Service.pdf) · [Word](docs/Scope_Deliverables_Best_Community_Service.docx) |
 | Software Requirements Specification v3.5 (IEEE 830 / ISO/IEC/IEEE 29148 format) | [Markdown](docs/SRS_Best_Community_Service.md) · [PDF](docs/SRS_Best_Community_Service.pdf) · [Word](docs/SRS_Best_Community_Service.docx) |
+| Planned Features for Stakeholders (as of November 13, 2026) | [Markdown](docs/Stakeholder_Feature_Overview.md) · [PDF](docs/Stakeholder_Feature_Overview.pdf) · [Word](docs/Stakeholder_Feature_Overview.docx) |
+| Working Prototype submission (Prototype I and Prototype II, screen descriptions and screenshots) | [PDF](docs/Working_Prototype.pdf) |
+| Project schedule (ClickUp Gantt chart) | [PDF](docs/Project_Schedule_ClickUp.pdf) |
 
 Earlier versions (Scope v4.1–v4.3, SRS v3.1–v3.4, and the ISU org events platform) are in [`docs/archive/`](docs/archive/).
 
