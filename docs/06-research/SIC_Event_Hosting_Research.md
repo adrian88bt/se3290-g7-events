@@ -1,7 +1,7 @@
 ---
 title: "How the Student Innovation Center Hosts Events"
 subtitle: "Benchmark research for Best Community Service · SE 3290 Group 7"
-date: "As of November 13, 2026 · Prepared by Adrian Thongsavath"
+date: "Version 1.0 · As of November 13, 2026 · Prepared by Adrian Thongsavath"
 ---
 
 ## Summary

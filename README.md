@@ -4,11 +4,12 @@ SE 3290 Group 7. A community services website organized around:
 
 - **5 core services:** Community Events (with or without a room; an event at the center waits as
   "Pending room" until its booking is confirmed), Rooms (with equipment and third-party catering add-ons),
-  Classes, Shuttle (free rides from volunteer drivers), and Home Care (volunteer yard work, chores, errands).
+  Classes, Transportation (free rides from volunteer drivers; organizers can also offer a shuttle for their
+  event or class), and Home Care (volunteer yard work, chores, errands).
 - **Common utilities (COTS):** Calendar (month view that breaks down into week, day, and list),
   List, Form, Search, Notifications.
-- **Packages (at least one per core service):** Community Event + Shuttle, Host an Event, Room + Catering
-  (third-party vendor), Class + Shuttle, Errand Run (Home Care + Shuttle).
+- **Packages (at least one per core service):** Community Event + Transportation, Host an Event, Room + Catering
+  (third-party vendor), Class + Transportation, Errand Run (Home Care + Transportation).
 - **Supporting services:** Donations and Giving (its own Give page), volunteering, an Organizations
   directory with pages for ISU student orgs (such as the Asian Student Union and the Japanese Association)
   and campus centers (such as the Pappajohn Center for Entrepreneurship and the Student Innovation Center),
@@ -19,16 +20,16 @@ SE 3290 Group 7. A community services website organized around:
 
 Documents live in [`docs/`](docs/), one numbered folder per document. See [`docs/README.md`](docs/README.md) for what each one is for.
 
-| Document | Formats |
-|---|---|
-| Scope Deliverables v4.4 (Scope Statement, WBS, WBS Dictionary, Appendices A–D) | [Markdown](docs/01-scope/Scope_Deliverables_Best_Community_Service.md) · [PDF](docs/01-scope/Scope_Deliverables_Best_Community_Service.pdf) · [Word](docs/01-scope/Scope_Deliverables_Best_Community_Service.docx) |
-| Software Requirements Specification v3.6 (IEEE 830 / ISO/IEC/IEEE 29148 format) | [Markdown](docs/02-requirements/SRS_Best_Community_Service.md) · [PDF](docs/02-requirements/SRS_Best_Community_Service.pdf) · [Word](docs/02-requirements/SRS_Best_Community_Service.docx) |
-| Working Prototype submission (Prototype I and Prototype II, screen descriptions and screenshots) | [PDF](docs/03-prototype/Working_Prototype.pdf) |
-| Project schedule (ClickUp Gantt chart) | [PDF](docs/04-schedule/Project_Schedule_ClickUp.pdf) |
-| Planned Features for Stakeholders (as of November 13, 2026) | [Markdown](docs/05-stakeholders/Stakeholder_Feature_Overview.md) · [PDF](docs/05-stakeholders/Stakeholder_Feature_Overview.pdf) · [Word](docs/05-stakeholders/Stakeholder_Feature_Overview.docx) |
-| How the Student Innovation Center Hosts Events (benchmark research) | [Markdown](docs/06-research/SIC_Event_Hosting_Research.md) · [PDF](docs/06-research/SIC_Event_Hosting_Research.pdf) · [Word](docs/06-research/SIC_Event_Hosting_Research.docx) |
+| Document | Version and date | Formats |
+|---|---|---|
+| Scope Deliverables (Scope Statement, WBS, WBS Dictionary, Appendices A–D) | 4.5 · November 13, 2026 | [Markdown](docs/01-scope/Scope_Deliverables_Best_Community_Service.md) · [PDF](docs/01-scope/Scope_Deliverables_Best_Community_Service.pdf) · [Word](docs/01-scope/Scope_Deliverables_Best_Community_Service.docx) |
+| Software Requirements Specification (IEEE 830 / ISO/IEC/IEEE 29148 format) | 3.7 · November 13, 2026 | [Markdown](docs/02-requirements/SRS_Best_Community_Service.md) · [PDF](docs/02-requirements/SRS_Best_Community_Service.pdf) · [Word](docs/02-requirements/SRS_Best_Community_Service.docx) |
+| Working Prototype (Prototype I and Prototype II, screen descriptions and screenshots) | 1.1 · November 13, 2026 | [PDF](docs/03-prototype/Working_Prototype.pdf) |
+| Project schedule (ClickUp Gantt chart) | 1.0 · November 12, 2026 | [PDF](docs/04-schedule/Project_Schedule_ClickUp.pdf) |
+| Planned Features for Stakeholders | 1.1 · November 13, 2026 | [Markdown](docs/05-stakeholders/Stakeholder_Feature_Overview.md) · [PDF](docs/05-stakeholders/Stakeholder_Feature_Overview.pdf) · [Word](docs/05-stakeholders/Stakeholder_Feature_Overview.docx) |
+| How the Student Innovation Center Hosts Events (benchmark research) | 1.0 · November 13, 2026 | [Markdown](docs/06-research/SIC_Event_Hosting_Research.md) · [PDF](docs/06-research/SIC_Event_Hosting_Research.pdf) · [Word](docs/06-research/SIC_Event_Hosting_Research.docx) |
 
-Earlier versions (Scope v4.1–v4.3, SRS v3.1–v3.5, and the ISU org events platform) are in [`docs/archive/`](docs/archive/).
+Earlier versions (Scope v4.1–v4.4, SRS v3.1–v3.6, Working Prototype v1.0, stakeholder overview v1.0, and the ISU org events platform) are in [`docs/archive/`](docs/archive/).
 
 This repository is the **foundation**: project structure, tooling, CI, and a health check. No product
 features yet.

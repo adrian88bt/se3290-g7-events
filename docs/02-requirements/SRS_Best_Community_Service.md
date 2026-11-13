@@ -2,7 +2,7 @@
 
 **Best Community Service Platform**  
 SE 3290: Software Project Management · Group 7 · Iowa State University  
-Version 3.6 (Draft) — November 13, 2026  
+Version 3.7 (Draft) — November 13, 2026  
 Prepared in the format of IEEE Std 830-1998 and ISO/IEC/IEEE 29148:2018
 
 ## Revision History
@@ -16,16 +16,17 @@ Prepared in the format of IEEE Std 830-1998 and ISO/IEC/IEEE 29148:2018
 | 3.4 | November 10, 2026 | Prototype II: step-by-step request flows (FR-11.6), contrast targets (NFR-8), 60-30-10 color rules (NFR-9), OI-7. | Group 7 |
 | 3.5 | November 12, 2026 | Restructured to the IEEE 830 / ISO/IEC/IEEE 29148 outline: references, product perspective, user characteristics, constraints, apportioning, external interface requirements, verification methods, and quality attributes. NFR-9 allows ISU secondary colors for status badges; adds NFR-12 Portability. | Group 7 |
 | 3.6 | November 13, 2026 | Benchmarked against the Student Innovation Center’s LibCal and event request process [11]: community event proposals and review times (FR-1.15 to FR-1.19), room booking tiers, windows, and daily limits (FR-2.9, FR-2.10), featured org programs (FR-8.7), calendar search and filters (FR-11.9); FR-2.3 and FR-11.4 revised; OI-9. | Group 7 |
+| 3.7 | November 13, 2026 | Shuttle renamed Transportation; an organizer-run shuttle for an event or class (FR-4.8); package cards, in-flow package offers, and grouped package status (FR-10.10 to FR-10.12); header navigation, service tabs, and page tabs (UI-7, UI-8); public kiosk mode (FR-1.20), community needs (FR-7.5, FR-7.6), event reports and organization analytics (FR-9.8, FR-9.9), and the organization admin portal and shared event builder (FR-10.13, FR-10.14); traced to Scope Deliverables v4.5. | Group 7 |
 
 ## 1. Introduction
 
 ### 1.1 Purpose
 
-This document specifies the software requirements of the Best Community Service Platform (WBS 14.2 in Scope Deliverables v4.4). It is the agreement between Group 7 and the customer on what the system shall do, and the baseline for design, the working prototype, testing, and change control. Its readers are the customer and instructor, the Group 7 project team (developers, designers, and testers), and Iowa State University stakeholders such as Student Engagement.
+This document specifies the software requirements of the Best Community Service Platform (WBS 14.2 in Scope Deliverables v4.5). It is the agreement between Group 7 and the customer on what the system shall do, and the baseline for design, the working prototype, testing, and change control. Its readers are the customer and instructor, the Group 7 project team (developers, designers, and testers), and Iowa State University stakeholders such as Student Engagement.
 
 ### 1.2 Scope
 
-An interactive website for Best Community Service, a non-profit that supports the local community from its own building. Five core services — Community Events, Rooms, Classes, Shuttle, and Home Care — share common utilities (Calendar, List, Form, Search, Notifications), and each core service has at least one package. Events and rooms are separate but linked: an event needs no room, or it waits as “Pending room” until its booking is confirmed. Donations are a separate Give service. An Organizations directory and org pages cover ISU student organizations such as the Asian Student Union and the Japanese Association and campus centers such as the Pappajohn Center for Entrepreneurship and the Student Innovation Center. Fees and donations link out to the ISU Student Organization Marketplace and ISU Foundation. Map/Location is backlog.
+An interactive website for Best Community Service, a non-profit that supports the local community from its own building. Five core services — Community Events, Rooms, Classes, Transportation, and Home Care — share common utilities (Calendar, List, Form, Search, Notifications), and each core service has at least one package. Events and rooms are separate but linked: an event needs no room, or it waits as “Pending room” until its booking is confirmed. Donations are a separate Give service. An Organizations directory and org pages cover ISU student organizations such as the Asian Student Union and the Japanese Association and campus centers such as the Pappajohn Center for Entrepreneurship and the Student Innovation Center. Fees and donations link out to the ISU Student Organization Marketplace and ISU Foundation. Map/Location is backlog.
 
 The platform shall let the community find and request services in under three minutes, prevent double-booking of rooms, vehicles, volunteers, and equipment, keep requester data private, and give staff role-filtered dashboards and reports. It does not include medical care, payroll, card processing, native mobile apps, or in-house catering operations.
 
@@ -33,8 +34,9 @@ The platform shall let the community find and request services in under three mi
 
 | Term | Meaning |
 |---|---|
-| Core service | One of the five primary services: Community Events, Rooms, Classes, Shuttle, Home Care. |
-| Package | A composite request that combines core services (e.g., Class + Shuttle). Every core service has at least one. |
+| Core service | One of the five primary services: Community Events, Rooms, Classes, Transportation, Home Care. |
+| Package | A composite request that combines core services (e.g., Class + Transportation). Every core service has at least one. |
+| Shuttle | A free shuttle that an event host or class organizer chooses to offer for their own event or class. Everyday rides are the Transportation service. |
 | Pending room | Status of an event at the center whose room booking is not yet confirmed; hidden from the public until confirmed. |
 | Check-in station | One of several check-in points at a single event (for example Station A at the main entrance), each with its own kiosk; every check-in records its station. |
 | Organization page | Public page for a student org or campus center with its events, volunteer roles, news, and about details. |
@@ -46,7 +48,7 @@ The platform shall let the community find and request services in under three mi
 | COTS | Commercial off-the-shelf. |
 | FR / NFR | Functional requirement / non-functional requirement. |
 | SSO | Single sign-on through Iowa State University. |
-| WBS | Work Breakdown Structure (Scope Deliverables v4.4). |
+| WBS | Work Breakdown Structure (Scope Deliverables v4.5). |
 | WCAG | Web Content Accessibility Guidelines. |
 | TBD | To be determined; tracked as an open issue in Appendix A. |
 | Verify (verification method) | T = test, D = demonstration, I = inspection, A = analysis. |
@@ -57,7 +59,7 @@ The platform shall let the community find and request services in under three mi
 |---|---|
 | [1] | IEEE Std 830-1998, IEEE Recommended Practice for Software Requirements Specifications. |
 | [2] | ISO/IEC/IEEE 29148:2018, Systems and software engineering – Life cycle processes – Requirements engineering. |
-| [3] | Group 7, Scope Deliverables v4.4 (Scope Statement, WBS, WBS Dictionary, Appendices A–D), November 10, 2026. |
+| [3] | Group 7, Scope Deliverables v4.5 (Scope Statement, WBS, WBS Dictionary, Appendices A–D), November 13, 2026. |
 | [4] | Group 7, Best Community Service working prototype, Figma, Prototype I and Prototype II. |
 | [5] | Iowa State University, Web Style and Story Guide. |
 | [6] | W3C, Web Content Accessibility Guidelines (WCAG) 2.1. |
@@ -93,13 +95,13 @@ The platform is a new, self-contained web application for Best Community Service
 | 1 | Community Events (core) | Events from student orgs, campus centers, staff, and neighbors, with or without a room; a room-linked event waits as “Pending room” until its booking is confirmed. |
 | 2 | Rooms (core) | Room and hall rental with equipment and third-party catering add-ons; a booking can be posted as a public event. |
 | 3 | Classes (core) | Spanish, arts and crafts, and painting classes taught by volunteers. |
-| 4 | Shuttle (core) | Free rides given by volunteer drivers — to classes, appointments, errands, and events. |
+| 4 | Transportation (core) | Free rides given by volunteer drivers — to classes, appointments, errands, and events; organizers can also offer a shuttle for their event or class. |
 | 5 | Home Care (core) | Volunteer help at home: yard work like raking leaves, chores, errands, visits. |
 | 6 | Donations and Giving (supporting) | Separate Give page: ISU Foundation giving, FundISU campaigns, in-kind gifts, sponsorships. |
 | 7 | Volunteering (supporting) | The volunteer workforce behind events, classes, rides, and home help. |
 | 8 | Organizations & Partners (supporting) | Organizations directory and org pages for ISU student orgs (e.g., Asian Student Union, Japanese Association, Engineers Without Borders) and campus centers (e.g., Pappajohn Center for Entrepreneurship, Student Innovation Center). |
 | 9 | Reporting, Impact & Awards (supporting) | Dashboards; staff check-in and attendance pages; weekly/monthly/yearly reports; impact, finances, Community Impact Award. |
-| 10 | Packages (composite) | Community Event + Shuttle; Host an Event; Room + Catering (third-party vendor); Class + Shuttle; Errand Run; request hub; staff role views. |
+| 10 | Packages (composite) | Community Event + Transportation; Host an Event; Room + Catering (third-party vendor); Class + Transportation; Errand Run; request hub; staff role views. |
 | 11 | Common utilities (COTS) | Calendar (month → week/day/list), List, Form, Search, Notifications. |
 | 12 | Platform services | SSO, permissions, audit, API, jobs, payment link-out, scheduling engine. |
 
@@ -111,7 +113,7 @@ The platform is a new, self-contained web application for Best Community Service
 | Donor | Gives through the ISU Foundation, known or anonymous. | Low to moderate. |
 | Volunteer | Teaches, drives neighbors, does home-help jobs, staffs events. | Moderate; often on a phone. |
 | ISU org officer and adviser | Leads a partner organization’s events and volunteering; campus center staff post workshops. | Moderate. |
-| Service coordinators | Run Rooms, Classes, Shuttle, Home Care, and Volunteers day to day. | Moderate; daily users. |
+| Service coordinators | Run Rooms, Classes, Transportation, Home Care, and Volunteers day to day. | Moderate; daily users. |
 | Finance Manager and Program Director | Review money, approvals, and organization-wide reports. | Moderate. |
 | Student Engagement staff | Authorize student-org events and set org status. | Moderate. |
 | System Administrator | Operates and configures the system. | High. |
@@ -127,8 +129,8 @@ The platform is a new, self-contained web application for Best Community Service
 ### 2.5 Assumptions and Dependencies
 
 - Best Community Service is a recognized ISU campus organization (OI-1).
-- Shuttle, Home Care, and most Community Events are free; Rooms and some Classes charge fees; catering is paid to vendors directly.
-- User roles and permissions follow Scope Deliverables v4.4, Appendices A–B.
+- Transportation, Home Care, and most Community Events are free; Rooms and some Classes charge fees; catering is paid to vendors directly.
+- User roles and permissions follow Scope Deliverables v4.5, Appendices A–B.
 - The platform depends on ISU SSO, the Student Organization Marketplace, the ISU Foundation designation, and an email and text-message provider being available (Appendix A, OI-1).
 - Volunteer clearance rules (background checks, driver verification) are set by Best Community Service and ISU (OI-3).
 
@@ -152,6 +154,8 @@ The platform is a new, self-contained web application for Best Community Service
 | UI-4 | All interactive controls shall be keyboard operable with a visible focus indicator and a target of at least 24 × 24 px. | Must | T |
 | UI-5 | Status badges shall show a text label as well as a color (NFR-8). | Must | I |
 | UI-6 | The user interface shall match the screens of Prototype II [4] unless a change is approved through change control. | Should | I |
+| UI-7 | The header shall have a utility row (My Dashboard, Give, Info For, Sign Ons, and search) and a menu bar with Services, Organizations, Calendar, and Get Involved; the Services menu shall list the five core services with their main tasks and the packages. | Must | D |
+| UI-8 | Service pages shall show a service tab row and a page tab row for that service’s sections, with the active tab marked by more than color; breadcrumbs shall start “Home / Services”; step-by-step flows shall hide both rows. | Should | I |
 
 #### 3.1.2 Hardware Interfaces
 
@@ -182,7 +186,7 @@ The platform is a new, self-contained web application for Best Community Service
 
 ### 3.2 Functional Requirements
 
-99 functional requirements (85 Must), organized by service and traced to Scope Deliverables v4.4 [3]. Verification: T = test, D = demonstration, I = inspection, A = analysis.
+110 functional requirements (92 Must), organized by service and traced to Scope Deliverables v4.5 [3]. Verification: T = test, D = demonstration, I = inspection, A = analysis.
 
 #### 3.2.1 Community Events
 
@@ -202,11 +206,12 @@ The platform is a new, self-contained web application for Best Community Service
 | FR-1.12 | Staff shall view event check-in statistics for all stations combined or for any selected stations: total check-ins, unique attendees, check-ins per station, and hourly buckets. | Must | T | 1.3.4 |
 | FR-1.13 | Station statistics should include major, classification, and college breakdowns as in the MST v1 event stats page, and per-station totals shall add up to the event total. | Should | T | 1.3.4 |
 | FR-1.14 | Staff shall export check-ins for the selected stations to CSV. | Must | T | 1.3.4 |
-| FR-1.15 | Community members without an organization shall propose an event through a short form (name, host, date, description, and where it is); proposals are reviewed by the Events Coordinator before they publish. Org officers and staff use the full event builder. | Must | T | 1.1.1 |
+| FR-1.15 | Community members without an organization shall propose an event through a short form (name, host, date, description, and where it is); proposals are reviewed by the Events Coordinator before they publish. Org officers and staff use the full event builder. | Must | T | 1.1.3 |
 | FR-1.16 | The system shall tell the requester the review time when an event proposal or event-space request is sent: a reply within 3 business days, with requests sent Friday to Sunday reviewed the next Monday, and a note that a request does not guarantee a room. | Should | I | 1.1.2 |
 | FR-1.17 | Event requests should include setup and promotion options: AV needs, signs or a banner, listing on the community calendar, and a request to be featured. | Should | T | 1.1.1, 2.3.1 |
 | FR-1.18 | Each event page shall show its audience tags (for example All ages, Families, Seniors, ISU students) and category, and users shall filter events by audience. | Should | D | 1.3.1 |
 | FR-1.19 | Event pages shall offer “Add to calendar” as an .ics file and a Google Calendar link; staff may mark events as Featured, and the Events page and calendar shall filter by Featured. | Should | T | 1.3.1, 11.1.4 |
+| FR-1.20 | A public check-in kiosk shall show only the event name, an optional station name, and a check-in field; counts, lists, and settings shall require a staff PIN entered through a discreet lock button. | Must | T | 1.3.5 |
 
 #### 3.2.2 Rooms
 
@@ -220,8 +225,8 @@ The platform is a new, self-contained web application for Best Community Service
 | FR-2.6 | Renters should add equipment (tables, chairs, AV, tents) to a booking; reserved quantities shall never exceed stock. | Should | T | 2.3.1 |
 | FR-2.7 | Renters shall be able to choose an approved third-party caterer for a booking; the request is sent to the vendor and the renter pays the vendor directly. | Must | T | 2.3.2 |
 | FR-2.8 | Only vendors on the approved list (meeting ISU food-safety requirements) shall be selectable; allergen information shall be displayed. | Must | T | 2.3.3 |
-| FR-2.9 | Each room shall have a booking tier set by the Rooms Coordinator: “Books instantly” (self-service, such as meeting rooms) or “Needs review” with the approving role named (such as halls and outdoor spaces); the tier shall show on room cards and in the booking summary. | Must | T | 2.2.1 |
-| FR-2.10 | Each room type shall have a booking window and a daily limit, enforced when booking; defaults are meeting rooms up to 30 days ahead and 3 hours a day per member, and review spaces up to 90 days ahead (OI-9). | Must | T | 2.2.1, 12.11 |
+| FR-2.9 | Each room shall have a booking tier set by the Rooms Coordinator: “Books instantly” (self-service, such as meeting rooms) or “Needs review” with the approving role named (such as halls and outdoor spaces); the tier shall show on room cards and in the booking summary. | Must | T | 2.2.3 |
+| FR-2.10 | Each room type shall have a booking window and a daily limit, enforced when booking; defaults are meeting rooms up to 30 days ahead and 3 hours a day per member, and review spaces up to 90 days ahead (OI-9). | Must | T | 2.2.3 |
 
 #### 3.2.3 Classes
 
@@ -236,7 +241,7 @@ The platform is a new, self-contained web application for Best Community Service
 | FR-3.7 | Only volunteers with the instructor clearance shall be assignable as instructors. | Must | T | 3.4.1 |
 | FR-3.8 | Instructors should post materials visible only to enrolled students. | Should | T | 3.4.2 |
 
-#### 3.2.4 Shuttle
+#### 3.2.4 Transportation
 
 | ID | Requirement | Priority | Verify | WBS |
 |---|---|---|---|---|
@@ -244,9 +249,10 @@ The platform is a new, self-contained web application for Best Community Service
 | FR-4.2 | Riders and drivers shall be notified at each ride status change (Requested, Matched, On the way, Completed, Cancelled). | Must | T | 4.1.2 |
 | FR-4.3 | Only volunteers with a valid license, insurance, background check, and registered vehicle shall be able to drive. | Must | T | 4.2.1 |
 | FR-4.4 | Volunteer drivers shall post their available hours on the shared Calendar and claim open ride requests that fit. | Must | T | 4.2.2 |
-| FR-4.5 | The system shall suggest drivers by time, area, and vehicle needs; the Shuttle Coordinator can assign or reassign; unmatched rides are flagged 24 hours ahead. | Must | T | 4.3.1 |
+| FR-4.5 | The system shall suggest drivers by time, area, and vehicle needs; the Transportation Coordinator can assign or reassign; unmatched rides are flagged 24 hours ahead. | Must | T | 4.3.1 |
 | FR-4.6 | The database shall reject overlapping rides for the same driver. | Must | T | 4.3.2 |
 | FR-4.7 | Drivers shall close each ride with outcome; completed rides add pending volunteer hours. | Must | T | 4.4.1–4.4.2 |
+| FR-4.8 | An event host or class organizer shall be able to offer a free shuttle; only events and classes with a shuttle shall show “Shuttle available” and let attendees reserve seats, up to the shuttle’s capacity. | Must | T | 4.5.1 |
 
 #### 3.2.5 Home Care
 
@@ -275,10 +281,12 @@ The platform is a new, self-contained web application for Best Community Service
 
 | ID | Requirement | Priority | Verify | WBS |
 |---|---|---|---|---|
-| FR-7.1 | The opportunity board shall list shifts and jobs from Community Events, Classes, Shuttle, and Home Care in list and calendar views. | Must | D | 7.1.1 |
+| FR-7.1 | The opportunity board shall list shifts and jobs from Community Events, Classes, Transportation, and Home Care in list and calendar views. | Must | D | 7.1.1 |
 | FR-7.2 | Members shall sign up for shifts they are cleared for; org officers shall sign up groups. | Must | T | 7.1.2 |
 | FR-7.3 | The Volunteer Coordinator shall verify clearances; expiring clearances are flagged 30 days ahead. | Must | T | 7.2.2 |
 | FR-7.4 | Only verified hours shall count; org advisers co-verify org hours; volunteers download a verified transcript. | Must | T | 7.3–7.4 |
+| FR-7.5 | Neighbors and partners shall post community needs and projects for review; volunteers shall browse them and sign up alone or as a group, up to the open spots. | Must | T | 7.5 |
+| FR-7.6 | Volunteers should see their own record (My volunteering) and a public Community impact page of verified hours and people helped. | Should | D | 7.5, 9.2 |
 
 #### 3.2.8 Organizations & Partners (supporting)
 
@@ -303,20 +311,27 @@ The platform is a new, self-contained web application for Best Community Service
 | FR-9.5 | Staff shall review and correct attendance per occurrence (present, late, no-show); corrections require a reason and are audited; lists export to CSV/PDF. | Must | T | 9.6.2 |
 | FR-9.6 | Staff shall view weekly, monthly, and yearly reports per service and organization-wide, compare with the previous period, and filter by service, org, or role. | Must | T | 9.7.1 |
 | FR-9.7 | The system should email scheduled weekly, monthly, and yearly reports to the Program Director and coordinators, filtered to each role. | Should | T | 9.7.2 |
+| FR-9.8 | When an event ends, the system shall create an event report (registrations against check-ins, attendance by station and hour, volunteers and hours, rides, and feedback) within one hour and share it with the host organization. | Must | T | 9.8 |
+| FR-9.9 | Organization admins should see organization analytics across their events: attendance trends, volunteer hours, and reach. | Should | D | 9.2, 10.9 |
 
 #### 3.2.10 Packages (composite services)
 
 | ID | Requirement | Priority | Verify | WBS |
 |---|---|---|---|---|
 | FR-10.1 | Every core service shall offer at least one package, shown on its service page and on the Home and Services pages. | Must | T | 10 |
-| FR-10.2 | Community Event + Shuttle: one request shall register the member (and guests) and request volunteer rides, matched to drivers who signed up for the event. | Must | T | 10.3 |
+| FR-10.2 | Community Event + Transportation: for events whose host offers a shuttle (FR-4.8), one request shall register the member (and guests) and reserve shuttle seats, matched to volunteer drivers. | Must | T | 10.3 |
 | FR-10.3 | Host an Event: one request shall book a room, create the event as “Pending room”, and optionally request an approved caterer; the event publishes only after the booking is confirmed. | Must | T | 10.4 |
 | FR-10.4 | Room + Catering: one request shall create a room booking and a linked request to an approved third-party caterer. | Must | T | 10.2 |
-| FR-10.5 | Class + Shuttle: one request shall create an enrollment and linked volunteer ride request(s) to and from the class. | Must | T | 10.1 |
+| FR-10.5 | Class + Transportation: for classes that offer transportation, one request shall create an enrollment and linked volunteer ride request(s) to and from every session. | Must | T | 10.1 |
 | FR-10.6 | Errand Run: one request shall create a home-help errand job and a linked volunteer ride, scheduled back to back. | Must | T | 10.5 |
 | FR-10.7 | If any part of a package fails (e.g., no volunteer driver available), the member shall be told before confirming and may keep the rest. | Must | T | 10.1–10.5 |
 | FR-10.8 | Members shall track every request and package in one Service Request Hub and a personal dashboard. | Must | T | 10.6–10.7 |
 | FR-10.9 | Staff shall switch between role-based views; each shows only permitted data and a role-filtered calendar. | Must | T | 10.8 |
+| FR-10.10 | Every package card should name the services it combines, state the outcome and the benefit, list its steps in order, and end with an action that says what happens (for example, “Enroll and add rides”). | Should | I | 10, 15.1.8 |
+| FR-10.11 | A package shall also be offered inside the flow of each service it extends: a shuttle seat at event registration, catering at room add-ons, and rides at class enrollment. | Must | T | 10.1–10.4 |
+| FR-10.12 | On the review step and the dashboard, a package should show as one item with each part’s own status (for example, “Enrolled” and “6 of 8 drivers found”). | Should | D | 10.6–10.7 |
+| FR-10.13 | An organization’s top admins and staff shall have an admin portal (dashboard, events, profile, preferences, org page editor, calendar) whose sidebar groups pages in dropdown categories and lets each admin pin favorites. | Must | D | 10.9 |
+| FR-10.14 | Staff and org officers shall create events in one shared 7-step event builder (basics; when and where; registration; check-in stations; volunteers and shuttle; risk and approval; review) that saves drafts. | Must | T | 1.1.1, 10.9 |
 
 #### 3.2.11 Common Utilities (COTS)
 
@@ -404,16 +419,16 @@ See section 2.4 for the technology stack and policies the design shall follow.
 
 | Section | Service | Requirements | Must | WBS |
 |---|---|---|---|---|
-| 3.2.1 | Community Events | 19 | 14 | 1 |
+| 3.2.1 | Community Events | 20 | 15 | 1 |
 | 3.2.2 | Rooms | 10 | 8 | 2 |
 | 3.2.3 | Classes | 8 | 7 | 3 |
-| 3.2.4 | Shuttle | 7 | 7 | 4 |
+| 3.2.4 | Transportation | 8 | 8 | 4 |
 | 3.2.5 | Home Care | 8 | 8 | 5 |
 | 3.2.6 | Donations and Giving (supporting) | 5 | 4 | 6 |
-| 3.2.7 | Volunteering (supporting) | 4 | 4 | 7 |
+| 3.2.7 | Volunteering (supporting) | 6 | 5 | 7 |
 | 3.2.8 | Organizations & Partners (supporting) | 7 | 4 | 8 |
-| 3.2.9 | Reporting, Impact & Awards (supporting) | 7 | 6 | 9 |
-| 3.2.10 | Packages (composite services) | 9 | 9 | 10 |
+| 3.2.9 | Reporting, Impact & Awards (supporting) | 9 | 7 | 9 |
+| 3.2.10 | Packages (composite services) | 14 | 12 | 10 |
 | 3.2.11 | Common Utilities (COTS) | 9 | 8 | 11 |
 | 3.2.12 | Platform Services | 5 | 5 | 12 |
 | 3.2.13 | Data Migration | 1 | 1 | 13 |
