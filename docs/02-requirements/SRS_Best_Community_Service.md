@@ -107,16 +107,7 @@ For the fine details, the team reviewed similar web applications and adopted onl
 
 The requirements are organized into five groups. Core services are what the community comes for; composite services combine them; common services are shared by all of them; supporting services keep the organization running; the backend system and data storage support everything.
 
-```
-            Composite services (Packages)
-   Event+Transportation | Host an Event | Room+Catering | Class+Transportation | Errand Run
- ┌──────────────────────────── Core services ─────────────────────────────┐
- │ Community Events │ Rooms (equipment, catering) │ Classes │ Transportation │ Home Care │
- └─────────────────────────────────────────────────────────────────────────┘
-   Supporting: Donations and Giving · Volunteering · Organizations · Reporting and staff tools
-   Common services: Calendar · List · Form · Search · Notifications · Navigation
-   Backend system: API, workers, scheduling engine, integrations · Data storage
-```
+![Service groups: packages combine the core services, which share the supporting and common services, the backend system, and data storage](images/srs-service-groups.png){width=6.5in}
 
 | # | Service | Description |
 |---|---|---|
