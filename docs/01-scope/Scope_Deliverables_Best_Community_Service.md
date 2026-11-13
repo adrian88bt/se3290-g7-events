@@ -2,7 +2,7 @@
 
 **Best Community Service Platform**  
 SE 3290: Software Project Management · Group 7 · Iowa State University  
-Version 4.5 — November 13, 2026
+Version 4.6 — November 13, 2026
 
 
 ## Deliverable 1: Project Scope Statement
@@ -11,7 +11,7 @@ Version 4.5 — November 13, 2026
 |---|---|
 | Project Title | Best Community Service Platform |
 | Prepared by / Date | Group 7 — November 13, 2026 |
-| Version | 4.5 (November 13, 2026): Shuttle is renamed Transportation, and “shuttle” now means only a shuttle an event or class organizer chooses to offer (4.5); adds community event proposals (1.1.3), room booking tiers, windows, and limits (2.2.3), clearer packages that are offered inside each service’s flow and tracked as one item (10), site navigation with a Services menu, service tabs, and page tabs (11.6), and the Prototype II screens for these changes (15.1.8), the organization admin portal and event day (10.9, 1.3.5, 9.8, 15.1.9), and community needs (7.5, 15.1.10). 4.4 (November 10, 2026): Adds Prototype II, a revised copy of the working prototype: step-by-step flows for the five core services (WBS 15.1.6), service-state and utility screens such as notifications, search results, waitlist, room agreement and fee, declined room, and package failure (15.1.7), and a 60-30-10 color system with ISU browns, red-and-white buttons, and a WCAG 2.1 AA contrast audit (15.4). Prototype I stays as submitted. 4.3: Adds multi-station event check-in (WBS 1.3.3) and per-station check-in statistics (1.3.4), modeled on the MST v1 tap-in and event stats pages. 4.2: Community Events becomes a core service, separate from Rooms and linked to it by “Pending room”; Home Care ranks below Community Events; Donations becomes a supporting Give service; every core service has a package (adds Host an Event and Errand Run); adds the Organizations directory and org pages, including campus centers. 4.1 made Shuttle a volunteer-driver service; 4.0 reorganized the scope into core services, utilities, and packages. |
+| Version | 4.6 (November 13, 2026): Work packages checked for the SRS deliverable: each appears once, and five redundant ones are marked (2.1.2, 3.1.2, 3.3.2, 16.1, 16.2) so resource estimates use 141 work packages; Home Care names older adults and people with disabilities, and Rooms names funerals and community meetings, as in the project narrative. 4.5 (November 13, 2026): Shuttle is renamed Transportation, and “shuttle” now means only a shuttle an event or class organizer chooses to offer (4.5); adds community event proposals (1.1.3), room booking tiers, windows, and limits (2.2.3), clearer packages that are offered inside each service’s flow and tracked as one item (10), site navigation with a Services menu, service tabs, and page tabs (11.6), and the Prototype II screens for these changes (15.1.8), the organization admin portal and event day (10.9, 1.3.5, 9.8, 15.1.9), and community needs (7.5, 15.1.10). 4.4 (November 10, 2026): Adds Prototype II, a revised copy of the working prototype: step-by-step flows for the five core services (WBS 15.1.6), service-state and utility screens such as notifications, search results, waitlist, room agreement and fee, declined room, and package failure (15.1.7), and a 60-30-10 color system with ISU browns, red-and-white buttons, and a WCAG 2.1 AA contrast audit (15.4). Prototype I stays as submitted. 4.3: Adds multi-station event check-in (WBS 1.3.3) and per-station check-in statistics (1.3.4), modeled on the MST v1 tap-in and event stats pages. 4.2: Community Events becomes a core service, separate from Rooms and linked to it by “Pending room”; Home Care ranks below Community Events; Donations becomes a supporting Give service; every core service has a package (adds Host an Event and Errand Run); adds the Organizations directory and org pages, including campus centers. 4.1 made Shuttle a volunteer-driver service; 4.0 reorganized the scope into core services, utilities, and packages. |
 
 ### Project Justification
 
@@ -22,7 +22,7 @@ Best Community Service is a non-profit that supports the local community from it
 | Item | Detail |
 |---|---|
 | Wants (project description and customer notes) | Five core services — Community Events, Rooms, Classes, Transportation, and Home Care (Home Care ranks below Community Events) — built on common off-the-shelf utilities (Calendar, List, Form, Search, Notifications); packages for every core service; Donations as its own area rather than a core service; and pages for organizations such as the Pappajohn Center for Entrepreneurship, the Student Innovation Center, and ISU student orgs. |
-| Needs (elaborated by our team) | Events and rooms stay separate but linked: an event needs no room, or it waits as “Pending room” until its room booking is confirmed. Packages: Community Event + Transportation, Host an Event, Room + Catering from a third-party vendor, Class + Transportation, Errand Run. Home Care for anyone (yard work such as raking leaves, chores, errands) delivered by cleared volunteers. Transportation as free rides from volunteer drivers (not a bus route); an event or class organizer can also offer a shuttle for their own event or class. An Organizations directory and org pages for student orgs and campus centers. A month calendar that breaks down into week, day, and list views, filtered by service and role. Conflict-free scheduling of rooms, vehicles, volunteers, and equipment. Fees and donations by link-out to the ISU Student Organization Marketplace and ISU Foundation. |
+| Needs (elaborated by our team) | Events and rooms stay separate but linked: an event needs no room, or it waits as “Pending room” until its room booking is confirmed. Packages: Community Event + Transportation, Host an Event, Room + Catering from a third-party vendor, Class + Transportation, Errand Run. Home Care for older adults, people with disabilities, and anyone who needs help (yard work such as raking leaves, chores, errands), delivered by cleared volunteers. Transportation as free rides from volunteer drivers (not a bus route); an event or class organizer can also offer a shuttle for their own event or class. An Organizations directory and org pages for student orgs and campus centers. A month calendar that breaks down into week, day, and list views, filtered by service and role. Conflict-free scheduling of rooms, vehicles, volunteers, and equipment. Fees and donations by link-out to the ISU Student Organization Marketplace and ISU Foundation. |
 
 ### Service Model
 
@@ -73,7 +73,7 @@ Best Community Service is a non-profit that supports the local community from it
 
 ## Deliverable 2: Work Breakdown Structure (WBS)
 
-Level 0 is the Home Page. Services 1–5 are the five core services, led by Community Events; 6–9 are supporting services (6 is Donations and Giving); 10 holds the package services, with at least one package per core service; 11 the common utilities (COTS); 12 the platform services; 13 the legacy data migration. Following the SE 3290 guidance, 14–16 separate planning & managing, the working prototype, and system build & deployment. (WP) marks work packages. Total: **200 elements, 146 work packages**.
+Level 0 is the Home Page. Services 1–5 are the five core services, led by Community Events; 6–9 are supporting services (6 is Donations and Giving); 10 holds the package services, with at least one package per core service; 11 the common utilities (COTS); 12 the platform services; 13 the legacy data migration. Following the SE 3290 guidance, 14–16 separate planning & managing, the working prototype, and system build & deployment. (WP) marks work packages. Total: **200 elements, 146 work packages**. **Work package accounting:** every work package appears exactly once. 5 are marked *redundant* (2.1.2, 3.1.2, 3.3.2, 16.1, 16.2): they stay in the tree for traceability, but their effort is counted in the work package named, so resource calculations use **141 work packages**. Work packages whose dictionary entry says “reuses 11.x” count only their service-specific work (fields, rules, and screens); the shared utility itself is counted once in WBS 11.
 
 - **Home Page (Level 0)**
 - **1 Service 1: Community Events**
@@ -93,7 +93,7 @@ Level 0 is the Home Page. Services 1–5 are the five core services, led by Comm
 - **2 Service 2: Rooms**
   - 2.1 Room Catalog & Availability
     - 2.1.1 Room catalog *(WP)*
-    - 2.1.2 Availability *(WP)*
+    - 2.1.2 Availability *(WP, redundant: counted in 11.1 and 12.11)*
   - 2.2 Room Booking
     - 2.2.1 Booking request & approval *(WP)*
     - 2.2.2 Rental fee & agreement *(WP)*
@@ -105,13 +105,13 @@ Level 0 is the Home Page. Services 1–5 are the five core services, led by Comm
 - **3 Service 3: Classes**
   - 3.1 Class Catalog
     - 3.1.1 Class listings *(WP)*
-    - 3.1.2 Search & filters *(WP)*
+    - 3.1.2 Search & filters *(WP, redundant: counted in 11.2 and 11.4)*
   - 3.2 Enrollment
     - 3.2.1 Enroll & waitlist *(WP)*
     - 3.2.2 Class fees *(WP)*
   - 3.3 Sessions & Attendance
     - 3.3.1 Session schedule & changes *(WP)*
-    - 3.3.2 Attendance *(WP)*
+    - 3.3.2 Attendance *(WP, redundant: counted in 1.3.2)*
   - 3.4 Instructors
     - 3.4.1 Instructor assignment *(WP)*
     - 3.4.2 Materials & announcements *(WP)*
@@ -267,8 +267,8 @@ Level 0 is the Home Page. Services 1–5 are the five core services, led by Comm
   - 15.3 Submission package *(WP)*
   - 15.4 Prototype II design system and accessibility pass *(WP)*
 - **16 System Build, Testing & Deployment**
-  - 16.1 Frontend development *(WP)*
-  - 16.2 Backend development *(WP)*
+  - 16.1 Frontend development *(WP, redundant: counted in WBS 1–13)*
+  - 16.2 Backend development *(WP, redundant: counted in WBS 1–13)*
   - 16.3 Database provisioning *(WP)*
   - 16.4 Hosting & environments *(WP)*
   - 16.5 CI/CD pipeline *(WP)*
@@ -299,10 +299,10 @@ The scope baseline is the approved Scope Statement (Deliverable 1), the WBS (Del
 | 1.3.3 | Multi-station check-in (WP) | One event can have several check-in stations (e.g., Station A main entrance, B food trucks, C crafts, D volunteer desk). Organizers add stations with a name, location, and open hours; each station gets its own kiosk link and QR. The kiosk works like the MST v1 tap-in page: ISU card tap, NetID, QR, or guest name, with an optional access key. | Every check-in records the event and the station; a person counts once per event however many stations they visit; a kiosk shows only its own station. | features/checkin/StationKiosk, events/stations.py | 1.3.2, 12.11 |
 | 1.3.4 | Station check-in statistics (WP) | Event stats for all stations combined or any selected stations: total check-ins, unique attendees, per-station counts, hourly buckets, and major, classification, and college breakdowns as in MST v1 event stats; CSV export. | Per-station totals add up to the event total; filters change every chart and table; export matches the selected stations. | features/checkin/StationStats, analytics/checkins.py | 1.3.3, 9.7.1 |
 | 1.3.5 | Public kiosk mode (WP) | A public kiosk shows only the event name, an optional station name, and a check-in field. Counts, lists, and settings sit behind a discreet lock button that asks for a staff PIN; staff set up each kiosk machine with toggles (station name, guest check-in, card tap). | No attendee data or counts are visible without the staff PIN. | features/checkin/PublicKiosk | 1.3.3, 12.2 |
-| 2 | Rooms | Rent rooms and the hall for meetings, weddings, memorials, celebrations, and events; equipment and outside catering are room add-ons. A booking can also be posted as a public community event (1.2.2). | A room can be found, booked, paid for, and used, with add-ons, without double-booking. | rooms app, features/rooms | 11, 12 |
+| 2 | Rooms | Rent rooms and the hall for weddings, community meetings, memorials and funerals, celebrations, and events; equipment and outside catering are room add-ons. A booking can also be posted as a public community event (1.2.2). | A room can be found, booked, paid for, and used, with add-ons, without double-booking. | rooms app, features/rooms | 11, 12 |
 | 2.1 | Room Catalog & Availability | What can be booked and when. | Catalog matches bookable rooms. | rooms/models.py | 12.7 |
 | 2.1.1 | Room catalog (WP) | Rooms with capacity, layout, photos, accessibility, and fee. | All active rooms listed. | features/rooms/Catalog | 12.8 |
-| 2.1.2 | Availability (WP) | Availability shown in the shared Calendar (month/week/day). | Calendar matches confirmed bookings. | reuses 11.1 | 11.1, 12.11 |
+| 2.1.2 | Availability (WP, redundant) | Redundant for resources: effort is counted in 11.1 Month view and 12.11 Scheduling engine. Availability shown in the shared Calendar (month/week/day). | Calendar matches confirmed bookings. | reuses 11.1 | 11.1, 12.11 |
 | 2.2 | Room Booking | Request, approve, and pay. | Bookings never overlap. | rooms/bookings.py | 12.11 |
 | 2.2.1 | Booking request & approval (WP) | Request a slot with the shared Form; Rooms Coordinator approves; overlaps blocked by exclusion constraint. | Overlapping bookings rejected by the database. | POST /api/v1/rooms/{id}/book/ | 2.1.2, 11.3 |
 | 2.2.2 | Rental fee & agreement (WP) | Renter accepts rules; fee paid by link-out to the ISU Student Organization Marketplace. | Confirmed only after agreement and payment reference. | rooms/fees.py | 12.10 |
@@ -314,13 +314,13 @@ The scope baseline is the approved Scope Statement (Deliverable 1), the WBS (Del
 | 3 | Classes | Spanish, arts and crafts, and painting classes taught by volunteers. | People can find, enroll in, and attend classes. | classes app, features/classes | 7, 11 |
 | 3.1 | Class Catalog | Public list of classes. | Every active class shows schedule, fee, seats. | GET /api/v1/classes/ | 11.2 |
 | 3.1.1 | Class listings (WP) | Subject, level, age group, schedule, location, instructor, fee or free. | All fields display. | classes/models.py | 12.7 |
-| 3.1.2 | Search & filters (WP) | Uses shared Search and List. | Filters combine correctly. | reuses 11.2, 11.4 | 11.2, 11.4 |
+| 3.1.2 | Search & filters (WP, redundant) | Redundant for resources: effort is counted in 11.2 List and 11.4 Search. Uses shared Search and List. | Filters combine correctly. | reuses 11.2, 11.4 | 11.2, 11.4 |
 | 3.2 | Enrollment | Enroll, waitlist, fees. | No overbooking. | classes/enrollment.py | 3.1 |
 | 3.2.1 | Enroll & waitlist (WP) | Enroll up to capacity; automatic waitlist promotion. | Waitlist promotes in order. | POST /api/v1/classes/{id}/enroll/ | 11.3 |
 | 3.2.2 | Class fees (WP) | Paid classes link out to the Marketplace; seat held until payment reference recorded. | Unpaid holds expire. | classes/fees.py | 12.10 |
 | 3.3 | Sessions & Attendance | Sessions on the shared Calendar; attendance. | Attendance per session. | classes/sessions.py | 3.2 |
 | 3.3.1 | Session schedule & changes (WP) | Sessions appear on student calendars; changes trigger notifications. | Every change notifies enrolled students. | reuses 11.1, 11.5 | 11.1, 11.5 |
-| 3.3.2 | Attendance (WP) | Instructor marks attendance or students check in by QR. | Totals match check-ins. | reuses 1.3.2 | 1.3.2 |
+| 3.3.2 | Attendance (WP, redundant) | Redundant for resources: effort is counted in 1.3.2 Registration & check-in. Instructor marks attendance or students check in by QR. | Totals match check-ins. | reuses 1.3.2 | 1.3.2 |
 | 3.4 | Instructors | Volunteer instructors. | Every class has a cleared instructor. | classes app | 7 |
 | 3.4.1 | Instructor assignment (WP) | Assign volunteers with instructor clearance. | Uncleared volunteers cannot be assigned. | classes/instructors.py | 7.2.2 |
 | 3.4.2 | Materials & announcements (WP) | Visible to enrolled students only. | Access restricted. | features/classes/ClassPage | 12.8 |
@@ -339,7 +339,7 @@ The scope baseline is the approved Scope Statement (Deliverable 1), the WBS (Del
 | 4.4.2 | Driver hours (WP) | Completed rides add volunteer hours for the driver. | Hours appear after verification. | rides/trips.py | 7.3.1 |
 | 4.5 | Organizer Shuttles | An event host or class organizer can choose to offer a free shuttle. On the site, “shuttle” means only this organizer-run option; everyday rides are Transportation. | Shuttle seats are offered only where the organizer turned the option on. | rides/shuttles.py | 1.1, 3.1 |
 | 4.5.1 | Event and class shuttle option (WP) | “Offer a free shuttle” in the event builder; events with one show “Shuttle available”, and attendees reserve a seat while registering. Seats are driven by cleared volunteer drivers. | Reserved seats never exceed shuttle capacity; events without the option show no seat offer. | features/events/Builder, rides/shuttles.py | 4.3, 10.3 |
-| 5 | Home Care | General help at home for anyone who needs it — yard work like raking leaves, light chores, errands, and friendly visits — delivered mostly by volunteers. | Home help is requested, matched, completed, and logged safely. | homecare app, features/homecare | 7, 11 |
+| 5 | Home Care | General help at home for older adults, people with disabilities, and anyone else who needs it — yard work like raking leaves, light chores, errands, and friendly visits — delivered mostly by volunteers. | Home help is requested, matched, completed, and logged safely. | homecare app, features/homecare | 7, 11 |
 | 5.1 | Home Help Requests | Request and review. | Every request reviewed by the Home Care Coordinator. | homecare/requests.py | 11.3 |
 | 5.1.1 | Request form (WP) | Task type (yard work, chores, errands, visits), address, preferred dates, access notes; can be submitted for someone else. | Consent captured; required fields validated. | reuses 11.3 | 11.3 |
 | 5.1.2 | Review & scheduling (WP) | Coordinator accepts, schedules, or refers out; one-off jobs or recurring help. | Decision recorded with reason. | homecare/review.py | 5.1.1 |
@@ -476,8 +476,8 @@ The scope baseline is the approved Scope Statement (Deliverable 1), the WBS (Del
 | 15.3 | Submission package (WP) | HTML source and screenshots. | Submitted on time. | source, screenshots | 15.2 |
 | 15.4 | Prototype II design system and accessibility pass (WP) | 60-30-10 color distribution: neutral backgrounds, cardinal and burgundy brand areas, and ISU browns for giving and staff areas; ISU secondary colors only on the calendar; cardinal buttons with white text; contrast audit of every text layer. | No text below WCAG 2.1 AA contrast; Prototype I unchanged. | Figma (Prototype II) | 15.2 |
 | 16 | System Build, Testing & Deployment | Building and deploying the complete system. | System deployed and accepted. | — | 1–13 |
-| 16.1 | Frontend development (WP) | Next.js + MUI + TypeScript features. | UI criteria met. | frontend/ | 15, 12.6 |
-| 16.2 | Backend development (WP) | Django apps and DRF endpoints. | API criteria met. | backend/ | 12.2, 12.4 |
+| 16.1 | Frontend development (WP, redundant) | Redundant for resources: effort is counted in the user-facing work packages of WBS 1–13 and 12.6. Next.js + MUI + TypeScript features. | UI criteria met. | frontend/ | 15, 12.6 |
+| 16.2 | Backend development (WP, redundant) | Redundant for resources: effort is counted in the server-side work packages of WBS 1–13. Django apps and DRF endpoints. | API criteria met. | backend/ | 12.2, 12.4 |
 | 16.3 | Database provisioning (WP) | PostgreSQL 17; backups and restore tests. | Backups restore. | PostgreSQL 17 | 12.7 |
 | 16.4 | Hosting & environments (WP) | Docker on Kubernetes via Helm; domain and TLS. | Production over HTTPS. | Docker, Kubernetes (Helm) | — |
 | 16.5 | CI/CD pipeline (WP) | Lint, tests, builds, deploys. | Failing builds blocked. | GitLab CI | 16.1, 16.2 |

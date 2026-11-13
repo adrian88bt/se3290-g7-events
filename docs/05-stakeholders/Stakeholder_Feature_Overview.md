@@ -1,7 +1,7 @@
 ---
 title: "Best Community Service – Planned Features for Stakeholders"
 subtitle: "SE 3290 Group 7 · Iowa State University"
-date: "Version 1.1 · As of November 13, 2026 · Prepared by Adrian Thongsavath"
+date: "Version 1.2 · As of November 13, 2026 · Prepared by Adrian Thongsavath"
 ---
 
 ## At a glance
@@ -12,9 +12,9 @@ Best Community Service will get one website where neighbors can find events, boo
 - **Five packages** that combine services into one request, such as an event plus a ride.
 - **Supporting services:** giving, volunteering, organization pages, and reporting.
 - **Staff tools:** role-based views, multi-station event check-in, attendance, and reports.
-- **Status:** every feature below is shown in the clickable Figma prototype (Prototype II) and specified in SRS v3.7. Nothing is built in production yet.
+- **Status:** every feature below is shown in the clickable Figma prototype (Prototype II) and specified in SRS v4.0. Nothing is built in production yet.
 
-This document reflects the plan as of November 13, 2026 (Scope Deliverables v4.5, SRS v3.7).
+This document reflects the plan as of November 13, 2026 (Scope Deliverables v4.6, SRS v4.0).
 
 ## Who it serves
 
@@ -88,10 +88,11 @@ A package turns several services into one request. Each package card shows which
 
 Planning and the working prototype finish this semester; the build runs from January 11 to May 7, 2027, and the project closes on May 14, 2027.
 
-## What changed in version 1.1
+## Version history
 
 | Version | Date | Changes |
 | --- | --- | --- |
+| 1.2 | November 13, 2026 | References SRS v4.0 (IEEE SRS template) and Scope Deliverables v4.6. |
 | 1.1 | November 13, 2026 | Shuttle renamed Transportation, with organizer-run shuttles for events and classes; clearer packages; Services menu and page tabs; community event proposals; room booking tiers and limits; calendar search; organization admin portal, public kiosk, event reports, and community needs. |
 | 1.0 | November 13, 2026 | First version, from Scope Deliverables v4.4 and SRS v3.5. |
 
@@ -112,8 +113,8 @@ Planning and the working prototype finish this semester; the build runs from Jan
 **Not included:** medical care, payroll and HR, card processing, native mobile apps, in-house catering, and the Map / Location feature (backlog).
 
 - **Clickable prototype (Prototype II):** [open in Figma](https://www.figma.com/proto/mH0A5nFufdfWwxz2kDrHtn/Best-Community-Service?node-id=284-6775&starting-point-node-id=284%3A6775&scaling=min-zoom&content-scaling=fixed)
-- **Requirements:** Software Requirements Specification v3.7 (IEEE 830 format), 110 functional requirements.
-- **Scope:** Scope Deliverables v4.5, WBS with 200 elements.
+- **Requirements:** Software Requirements Specification v4.0 (IEEE SRS template), 110 functional requirements.
+- **Scope:** Scope Deliverables v4.6, WBS with 200 elements.
 - **Schedule:** ClickUp project schedule (Gantt chart) with milestones, dependencies, and owners.
 
 Questions or feedback: contact Group 7.
