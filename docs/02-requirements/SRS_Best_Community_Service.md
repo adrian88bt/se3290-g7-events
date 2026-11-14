@@ -2,7 +2,7 @@
 
 **Best Community Service Platform**  
 SE 3290: Software Project Management · Group 7 · Iowa State University  
-Version 4.0 — November 13, 2026  
+Version 4.1 — November 13, 2026  
 Prepared with the IEEE SRS template (IEEE Std 830-1998, ISO/IEC/IEEE 29148:2018)
 
 ## Revision History
@@ -16,8 +16,9 @@ Prepared with the IEEE SRS template (IEEE Std 830-1998, ISO/IEC/IEEE 29148:2018)
 | 3.4 | November 10, 2026 | Prototype II: step-by-step request flows (FR-11.6), contrast targets (NFR-8), 60-30-10 color rules (NFR-9), TBD-7. | Group 7 |
 | 3.5 | November 12, 2026 | Restructured to the IEEE 830 / ISO/IEC/IEEE 29148 outline: references, product perspective, user characteristics, constraints, apportioning, external interface requirements, verification methods, and quality attributes. NFR-9 allows ISU secondary colors for status badges; adds NFR-12 Portability. | Group 7 |
 | 3.6 | November 13, 2026 | Benchmarked against the Student Innovation Center’s LibCal and event request process [11]: community event proposals and review times (FR-1.15 to FR-1.19), room booking tiers, windows, and daily limits (FR-2.9, FR-2.10), featured org programs (FR-8.7), calendar search and filters (FR-11.9); FR-2.3 and FR-11.4 revised; TBD-9. | Group 7 |
-| 3.7 | November 13, 2026 | Shuttle renamed Transportation; an organizer-run shuttle for an event or class (FR-4.8); package cards, in-flow package offers, and grouped package status (FR-10.10 to FR-10.12); header navigation, service tabs, and page tabs (UI-7, UI-8); public kiosk mode (FR-1.20), community needs (FR-7.5, FR-7.6), event reports and organization analytics (FR-9.8, FR-9.9), and the organization admin portal and shared event builder (FR-10.13, FR-10.14); traced to Scope Deliverables v4.6. | Group 7 |
-| 4.0 | November 13, 2026 | Rebuilt on the IEEE SRS template (srs_template-ieee) required by the SRS deliverable: document conventions, intended audience, operating environment, user documentation, system features with description and priority and stimulus/response sequences, other nonfunctional requirements, business rules, glossary, analysis models, and TBD list. Requirements grouped as core, composite, common, and supporting services, with high-level estimates of the backend system and data storage. Adds analogous designs reviewed, a narrative traceability check, and the justification of every feature added as a customer Need. Home Care names older adults and people with disabilities; Rooms names funerals and community meetings. Traced to Scope Deliverables v4.6. | Group 7 |
+| 3.7 | November 13, 2026 | Shuttle renamed Transportation; an organizer-run shuttle for an event or class (FR-4.8); package cards, in-flow package offers, and grouped package status (FR-10.10 to FR-10.12); header navigation, service tabs, and page tabs (UI-7, UI-8); public kiosk mode (FR-1.20), community needs (FR-7.5, FR-7.6), event reports and organization analytics (FR-9.8, FR-9.9), and the organization admin portal and shared event builder (FR-10.13, FR-10.14); traced to Scope Deliverables v4.7. | Group 7 |
+| 4.0 | November 13, 2026 | Rebuilt on the IEEE SRS template (srs_template-ieee) required by the SRS deliverable: document conventions, intended audience, operating environment, user documentation, system features with description and priority and stimulus/response sequences, other nonfunctional requirements, business rules, glossary, analysis models, and TBD list. Requirements grouped as core, composite, common, and supporting services, with high-level estimates of the backend system and data storage. Adds analogous designs reviewed, a narrative traceability check, and the justification of every feature added as a customer Need. Home Care names older adults and people with disabilities; Rooms names funerals and community meetings. Traced to Scope Deliverables v4.7. | Group 7 |
+| 4.1 | November 13, 2026 | Organization Spotlight with size-fair rankings (FR-9.10), nominations with adviser verification (FR-9.11), award badges and the Home spotlight band (FR-9.12), and the organization admin notifications screen (FR-10.15); feature 4.4.4 adds a nomination stimulus/response; Appendix B.3 updated; traced to Scope Deliverables v4.7. | Group 7 |
 
 ```{=openxml}
 <w:p><w:r><w:br w:type="page"/></w:r></w:p>
@@ -27,7 +28,7 @@ Prepared with the IEEE SRS template (IEEE Std 830-1998, ISO/IEC/IEEE 29148:2018)
 
 ### 1.1 Purpose
 
-This Software Requirements Specification (SRS) describes version 1.0 of the Best Community Service Platform, the website requested in the SE 3290 project narrative [12]. It covers the whole system: the public website, the staff and organization tools behind it, and the backend system and data storage that support them. It is the agreement between Group 7 and the customer on what the system shall do, and the baseline for design, the working prototype, cost and schedule estimates (WBS 14.2 in Scope Deliverables v4.6 [3]), testing, and change control.
+This Software Requirements Specification (SRS) describes version 1.0 of the Best Community Service Platform, the website requested in the SE 3290 project narrative [12]. It covers the whole system: the public website, the staff and organization tools behind it, and the backend system and data storage that support them. It is the agreement between Group 7 and the customer on what the system shall do, and the baseline for design, the working prototype, cost and schedule estimates (WBS 14.2 in Scope Deliverables v4.7 [3]), testing, and change control.
 
 ### 1.2 Document Conventions
 
@@ -35,7 +36,7 @@ This Software Requirements Specification (SRS) describes version 1.0 of the Best
 - **Wording.** “Shall” marks a binding requirement, “should” a desirable one, and “could” an optional one.
 - **Priority.** Every requirement has its own priority: Must (High), Should (Medium), or Could (Low). Each feature in section 4 also has an overall priority; a feature’s priority does not override its individual requirements.
 - **Verification.** T = test, D = demonstration, I = inspection, A = analysis.
-- **Traceability.** The WBS column links each requirement to its work package in Scope Deliverables v4.6 [3]. Screen numbers such as 41a refer to Prototype II frames [4].
+- **Traceability.** The WBS column links each requirement to its work package in Scope Deliverables v4.7 [3]. Screen numbers such as 41a refer to Prototype II frames [4].
 - **Typography.** Requirement tables use cardinal header rows; terms in “quotes” are labels that appear on screen; text marked (example) is sample content.
 
 ### 1.3 Intended Audience and Reading Suggestions
@@ -65,7 +66,7 @@ Best Community Service is a non-profit that supports the local community from it
 |---|---|
 | [1] | IEEE Std 830-1998, IEEE Recommended Practice for Software Requirements Specifications. |
 | [2] | ISO/IEC/IEEE 29148:2018, Systems and software engineering – Life cycle processes – Requirements engineering. |
-| [3] | Group 7, Scope Deliverables v4.6 (Scope Statement, WBS, WBS Dictionary, Appendices A–D), November 13, 2026. |
+| [3] | Group 7, Scope Deliverables v4.7 (Scope Statement, WBS, WBS Dictionary, Appendices A–D), November 13, 2026. |
 | [4] | Group 7, Best Community Service working prototype, Figma, Prototype I and Prototype II. |
 | [5] | Iowa State University, Web Style and Story Guide. |
 | [6] | W3C, Web Content Accessibility Guidelines (WCAG) 2.1. |
@@ -164,7 +165,7 @@ The most important user classes are community members (largest group, widest ran
 
 - Best Community Service is a recognized ISU campus organization (TBD-1).
 - Transportation, Home Care, and most Community Events are free; Rooms and some Classes charge fees; catering is paid to vendors directly.
-- User roles and permissions follow Scope Deliverables v4.6, Appendices A–B.
+- User roles and permissions follow Scope Deliverables v4.7, Appendices A–B.
 - The platform depends on ISU SSO, the Student Organization Marketplace, the ISU Foundation designation, and an email and text-message provider being available (TBD-1).
 - Volunteer clearance rules (background checks, driver verification) are set by Best Community Service and ISU (TBD-3).
 - Release 1 delivers all Must and Should requirements; Could requirements and the Map / Location utility come later. The graded working prototype shows user-side screens only.
@@ -213,7 +214,7 @@ The most important user classes are community members (largest group, widest ran
 
 ## 4. System Features
 
-110 functional requirements, grouped as the SRS deliverable suggests: core services (4.1), composite services (4.2), common services (4.3), supporting services (4.4), the backend system (4.5), and system data storage (4.6).
+114 functional requirements, grouped as the SRS deliverable suggests: core services (4.1), composite services (4.2), common services (4.3), supporting services (4.4), the backend system (4.5), and system data storage (4.6).
 
 
 ### 4.1 Core Services
@@ -382,6 +383,7 @@ The five services the community comes for. Each has a public page, a step-by-ste
 | FR-10.12 | On the review step and the dashboard, a package should show as one item with each part’s own status (for example, “Enrolled” and “6 of 8 drivers found”). | Should | D | 10.6–10.7 |
 | FR-10.13 | An organization’s top admins and staff shall have an admin portal (dashboard, events, profile, preferences, org page editor, calendar) whose sidebar groups pages in dropdown categories and lets each admin pin favorites. | Must | D | 10.9 |
 | FR-10.14 | Staff and org officers shall create events in one shared 7-step event builder (basics; when and where; registration; check-in stations; volunteers and shuttle; risk and approval; review) that saves drafts. | Must | T | 1.1.1, 10.9 |
+| FR-10.15 | Organization admins shall have a notifications screen that lists unread and read items, filters them by type (approvals, events, volunteers, room bookings, payments), gives each item an action button, offers “Mark all as read”, and shows how they are notified (portal, email, text, weekly digest); approvals and payments stay listed until they are done. | Must | T | 10.9, 11.5 |
 
 ### 4.3 Common Services
 
@@ -481,6 +483,7 @@ Services that keep the organization running: donations, the volunteers who deliv
 
 1. **Stimulus:** An event ends. **Response:** An event report is created within one hour and shared with the host organization.
 2. **Stimulus:** A coordinator opens the weekly report. **Response:** The report shows the period’s totals compared with the previous period.
+3. **Stimulus:** A member nominates an organization for Best Event. **Response:** The adviser is asked to verify it, and the nomination shows “Waiting for adviser” until the committee reviews it.
 
 **Functional requirements.**
 
@@ -495,6 +498,9 @@ Services that keep the organization running: donations, the volunteers who deliv
 | FR-9.7 | The system should email scheduled weekly, monthly, and yearly reports to the Program Director and coordinators, filtered to each role. | Should | T | 9.7.2 |
 | FR-9.8 | When an event ends, the system shall create an event report (registrations against check-ins, attendance by station and hour, volunteers and hours, rides, and feedback) within one hour and share it with the host organization. | Must | T | 9.8 |
 | FR-9.9 | Organization admins should see organization analytics across their events: attendance trends, volunteer hours, and reach. | Should | D | 9.2, 10.9 |
+| FR-9.10 | Each semester the system should publish an Organization Spotlight: the organization of the semester, category winners (Best Event, Most Volunteer Hours, Most Neighbors Helped, Most Rides Given, Best Partnership, Rising Star) with runners-up, and a leaderboard that can rank by overall score, hours per member, or total hours. | Should | D | 9.5.4 |
+| FR-9.11 | Members should nominate an organization for the judged categories (Best Event, Best Partnership); the organization’s adviser verifies the nomination within 5 business days before the committee reviews it, and the nominator sees its status. | Should | T | 9.5.2 |
+| FR-9.12 | Award winners should get a badge on their organization page and directory card, and an awards section on their page; Home should show a spotlight band that links to the winners. | Should | I | 9.5.3 |
 
 ### 4.5 Backend System (high-level estimate)
 
@@ -616,7 +622,7 @@ Priority among quality attributes: accessibility and privacy first, then reliabi
 
 - **Legal:** FERPA applies to student data [8]; anonymous donors are never displayed (BR-5).
 - **Database:** see 4.6 for storage, backup, and the one-time legacy data migration (FR-13.1).
-- **Reuse:** every service shall use the common services in 4.3 rather than its own copies (NFR-11), and each common service is built once (Scope Deliverables v4.6, WBS 11).
+- **Reuse:** every service shall use the common services in 4.3 rather than its own copies (NFR-11), and each common service is built once (Scope Deliverables v4.7, WBS 11).
 - **Internationalization:** the site is in English; dates and times are stored in UTC and shown in America/Chicago.
 
 ## Appendix A: Glossary
@@ -637,7 +643,7 @@ Priority among quality attributes: accessibility and privacy first, then reliabi
 | COTS | Commercial off-the-shelf. |
 | FR / NFR | Functional requirement / non-functional requirement. |
 | SSO | Single sign-on through Iowa State University. |
-| WBS | Work Breakdown Structure (Scope Deliverables v4.6). |
+| WBS | Work Breakdown Structure (Scope Deliverables v4.7). |
 | WCAG | Web Content Accessibility Guidelines. |
 | TBD | To be determined; tracked in Appendix C. |
 | Verify (verification method) | T = test, D = demonstration, I = inspection, A = analysis. |
@@ -677,7 +683,7 @@ The narrative is the customer’s Wants. Each feature below goes beyond it and w
 | Packages (4.2) | Narrative services naturally go together (a class and a ride to it, a room and its catering); one request saves the community time. |
 | Organizations directory and pages | Student organizations and campus centers host the events and supply the volunteers the narrative relies on. |
 | Community needs board | Lets neighbors ask for the home care and volunteer help the narrative describes. |
-| Reporting, event reports, and awards | Gives paid employees what they need to manage the business and keep volunteers engaged. |
+| Reporting, event reports, awards, and the Organization Spotlight | Gives paid employees what they need to manage the business, and rewards the volunteers and partner organizations the narrative relies on; rankings per member keep it fair to small groups. |
 | Multi-station check-in and public kiosk | Large events at the building need fast, private check-in. |
 | Legacy data migration | Keeps the organization’s past events history from its current Makerspace Tracker. |
 
@@ -693,8 +699,8 @@ The narrative is the customer’s Wants. Each feature below goes beyond it and w
 | 3.2.6 | Donations and Giving (supporting) | 5 | 4 | 6 |
 | 3.2.7 | Volunteering (supporting) | 6 | 5 | 7 |
 | 3.2.8 | Organizations & Partners (supporting) | 7 | 4 | 8 |
-| 3.2.9 | Reporting, Impact & Awards (supporting) | 9 | 7 | 9 |
-| 3.2.10 | Packages (composite services) | 14 | 12 | 10 |
+| 3.2.9 | Reporting, Impact & Awards (supporting) | 12 | 7 | 9 |
+| 3.2.10 | Packages (composite services) | 15 | 13 | 10 |
 | 3.2.11 | Common Utilities (COTS) | 9 | 8 | 11 |
 | 3.2.12 | Platform Services | 5 | 5 | 12 |
 | 3.2.13 | Data Migration | 1 | 1 | 13 |

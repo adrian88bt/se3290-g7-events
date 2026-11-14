@@ -1,7 +1,7 @@
 ---
 title: "Best Community Service – Planned Features for Stakeholders"
 subtitle: "SE 3290 Group 7 · Iowa State University"
-date: "Version 1.2 · As of November 13, 2026 · Prepared by Adrian Thongsavath"
+date: "Version 1.3 · As of November 13, 2026 · Prepared by Adrian Thongsavath"
 ---
 
 ## At a glance
@@ -12,9 +12,9 @@ Best Community Service will get one website where neighbors can find events, boo
 - **Five packages** that combine services into one request, such as an event plus a ride.
 - **Supporting services:** giving, volunteering, organization pages, and reporting.
 - **Staff tools:** role-based views, multi-station event check-in, attendance, and reports.
-- **Status:** every feature below is shown in the clickable Figma prototype (Prototype II) and specified in SRS v4.0. Nothing is built in production yet.
+- **Status:** every feature below is shown in the clickable Figma prototype (Prototype II) and specified in SRS v4.1. Nothing is built in production yet.
 
-This document reflects the plan as of November 13, 2026 (Scope Deliverables v4.6, SRS v4.0).
+This document reflects the plan as of November 13, 2026 (Scope Deliverables v4.7, SRS v4.1).
 
 ## Who it serves
 
@@ -59,6 +59,7 @@ A package turns several services into one request. Each package card shows which
 - **Volunteering:** an opportunity board of shifts across all services, individual and group sign-up, clearance checks with expiry reminders, verified hours, and a downloadable service transcript.
 - **Organizations:** a searchable directory of student organizations and campus centers, and a page for each with events, volunteer roles, news, and dues by Marketplace link. Prototype pages: Asian Student Union, Japanese Association, Engineers Without Borders, Pappajohn Center for Entrepreneurship, and Student Innovation Center (example content).
 - **Community needs:** neighbors and partners post needs and projects, such as leaf raking for a senior; volunteers sign up alone or as a group and see their impact.
+- **Organization spotlight:** each semester the site celebrates the organization of the semester and winners in categories such as Best Event and Most Volunteer Hours, with a leaderboard that also ranks by hours per member so small clubs can compete. Anyone can nominate a club for Best Event or Best Partnership, and winners get a badge on their page.
 - **Reporting and awards:** service dashboards, volunteer and organization impact, financial summaries, exports, and a Community Impact Award cycle.
 
 ## Staff tools
@@ -69,6 +70,7 @@ A package turns several services into one request. Each package card shows which
 - **Attendance and reports:** attendance per session with audited corrections, and weekly, monthly, and yearly reports by service, emailed on a schedule.
 
 - **Organization admin portal:** student organization officers and staff get a dashboard, an event builder (7 steps), a calendar, their org page editor, and organization analytics, with a sidebar where they pin favorite pages.
+- **Notifications for organization admins:** one screen for approvals, room bookings, volunteer sign-ups, payments, and messages, each with a button to act on it.
 - **Public kiosk and event reports:** a kiosk anyone walks past shows only the event name and a check-in field (counts and settings need a staff PIN), and a report is created automatically when each event ends.
 
 ## Shared features, accessibility, privacy, and payments
@@ -92,7 +94,8 @@ Planning and the working prototype finish this semester; the build runs from Jan
 
 | Version | Date | Changes |
 | --- | --- | --- |
-| 1.2 | November 13, 2026 | References SRS v4.0 (IEEE SRS template) and Scope Deliverables v4.6. |
+| 1.3 | November 13, 2026 | Adds the organization spotlight, nominations, award badges, and admin notifications; references SRS v4.1 and Scope Deliverables v4.7. |
+| 1.2 | November 13, 2026 | References SRS v4.1 (IEEE SRS template) and Scope Deliverables v4.7. |
 | 1.1 | November 13, 2026 | Shuttle renamed Transportation, with organizer-run shuttles for events and classes; clearer packages; Services menu and page tabs; community event proposals; room booking tiers and limits; calendar search; organization admin portal, public kiosk, event reports, and community needs. |
 | 1.0 | November 13, 2026 | First version, from Scope Deliverables v4.4 and SRS v3.5. |
 
@@ -113,8 +116,8 @@ Planning and the working prototype finish this semester; the build runs from Jan
 **Not included:** medical care, payroll and HR, card processing, native mobile apps, in-house catering, and the Map / Location feature (backlog).
 
 - **Clickable prototype (Prototype II):** [open in Figma](https://www.figma.com/proto/mH0A5nFufdfWwxz2kDrHtn/Best-Community-Service?node-id=284-6775&starting-point-node-id=284%3A6775&scaling=min-zoom&content-scaling=fixed)
-- **Requirements:** Software Requirements Specification v4.0 (IEEE SRS template), 110 functional requirements.
-- **Scope:** Scope Deliverables v4.6, WBS with 200 elements.
+- **Requirements:** Software Requirements Specification v4.1 (IEEE SRS template), 114 functional requirements.
+- **Scope:** Scope Deliverables v4.7, WBS with 202 elements.
 - **Schedule:** ClickUp project schedule (Gantt chart) with milestones, dependencies, and owners.
 
 Questions or feedback: contact Group 7.
