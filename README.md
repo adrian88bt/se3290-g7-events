@@ -22,14 +22,14 @@ Documents live in [`docs/`](docs/), one numbered folder per document. See [`docs
 
 | Document | Version and date | Formats |
 |---|---|---|
-| Scope Deliverables (Scope Statement, WBS, WBS Dictionary, Appendices A–D) | 4.7 · November 13, 2026 | [Markdown](docs/01-scope/Scope_Deliverables_Best_Community_Service.md) · [PDF](docs/01-scope/Scope_Deliverables_Best_Community_Service.pdf) · [Word](docs/01-scope/Scope_Deliverables_Best_Community_Service.docx) |
-| Software Requirements Specification (IEEE SRS template) | 4.1 · November 13, 2026 | [Markdown](docs/02-requirements/SRS_Best_Community_Service.md) · [PDF](docs/02-requirements/SRS_Best_Community_Service.pdf) · [Word](docs/02-requirements/SRS_Best_Community_Service.docx) |
-| Working Prototype (Prototype I and Prototype II, screen descriptions and screenshots) | 1.2 · November 13, 2026 | [PDF](docs/03-prototype/Working_Prototype.pdf) |
+| Scope Deliverables (Scope Statement, WBS, WBS Dictionary, Appendices A–D) | 4.8 · November 14, 2026 | [Markdown](docs/01-scope/Scope_Deliverables_Best_Community_Service.md) · [PDF](docs/01-scope/Scope_Deliverables_Best_Community_Service.pdf) · [Word](docs/01-scope/Scope_Deliverables_Best_Community_Service.docx) |
+| Software Requirements Specification (IEEE SRS template) | 4.2 · November 14, 2026 | [Markdown](docs/02-requirements/SRS_Best_Community_Service.md) · [PDF](docs/02-requirements/SRS_Best_Community_Service.pdf) · [Word](docs/02-requirements/SRS_Best_Community_Service.docx) |
+| Working Prototype (Prototype I and Prototype II, screen descriptions and screenshots) | 1.3 · November 14, 2026 | [PDF](docs/03-prototype/Working_Prototype.pdf) |
 | Project schedule (ClickUp Gantt chart) | 1.0 · November 12, 2026 | [PDF](docs/04-schedule/Project_Schedule_ClickUp.pdf) |
-| Planned Features for Stakeholders | 1.3 · November 13, 2026 | [Markdown](docs/05-stakeholders/Stakeholder_Feature_Overview.md) · [PDF](docs/05-stakeholders/Stakeholder_Feature_Overview.pdf) · [Word](docs/05-stakeholders/Stakeholder_Feature_Overview.docx) |
+| Planned Features for Stakeholders | 1.4 · November 14, 2026 | [Markdown](docs/05-stakeholders/Stakeholder_Feature_Overview.md) · [PDF](docs/05-stakeholders/Stakeholder_Feature_Overview.pdf) · [Word](docs/05-stakeholders/Stakeholder_Feature_Overview.docx) |
 | How the Student Innovation Center Hosts Events (benchmark research) | 1.0 · November 13, 2026 | [Markdown](docs/06-research/SIC_Event_Hosting_Research.md) · [PDF](docs/06-research/SIC_Event_Hosting_Research.pdf) · [Word](docs/06-research/SIC_Event_Hosting_Research.docx) |
 
-Earlier versions (Scope v4.1–v4.6, SRS v3.1–v4.0, Working Prototype v1.0–v1.1, stakeholder overview v1.0–v1.2, and the ISU org events platform) are in [`docs/archive/`](docs/archive/).
+Earlier versions (Scope v4.1–v4.7, SRS v3.1–v4.1, Working Prototype v1.0–v1.2, stakeholder overview v1.0–v1.3, and the ISU org events platform) are in [`docs/archive/`](docs/archive/).
 
 This repository is the **foundation**: project structure, tooling, CI, and a health check. No product
 features yet.
