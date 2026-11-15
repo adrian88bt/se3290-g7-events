@@ -4,18 +4,19 @@ SE 3290 Group 7, Best Community Service. Folders are numbered in the order the p
 
 | Folder | Document | Version | Date | What it is for |
 |---|---|---|---|---|
-| [`01-scope/`](01-scope/) | Scope Deliverables | 4.8 | November 14, 2026 | Scope Statement, Work Breakdown Structure (206 elements, 152 work packages; 5 marked redundant, so 147 count for resources), WBS Dictionary, and Appendices A–D. Defines what the project will and will not deliver. |
-| [`02-requirements/`](02-requirements/) | Software Requirements Specification | 4.2 | November 14, 2026 | The SRS deliverable, on the IEEE SRS template: 123 functional requirements grouped as core, composite, common, and supporting services, backend and data storage estimates, business rules, a narrative traceability check, and the TBD list. |
-| [`03-prototype/`](03-prototype/) | Working Prototype (PDF only) | 1.3 | November 14, 2026 | Screen descriptions and screenshots of Prototype I (as submitted) and Prototype II. Sections 7–9 record the Prototype II updates of November 13 and 14. |
+| [`01-scope/`](01-scope/) | Scope Deliverables | 4.9 | November 14, 2026 | Scope Statement, Work Breakdown Structure (210 elements, 156 work packages; 5 marked redundant, so 151 count for resources), WBS Dictionary, and Appendices A–D. Defines what the project will and will not deliver. |
+| [`02-requirements/`](02-requirements/) | Software Requirements Specification | 4.3 | November 14, 2026 | The SRS deliverable, on the IEEE SRS template: 128 functional requirements grouped as core, composite, common, and supporting services, backend and data storage estimates, business rules, a narrative traceability check, and the TBD list. |
+| [`03-prototype/`](03-prototype/) | Working Prototype (PDF only) | 1.4 | November 14, 2026 | Screen descriptions and screenshots of Prototype I (as submitted) and Prototype II. Sections 7–10 record the Prototype II updates of November 13 and 14. |
 | [`04-schedule/`](04-schedule/) | Project schedule (PDF only) | 1.0 | November 12, 2026 | ClickUp Gantt chart screenshots: milestones, dependencies, and task owners. |
-| [`05-stakeholders/`](05-stakeholders/) | Planned Features for Stakeholders | 1.4 | November 14, 2026 | A plain-language overview of planned features, who they serve, the timeline, and decisions needed from stakeholders. |
+| [`05-stakeholders/`](05-stakeholders/) | Planned Features for Stakeholders | 1.5 | November 14, 2026 | A plain-language overview of planned features, who they serve, the timeline, and decisions needed from stakeholders. |
 | [`06-research/`](06-research/) | How the Student Innovation Center Hosts Events; Expedia comparison | 1.0 | November 13, 2026 | Benchmark research: the SIC's LibCal room booking and event request process (Word, PDF, Markdown), and what Expedia has that we don't (Markdown). |
-| [`archive/`](archive/) | Earlier versions (PDF) | — | — | `scope/` holds Scope v4.1–v4.7; `requirements/` holds SRS v3.1–v4.1; `prototype/` holds Working Prototype v1.0–v1.2; `stakeholders/` holds the stakeholder overview v1.0–v1.3. Scope and requirements also include the original ISU org events platform documents. |
+| [`archive/`](archive/) | Earlier versions (PDF) | — | — | `scope/` holds Scope v4.1–v4.8; `requirements/` holds SRS v3.1–v4.2; `prototype/` holds Working Prototype v1.0–v1.3; `stakeholders/` holds the stakeholder overview v1.0–v1.4. Scope and requirements also include the original ISU org events platform documents. |
 
 ## Version history
 
 | Date | Changes |
 |---|---|
+| November 14, 2026 | SRS 4.3, Scope 4.9, Working Prototype 1.4, and stakeholder overview 1.5: “Get in touch” contact requests and the admin Requests inbox; organization Contact tab and private “Your membership” card; Share and embed (events widget, calendar feed, and link buttons), with embedded forms and a public data API in the backlog; Prototype II flow list rebuilt as 36 named flows. |
 | November 14, 2026 | SRS 4.2, Scope 4.8, Working Prototype 1.3, and stakeholder overview 1.4: personal dashboard with volunteer hours, organizations, and an admin entry; calendar date and time picker; dues tracking with payment source and time paid; event co-hosts and collaborators; separate Setup and Promotion with private Special notes. |
 | November 13, 2026 | SRS 4.1, Scope 4.7, Working Prototype 1.2, and stakeholder overview 1.3: organization spotlight, nominations, award badges, Home spotlight band, and organization admin notifications. |
 | November 13, 2026 | SRS 4.0 for the SRS deliverable (IEEE SRS template, Best Community Service branding), Scope 4.6 (redundant work packages marked), and stakeholder overview 1.2. |
