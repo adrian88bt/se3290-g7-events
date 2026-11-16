@@ -10,12 +10,14 @@ SE 3290 Group 7, Best Community Service. Folders are numbered in the order the p
 | [`04-schedule/`](04-schedule/) | Project schedule (PDF only) | 1.0 | November 12, 2026 | ClickUp Gantt chart screenshots: milestones, dependencies, and task owners. |
 | [`05-stakeholders/`](05-stakeholders/) | Planned Features for Stakeholders | 1.5 | November 14, 2026 | A plain-language overview of planned features, who they serve, the timeline, and decisions needed from stakeholders. |
 | [`06-research/`](06-research/) | How the Student Innovation Center Hosts Events; Expedia comparison | 1.0 | November 13, 2026 | Benchmark research: the SIC's LibCal room booking and event request process (Word, PDF, Markdown), and what Expedia has that we don't (Markdown). |
+| [`07-risk/`](07-risk/) | Risk Management Deliverable | 1.0 | November 15, 2026 | Risk breakdown structure (5 categories, 15 groups), risk dictionary with 93 risks rated for probability and impact, a 3 × 3 probability impact matrix, the top ten risks with responses and owners, and a watch list. |
 | [`archive/`](archive/) | Earlier versions (PDF) | — | — | `scope/` holds Scope v4.1–v4.8; `requirements/` holds SRS v3.1–v4.2; `prototype/` holds Working Prototype v1.0–v1.3; `stakeholders/` holds the stakeholder overview v1.0–v1.4. Scope and requirements also include the original ISU org events platform documents. |
 
 ## Version history
 
 | Date | Changes |
 |---|---|
+| November 15, 2026 | Risk Management Deliverable 1.0: risk breakdown structure, risk dictionary (93 risks), probability impact matrix, top ten risks, and watch list. |
 | November 14, 2026 | SRS 4.3, Scope 4.9, Working Prototype 1.4, and stakeholder overview 1.5: “Get in touch” contact requests and the admin Requests inbox; organization Contact tab and private “Your membership” card; Share and embed (events widget, calendar feed, and link buttons), with embedded forms and a public data API in the backlog; Prototype II flow list rebuilt as 36 named flows. |
 | November 14, 2026 | SRS 4.2, Scope 4.8, Working Prototype 1.3, and stakeholder overview 1.4: personal dashboard with volunteer hours, organizations, and an admin entry; calendar date and time picker; dues tracking with payment source and time paid; event co-hosts and collaborators; separate Setup and Promotion with private Special notes. |
 | November 13, 2026 | SRS 4.1, Scope 4.7, Working Prototype 1.2, and stakeholder overview 1.3: organization spotlight, nominations, award badges, Home spotlight band, and organization admin notifications. |

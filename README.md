@@ -28,6 +28,7 @@ Documents live in [`docs/`](docs/), one numbered folder per document. See [`docs
 | Project schedule (ClickUp Gantt chart) | 1.0 · November 12, 2026 | [PDF](docs/04-schedule/Project_Schedule_ClickUp.pdf) |
 | Planned Features for Stakeholders | 1.5 · November 14, 2026 | [Markdown](docs/05-stakeholders/Stakeholder_Feature_Overview.md) · [PDF](docs/05-stakeholders/Stakeholder_Feature_Overview.pdf) · [Word](docs/05-stakeholders/Stakeholder_Feature_Overview.docx) |
 | How the Student Innovation Center Hosts Events (benchmark research) | 1.0 · November 13, 2026 | [Markdown](docs/06-research/SIC_Event_Hosting_Research.md) · [PDF](docs/06-research/SIC_Event_Hosting_Research.pdf) · [Word](docs/06-research/SIC_Event_Hosting_Research.docx) |
+| Risk Management (RBS, risk dictionary, probability impact matrix) | 1.0 · November 15, 2026 | [Markdown](docs/07-risk/Risk_Management_Best_Community_Service.md) · [PDF](docs/07-risk/Risk_Management_Best_Community_Service.pdf) · [Word](docs/07-risk/Risk_Management_Best_Community_Service.docx) |
 
 Earlier versions (Scope v4.1–v4.8, SRS v3.1–v4.2, Working Prototype v1.0–v1.3, stakeholder overview v1.0–v1.4, and the ISU org events platform) are in [`docs/archive/`](docs/archive/).
 
