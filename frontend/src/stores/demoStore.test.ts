@@ -88,3 +88,30 @@ describe('registration and requests', () => {
     expect(req.routedTo).toBe('coordinator');
   });
 });
+
+describe('check-in at stations (FR-1.9 to FR-1.11)', () => {
+  it('matches registered people, flags repeat check-ins, and records guests and walk-ins', () => {
+    const s = useDemo.getState();
+    const first = s.checkIn('board-game-boba', 'st-bg-a', 'alex.k');
+    if (!first.ok) throw new Error(first.errors.join());
+    expect(first.value.checkin.kind).toBe('registered');
+    expect(first.value.repeat).toBe(false);
+
+    const again = useDemo.getState().checkIn('board-game-boba', 'st-bg-b', 'Alex Kim');
+    expect(again.ok && again.value.repeat).toBe(true);
+
+    const guest = useDemo.getState().checkIn('board-game-boba', 'st-bg-a', 'Robin Guest');
+    expect(guest.ok && guest.value.checkin.kind).toBe('guest');
+    const walk = useDemo.getState().checkIn('board-game-boba', 'st-bg-a', 'Pat Walk', true);
+    expect(walk.ok && walk.value.checkin.kind).toBe('walk_in');
+  });
+
+  it('refuses an empty check-in or a station from another event', () => {
+    expect(useDemo.getState().checkIn('board-game-boba', 'st-bg-a', '  ').ok).toBe(false);
+    expect(useDemo.getState().checkIn('board-game-boba', 'st-hf-a', 'mei.c').ok).toBe(false);
+  });
+
+  it('adds stations with the next letter', () => {
+    expect(useDemo.getState().addStation('board-game-boba', 'Game shelf').code).toBe('C');
+  });
+});

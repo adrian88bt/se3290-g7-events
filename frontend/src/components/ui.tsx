@@ -5,6 +5,7 @@
 
 import Box from '@mui/material/Box';
 import Breadcrumbs from '@mui/material/Breadcrumbs';
+import Button from '@mui/material/Button';
 import Chip from '@mui/material/Chip';
 import Container from '@mui/material/Container';
 import MuiLink from '@mui/material/Link';
@@ -13,6 +14,7 @@ import Typography from '@mui/material/Typography';
 import NextLink from 'next/link';
 import type { ReactNode } from 'react';
 
+import { SERVICE_TABS } from '@/lib/navigation';
 import { ISU } from '@/theme/theme';
 
 export function PageBand({
@@ -268,6 +270,110 @@ export function OrgBadge({ short }: { short: string }) {
       sx={{ width: 52, height: 52, borderRadius: '50%', bgcolor: ISU.cardinal, color: '#fff', display: 'grid', placeItems: 'center', fontWeight: 700, fontSize: 14, flexShrink: 0 }}
     >
       {short}
+    </Box>
+  );
+}
+
+/** Service tabs under the header on core service pages (06e, 06), as in Figma. */
+export function ServiceTabs({ active }: { active: string }) {
+  return (
+    <Box component="nav" aria-label="Services" sx={{ bgcolor: '#fff', borderBottom: `1px solid ${ISU.line}` }}>
+      <Container maxWidth="lg">
+        <Stack direction="row" spacing={3} component="ul" sx={{ listStyle: 'none', m: 0, p: 0, overflowX: 'auto' }}>
+          {SERVICE_TABS.map((t) => {
+            const on = t.label === active;
+            return (
+              <li key={t.label}>
+                <MuiLink
+                  component={NextLink}
+                  href={t.href}
+                  aria-current={on ? 'page' : undefined}
+                  underline="none"
+                  sx={{
+                    display: 'inline-block',
+                    py: 1.25,
+                    fontSize: 14,
+                    color: on ? ISU.cardinal : ISU.ink,
+                    borderBottom: on ? `3px solid ${ISU.cardinal}` : '3px solid transparent',
+                    whiteSpace: 'nowrap',
+                  }}
+                >
+                  {t.label}
+                </MuiLink>
+              </li>
+            );
+          })}
+        </Stack>
+      </Container>
+    </Box>
+  );
+}
+
+/** Section pills in a page band (Overview, Post an event, Calendar, Packages). */
+export function SectionPills({ items, active }: { items: { label: string; href: string }[]; active: string }) {
+  return (
+    <Stack component="nav" aria-label="Sections" direction="row" spacing={1} sx={{ mt: 2, flexWrap: 'wrap', rowGap: 1 }}>
+      {items.map((i) => {
+        const on = i.label === active;
+        return (
+          <Chip
+            key={i.label}
+            component={NextLink}
+            href={i.href}
+            clickable
+            label={i.label}
+            aria-current={on ? 'page' : undefined}
+            color={on ? 'primary' : 'default'}
+            variant={on ? 'filled' : 'outlined'}
+            sx={{ fontWeight: 700, bgcolor: on ? undefined : '#fff', borderColor: ISU.grey }}
+          />
+        );
+      })}
+    </Stack>
+  );
+}
+
+type Pkg = { a: [string, 'cardinal' | 'teal' | 'neutral']; b: [string, 'cardinal' | 'teal' | 'neutral']; title: string; lead: string; steps: string[]; text: string; note: string; cta: string; href: string };
+
+export const PACKAGES: Record<string, Pkg> = {
+  eventRide: { a: ['Events', 'cardinal'], b: ['Transportation', 'teal'], title: 'Go to an event on the host’s free shuttle', lead: 'One request instead of two · under 3 minutes', steps: ['Register', 'Reserve a shuttle seat', 'Confirm'], text: 'Register for an event and reserve shuttle seats for you or your guests.', note: 'Offered only on events whose host provides a shuttle.', cta: 'Register and reserve a seat', href: '/events/harvest-festival' },
+  host: { a: ['Rooms', 'neutral'], b: ['Events', 'cardinal'], title: 'Host an event at the center', lead: 'Book the room and post the event together', steps: ['Book a room', 'Publish the event', 'Add catering'], text: 'Reserve a room, and your event goes on the community calendar once the booking is confirmed.', note: 'Catering is from approved outside vendors.', cta: 'Book a room for your event', href: '/events/host' },
+  roomCatering: { a: ['Rooms', 'neutral'], b: ['Catering', 'neutral'], title: 'Book a room, with food from an approved caterer', lead: 'One request instead of two · under 3 minutes', steps: ['Book a room', 'Choose a caterer', 'Confirm'], text: 'Reserve the hall, then pick an approved outside caterer for your event – one request, one date.', note: 'Catering is provided by approved outside vendors; you pay the vendor directly.', cta: 'Book a room with catering', href: '/rooms/book' },
+};
+
+export function PackageCards({ keys }: { keys: (keyof typeof PACKAGES)[] }) {
+  return (
+    <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, 1fr)' }, gap: 2 }}>
+      {keys.map((k) => {
+        const p = PACKAGES[k];
+        return (
+          <Panel key={k}>
+            <Stack direction="row" spacing={1} alignItems="center" sx={{ mb: 1 }}>
+              <Tag tone={p.a[1]}>{p.a[0]}</Tag>
+              <span>+</span>
+              <Tag tone={p.b[1]}>{p.b[0]}</Tag>
+            </Stack>
+            <Typography variant="h3">{p.title}</Typography>
+            <Typography fontSize={13} fontWeight={700} sx={{ my: 1 }}>
+              {p.lead}
+            </Typography>
+            <Box component="ol" sx={{ pl: 2.5, my: 1, fontSize: 14 }}>
+              {p.steps.map((s) => (
+                <li key={s}>{s}</li>
+              ))}
+            </Box>
+            <Typography fontSize={14} color="text.secondary">
+              {p.text}
+            </Typography>
+            <Typography fontSize={12} color="text.secondary" sx={{ my: 1 }}>
+              {p.note}
+            </Typography>
+            <Button variant="contained" component={NextLink} href={p.href}>
+              {p.cta}
+            </Button>
+          </Panel>
+        );
+      })}
     </Box>
   );
 }

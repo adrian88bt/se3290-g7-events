@@ -1,7 +1,7 @@
 // Demo data for the functional prototype. Every person, number, and partner detail is an
 // example; nothing here is real personal data.
 
-import type { CommunityEvent, ContactRequest, Org, Room, RoomBooking, Vendor } from '@/lib/types';
+import type { CheckIn, CommunityEvent, ContactRequest, Org, Registration, Room, RoomBooking, Station, Vendor } from '@/lib/types';
 
 export const DEMO_USER = {
   name: 'Jordan Lee (example)',
@@ -284,6 +284,8 @@ export const SEED_BOOKINGS: RoomBooking[] = [
   { id: 'b-seed-2', ref: 'RM-1201-0002', roomId: 'community-room', date: '2026-12-10', start: '18:00', end: '21:00', guests: 60, purpose: 'Board Game and Boba Night', status: 'confirmed', eventId: 'board-game-boba', createdAt: '2026-11-05T10:00:00' },
   { id: 'b-seed-3', ref: 'RM-1201-0003', roomId: 'community-room', date: '2026-12-15', start: '18:00', end: '20:00', guests: 60, purpose: 'Startup pitch night', status: 'confirmed', eventId: 'pitch-night', createdAt: '2026-11-06T10:00:00' },
   { id: 'b-seed-4', ref: 'RM-1201-0004', roomId: 'main-hall', date: '2027-02-06', start: '16:00', end: '21:00', guests: 200, purpose: 'Lunar New Year Celebration', status: 'confirmed', eventId: 'lunar-new-year', createdAt: '2026-11-08T10:00:00' },
+  { id: 'b-seed-5', ref: 'RM-1201-0005', roomId: 'room-2', date: '2026-12-08', start: '10:00', end: '11:30', guests: 8, purpose: 'Study group (private)', status: 'confirmed', createdAt: '2026-11-10T10:00:00' },
+  { id: 'b-seed-6', ref: 'RM-1201-0006', roomId: 'garden-pavilion', date: '2026-12-19', start: '11:00', end: '15:00', guests: 60, purpose: 'Family reunion (private)', status: 'confirmed', createdAt: '2026-11-12T10:00:00' },
 ];
 
 export const SEED_REQUESTS: ContactRequest[] = [
@@ -331,6 +333,33 @@ export const SEED_REQUESTS: ContactRequest[] = [
     createdAt: '2026-11-20T11:00:00',
   },
 ];
+
+/** FR-1.9: stations for events with check-in (the Winter Harvest Festival uses four, like 40a). */
+export const SEED_STATIONS: Station[] = [
+  { id: 'st-bg-a', eventId: 'board-game-boba', code: 'A', name: 'Main entrance' },
+  { id: 'st-bg-b', eventId: 'board-game-boba', code: 'B', name: 'Boba table' },
+  { id: 'st-hf-a', eventId: 'harvest-festival', code: 'A', name: 'Main entrance' },
+  { id: 'st-hf-b', eventId: 'harvest-festival', code: 'B', name: 'Food trucks' },
+  { id: 'st-hf-c', eventId: 'harvest-festival', code: 'C', name: 'Crafts and games' },
+  { id: 'st-hf-d', eventId: 'harvest-festival', code: 'D', name: 'Volunteer desk' },
+];
+
+/** Registrations by other (example) people, so the check-in desk has someone to find. */
+export const SEED_REGISTRATIONS: Registration[] = [
+  { id: 'reg-seed-1', eventId: 'board-game-boba', name: 'Mei Chen (example)', email: 'mei.c@example.com', guests: 0, shuttleSeat: false, createdAt: '2026-11-20T10:00:00' },
+  { id: 'reg-seed-2', eventId: 'board-game-boba', name: 'Alex Kim (example)', email: 'alex.k@example.com', guests: 1, shuttleSeat: false, createdAt: '2026-11-21T10:00:00' },
+  { id: 'reg-seed-3', eventId: 'board-game-boba', name: 'Priya Nair (example)', email: 'priya.n@example.com', guests: 0, shuttleSeat: false, createdAt: '2026-11-22T10:00:00' },
+  { id: 'reg-seed-4', eventId: 'harvest-festival', name: 'Sam Park (example)', email: 'sam.p@example.com', guests: 2, shuttleSeat: true, pickup: '30 minutes before the start', createdAt: '2026-11-18T10:00:00' },
+];
+
+export const SEED_CHECKINS: CheckIn[] = [
+  { id: 'ci-seed-1', eventId: 'board-game-boba', stationId: 'st-bg-a', personKey: 'reg-seed-1', displayName: 'Mei Chen (example)', kind: 'registered', at: '2026-12-10T18:04:00' },
+  { id: 'ci-seed-2', eventId: 'board-game-boba', stationId: 'st-bg-b', personKey: 'reg-seed-1', displayName: 'Mei Chen (example)', kind: 'registered', at: '2026-12-10T18:20:00' },
+];
+
+export function isSeedId(id: string): boolean {
+  return id.includes('seed');
+}
 
 export function orgBySlug(slug: string | null | undefined): Org | undefined {
   return ORGS.find((o) => o.slug === slug);

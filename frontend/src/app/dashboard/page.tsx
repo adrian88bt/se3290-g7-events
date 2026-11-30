@@ -16,7 +16,7 @@ import { whereLabel } from '@/components/EventCard';
 import { Loading, PageBand, Panel, Tag } from '@/components/ui';
 import { formatDate, formatTime } from '@/lib/rules';
 import type { CommunityEvent } from '@/lib/types';
-import { DEMO_USER, SEED_EVENTS, roomById } from '@/mocks/data';
+import { DEMO_USER, SEED_EVENTS, isSeedId, roomById } from '@/mocks/data';
 import { useDemo, useHydrated } from '@/stores/demoStore';
 import { ISU } from '@/theme/theme';
 
@@ -46,7 +46,8 @@ function DeclinedActions({ e }: { e: CommunityEvent }) {
 
 export default function DashboardPage() {
   const hydrated = useHydrated();
-  const { events, bookings, registrations, cancelRegistration, decideBooking } = useDemo();
+  const { events, bookings, registrations: allRegistrations, cancelRegistration, decideBooking } = useDemo();
+  const registrations = allRegistrations.filter((r) => !isSeedId(r.id));
 
   if (!hydrated) return <Loading />;
 
@@ -56,7 +57,14 @@ export default function DashboardPage() {
 
   return (
     <>
-      <PageBand crumbs={[{ label: 'Home', href: '/' }, { label: 'My Dashboard' }]} title={`Welcome back, ${DEMO_USER.name.split(' ')[0]}`} subtitle={DEMO_USER.role} />
+      <PageBand crumbs={[{ label: 'Home', href: '/' }, { label: 'My Dashboard' }]} title={`Welcome back, ${DEMO_USER.name.split(' ')[0]}`}
+        subtitle={DEMO_USER.role}
+        actions={
+          <Button variant="outlined" component={NextLink} href="/admin/requests" sx={{ bgcolor: '#fff' }}>
+            Org admin portal
+          </Button>
+        }
+      />
       <Box sx={{ maxWidth: 1200, mx: 'auto', px: { xs: 2, sm: 3 }, py: 4, display: 'grid', gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' }, gap: 3, alignItems: 'start' }}>
         <Panel>
           <Typography variant="h2" sx={{ mb: 2 }}>

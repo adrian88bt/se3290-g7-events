@@ -11,6 +11,8 @@ import { createJSONStorage, persist } from 'zustand/middleware';
 import {
   canMoveRequest,
   canRegister,
+  findRegistration,
+  personKeyFor,
   eventStatusAfterRoomDecision,
   initialBookingStatus,
   initialEventStatus,
@@ -20,6 +22,7 @@ import {
   validateBooking,
 } from '@/lib/rules';
 import type {
+  CheckIn,
   CommunityEvent,
   ContactRequest,
   EventCategory,
@@ -27,8 +30,18 @@ import type {
   Registration,
   RequestStatus,
   RoomBooking,
+  Station,
 } from '@/lib/types';
-import { DEMO_USER, SEED_BOOKINGS, SEED_EVENTS, SEED_REQUESTS, roomById } from '@/mocks/data';
+import {
+  DEMO_USER,
+  SEED_BOOKINGS,
+  SEED_CHECKINS,
+  SEED_EVENTS,
+  SEED_REGISTRATIONS,
+  SEED_REQUESTS,
+  SEED_STATIONS,
+  roomById,
+} from '@/mocks/data';
 
 export type Result<T> = { ok: true; value: T } | { ok: false; errors: string[] };
 
@@ -68,8 +81,12 @@ type State = {
   bookings: RoomBooking[];
   registrations: Registration[];
   requests: ContactRequest[];
+  stations: Station[];
+  checkins: CheckIn[];
   counter: number;
 };
+
+export type CheckInResult = { checkin: CheckIn; registration?: Registration; repeat: boolean };
 
 type Actions = {
   register: (eventId: string, r: Omit<Registration, 'id' | 'eventId' | 'createdAt'>) => Result<Registration>;
@@ -82,14 +99,20 @@ type Actions = {
   switchToNoRoom: (eventId: string, address: string) => void;
   sendRequest: (input: RequestInput) => ContactRequest;
   moveRequest: (id: string, to: RequestStatus, outcome?: string) => boolean;
+  /** FR-1.8, FR-1.10, FR-1.11: check in at a station by NetID, email, confirmation code, or name. */
+  checkIn: (eventId: string, stationId: string, query: string, walkIn?: boolean) => Result<CheckInResult>;
+  /** FR-1.9: add a station to an event. */
+  addStation: (eventId: string, name: string) => Station;
   reset: () => void;
 };
 
 const seed = (): State => ({
   events: SEED_EVENTS.map((e) => ({ ...e })),
   bookings: SEED_BOOKINGS.map((b) => ({ ...b })),
-  registrations: [],
+  registrations: SEED_REGISTRATIONS.map((r) => ({ ...r })),
   requests: SEED_REQUESTS.map((r) => ({ ...r })),
+  stations: SEED_STATIONS.map((x) => ({ ...x })),
+  checkins: SEED_CHECKINS.map((c) => ({ ...c })),
   counter: 10,
 });
 
@@ -255,16 +278,47 @@ export const useDemo = create<State & Actions>()(
         return true;
       },
 
+      checkIn: (eventId, stationId, query, walkIn = false) => {
+        const s = get();
+        const q = query.trim();
+        if (!q) return { ok: false, errors: ['Tap your ISU card, or type your NetID or name.'] };
+        if (!s.stations.some((x) => x.id === stationId && x.eventId === eventId)) return { ok: false, errors: ['Pick a station.'] };
+        const registration = walkIn ? undefined : findRegistration(q, eventId, s.registrations);
+        const personKey = personKeyFor(q, registration);
+        const repeat = s.checkins.some((c) => c.eventId === eventId && c.personKey === personKey);
+        const checkin: CheckIn = {
+          id: `ci-${s.counter + 1}`,
+          eventId,
+          stationId,
+          personKey,
+          displayName: registration?.name ?? q,
+          kind: registration ? 'registered' : walkIn ? 'walk_in' : 'guest',
+          at: new Date().toISOString(),
+        };
+        set({ counter: s.counter + 1, checkins: [checkin, ...s.checkins] });
+        return { ok: true, value: { checkin, registration, repeat } };
+      },
+
+      addStation: (eventId, name) => {
+        const s = get();
+        const used = s.stations.filter((x) => x.eventId === eventId).length;
+        const station: Station = { id: `st-${s.counter + 1}`, eventId, code: String.fromCharCode(65 + used), name: name.trim() || 'New station' };
+        set({ counter: s.counter + 1, stations: [...s.stations, station] });
+        return station;
+      },
+
       reset: () => set({ ...seed() }),
     }),
     {
-      name: 'bcs-demo-v1',
+      name: 'bcs-demo-v2',
       storage: createJSONStorage(() => localStorage),
-      partialize: ({ events, bookings, registrations, requests, counter }) => ({
+      partialize: ({ events, bookings, registrations, requests, stations, checkins, counter }) => ({
         events,
         bookings,
         registrations,
         requests,
+        stations,
+        checkins,
         counter,
       }),
     },

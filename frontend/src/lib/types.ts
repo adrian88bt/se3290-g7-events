@@ -125,3 +125,23 @@ export type ContactRequest = {
   outcome?: string;
   createdAt: string;
 };
+
+/** FR-1.9: a check-in station for an event (for example, Station A at the main entrance). */
+export type Station = {
+  id: string;
+  eventId: string;
+  code: string; // A, B, C…
+  name: string;
+};
+
+/** FR-1.11: every check-in records the event, the station, and the time. */
+export type CheckIn = {
+  id: string;
+  eventId: string;
+  stationId: string;
+  /** Who checked in: the registration id when matched, otherwise the guest name. */
+  personKey: string;
+  displayName: string;
+  kind: 'registered' | 'guest' | 'walk_in';
+  at: string; // ISO time
+};

@@ -12,8 +12,9 @@ import NextLink from 'next/link';
 import { useState } from 'react';
 
 import { EventCard } from '@/components/EventCard';
-import { FilterPills, Loading, PageBand, Panel, Tag, TwoColumn } from '@/components/ui';
+import { FilterPills, Loading, PackageCards, PageBand, Panel, SectionPills, ServiceTabs, Tag, TwoColumn } from '@/components/ui';
 import { type EventFilter, filterEvents, formatDate, todayIso } from '@/lib/rules';
+import { isSeedId } from '@/mocks/data';
 import { useDemo, useHydrated } from '@/stores/demoStore';
 import { ISU } from '@/theme/theme';
 
@@ -30,13 +31,14 @@ export default function EventsPage() {
   const hydrated = useHydrated();
   const [filter, setFilter] = useState<EventFilter>('all');
   const events = useDemo((s) => s.events);
-  const registrations = useDemo((s) => s.registrations);
+  const registrations = useDemo((s) => s.registrations).filter((r) => !isSeedId(r.id));
   const list = filterEvents(events, filter, todayIso());
 
   return (
     <>
+      <ServiceTabs active="Events" />
       <PageBand
-        crumbs={[{ label: 'Home', href: '/' }, { label: 'Community Events' }]}
+        crumbs={[{ label: 'Home', href: '/' }, { label: 'Services' }, { label: 'Community Events' }]}
         title={
           <>
             Community Events <Tag>Open to everyone</Tag>
@@ -48,7 +50,17 @@ export default function EventsPage() {
             Post an event
           </Button>
         }
-      />
+      >
+        <SectionPills
+          active="Overview"
+          items={[
+            { label: 'Overview', href: '/events' },
+            { label: 'Post an event', href: '/events/host' },
+            { label: 'Calendar', href: '/calendar?show=events' },
+            { label: 'Packages', href: '/events#packages' },
+          ]}
+        />
+      </PageBand>
       {!hydrated ? (
         <Loading />
       ) : (
@@ -80,6 +92,10 @@ export default function EventsPage() {
                   </MuiLink>
                 </Typography>
               </Box>
+              <Typography variant="h2" id="packages" sx={{ mt: 5, mb: 2, scrollMarginTop: 16 }}>
+                Packages for events
+              </Typography>
+              <PackageCards keys={['eventRide', 'host']} />
             </>
           }
           side={

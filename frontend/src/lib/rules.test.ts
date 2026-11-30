@@ -1,9 +1,14 @@
 import { describe, expect, it } from 'vitest';
 
-import { ORGS, ROOMS, SEED_BOOKINGS, SEED_EVENTS } from '@/mocks/data';
+import { ORGS, ROOMS, SEED_BOOKINGS, SEED_CHECKINS, SEED_EVENTS, SEED_REGISTRATIONS, SEED_STATIONS } from '@/mocks/data';
 
 import {
+  calendarItems,
   canMoveRequest,
+  checkInStats,
+  checkInsToCsv,
+  findRegistration,
+  monthGrid,
   canRegister,
   purgeClosedRequests,
   eventStatusAfterRoomDecision,
@@ -141,5 +146,47 @@ describe('contact requests (FR-1.24, FR-1.25)', () => {
     ];
     const kept = purgeClosedRequests(reqs, { old: '2026-08-01', recent: '2026-11-01' }, TODAY);
     expect(kept.map((r) => r.id)).toEqual(['recent', 'open']);
+  });
+});
+
+describe('check-in (FR-1.10 to FR-1.14)', () => {
+  it('finds a registration by NetID, email, confirmation code, or name', () => {
+    for (const q of ['mei.c', 'MEI.C@example.com', 'reg-seed-1', 'Mei Chen']) {
+      expect(findRegistration(q, 'board-game-boba', SEED_REGISTRATIONS)?.id).toBe('reg-seed-1');
+    }
+    expect(findRegistration('mei.c', 'harvest-festival', SEED_REGISTRATIONS)).toBeUndefined();
+  });
+
+  it('counts a person once across stations and filters by selected stations (FR-1.11, FR-1.12)', () => {
+    const all = checkInStats(SEED_CHECKINS);
+    expect(all.total).toBe(2);
+    expect(all.unique).toBe(1);
+    expect(checkInStats(SEED_CHECKINS, ['st-bg-b']).total).toBe(1);
+  });
+
+  it('exports check-ins as CSV with the station name (FR-1.14)', () => {
+    const csv = checkInsToCsv(SEED_CHECKINS, SEED_STATIONS).split('\n');
+    expect(csv[0]).toBe('time,station,person,type');
+    expect(csv[1]).toContain('A · Main entrance');
+    expect(csv).toHaveLength(3);
+  });
+});
+
+describe('calendar (FR-2.2)', () => {
+  it('builds Monday-first weeks that cover the month', () => {
+    const weeks = monthGrid(2026, 11); // December 2026 starts on a Tuesday
+    expect(weeks[0][0]).toBe('2026-11-30');
+    expect(weeks.every((w) => w.length === 7)).toBe(true);
+    expect(weeks.flat()).toContain('2026-12-31');
+  });
+
+  it('shows public events, shows room-only bookings as reserved, and hides pending events', () => {
+    const events = [...SEED_EVENTS, { ...SEED_EVENTS[0], id: 'pending', status: 'pending_room' as const, bookingId: 'b-x' }];
+    const bookings = [...SEED_BOOKINGS, { ...SEED_BOOKINGS[0], id: 'b-x', eventId: 'pending', date: '2026-12-20' }];
+    const items = calendarItems(events, bookings, 'all', () => 'Main Hall');
+    expect(items.some((i) => i.id === 'pending')).toBe(false);
+    expect(items.find((i) => i.id === 'b-x')?.label).toBe('Main Hall reserved');
+    expect(items.some((i) => i.id === 'b-seed-1')).toBe(false); // its event is public, so only the event shows
+    expect(calendarItems(events, bookings, 'events', () => '').every((i) => i.kind === 'event')).toBe(true);
   });
 });

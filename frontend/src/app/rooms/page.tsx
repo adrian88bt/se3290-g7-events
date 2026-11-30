@@ -11,9 +11,9 @@ import Typography from '@mui/material/Typography';
 import NextLink from 'next/link';
 import { useState } from 'react';
 
-import { Loading, PageBand, Panel, SectionTitle, Tag } from '@/components/ui';
+import { Loading, PackageCards, PageBand, Panel, SectionPills, SectionTitle, ServiceTabs, Tag } from '@/components/ui';
 import { formatDate, formatTime, todayIso } from '@/lib/rules';
-import { ROOMS } from '@/mocks/data';
+import { ROOMS, VENDORS } from '@/mocks/data';
 import { useDemo, useHydrated } from '@/stores/demoStore';
 import { ISU } from '@/theme/theme';
 
@@ -24,8 +24,9 @@ export default function RoomsPage() {
 
   return (
     <>
+      <ServiceTabs active="Rooms" />
       <PageBand
-        crumbs={[{ label: 'Home', href: '/' }, { label: 'Rooms' }]}
+        crumbs={[{ label: 'Home', href: '/' }, { label: 'Services' }, { label: 'Rooms' }]}
         title="Rooms"
         subtitle="Rent our hall and rooms for events, meetings, and celebrations. Meeting rooms book instantly; the hall and the pavilion are reviewed by the Rooms Coordinator."
         actions={
@@ -33,7 +34,17 @@ export default function RoomsPage() {
             Book a room
           </Button>
         }
-      />
+      >
+        <SectionPills
+          active="Overview"
+          items={[
+            { label: 'Overview', href: '/rooms' },
+            { label: 'Book a room', href: '/rooms/book' },
+            { label: 'Calendar', href: '/calendar?show=rooms' },
+            { label: 'Packages', href: '/rooms#packages' },
+          ]}
+        />
+      </PageBand>
       <Box sx={{ maxWidth: 1200, mx: 'auto', px: { xs: 2, sm: 3 }, py: 5 }}>
         <SectionTitle>Our rooms</SectionTitle>
         <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr', md: 'repeat(4, 1fr)' }, gap: 2 }}>
@@ -58,7 +69,27 @@ export default function RoomsPage() {
           ))}
         </Box>
 
-        <Box sx={{ mt: 6 }}>
+        <Box id="catering" sx={{ mt: 6, scrollMarginTop: 16 }}>
+          <SectionTitle>Approved caterers</SectionTitle>
+          <Typography color="text.secondary" sx={{ mb: 2 }}>
+            Add food from an approved outside vendor when you book. Vendors meet ISU food-safety requirements; you pay them directly.
+          </Typography>
+          <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: 'repeat(3, 1fr)' }, gap: 2 }}>
+            {VENDORS.filter((v) => v.approved).map((v) => (
+              <Panel key={v.id} sx={{ p: 2 }}>
+                <Typography fontWeight={700}>{v.name}</Typography>
+                <Typography fontSize={13} color="text.secondary">
+                  {v.cuisine}
+                </Typography>
+                <Typography fontSize={12} sx={{ mt: 1 }}>
+                  <strong>Contains:</strong> {v.allergens.join(', ')}
+                </Typography>
+              </Panel>
+            ))}
+          </Box>
+        </Box>
+
+        <Box id="availability" sx={{ mt: 6, scrollMarginTop: 16 }}>
           <SectionTitle>Availability by day</SectionTitle>
           <TextField
             label="Day"
@@ -108,6 +139,10 @@ export default function RoomsPage() {
               </Box>
             </Box>
           )}
+        </Box>
+        <Box id="packages" sx={{ mt: 6, scrollMarginTop: 16 }}>
+          <SectionTitle>Packages for rooms</SectionTitle>
+          <PackageCards keys={['host', 'roomCatering']} />
         </Box>
       </Box>
     </>

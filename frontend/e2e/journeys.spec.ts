@@ -6,11 +6,35 @@ const formError = (page: Page) => page.getByRole('alert').filter({ hasText: 'Ple
 // One end-to-end test per prototype journey (J1–J5). Each test starts with fresh demo data
 // because every Playwright test gets a new browser context (empty localStorage).
 
-test('home page shows the platform and links to the journeys', async ({ page }) => {
+test('home page and the Figma header: mega menus, Escape, and later pages', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Find an event');
-  await expect(page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Events' })).toBeVisible();
   await expect(page.getByRole('note', { name: 'Prototype notice' })).toContainText('Functional prototype');
+
+  const main = page.getByRole('navigation', { name: 'Main' });
+  await main.getByRole('button', { name: 'Services' }).click();
+  await expect(main.getByRole('button', { name: 'Services' })).toHaveAttribute('aria-expanded', 'true');
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('link', { name: 'Upcoming events' })).toHaveCount(0);
+
+  await main.getByRole('button', { name: 'Services' }).click();
+  await page.getByRole('link', { name: 'Browse classes' }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Classes');
+  await expect(page.getByText('Coming in a later release').first()).toBeVisible();
+  await expect(page.getByText('04 Classes, 42a–42e Class Enrollment')).toBeVisible();
+
+  await main.getByRole('button', { name: 'Organizations' }).click();
+  await page.getByRole('link', { name: 'Japanese Association' }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Japanese Association');
+});
+
+test('service tabs and section pills on the Events page', async ({ page }) => {
+  await page.goto('/events');
+  await expect(page.getByRole('navigation', { name: 'Services' }).getByRole('link', { name: 'Events' })).toHaveAttribute('aria-current', 'page');
+  await expect(page.getByRole('heading', { name: 'Packages for events' })).toBeVisible();
+  await page.getByRole('navigation', { name: 'Services' }).getByRole('link', { name: 'Rooms' }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Rooms');
+  await expect(page.getByRole('heading', { name: 'Approved caterers' })).toBeVisible();
 });
 
 test('J1: find an event and register with a shuttle seat (FR-1.7, FR-1.8)', async ({ page }) => {
@@ -131,12 +155,51 @@ test('J5: get in touch about an event, then work the request in the admin inbox 
   await expect(page.getByRole('button', { name: 'Converted · 1' })).toBeVisible();
 });
 
+test('J6: the calendar shows public events and room reservations (FR-2.2)', async ({ page }) => {
+  await page.goto('/calendar?view=list');
+  await expect(page.getByRole('link', { name: 'Winter Harvest Festival' })).toBeVisible();
+  await expect(page.getByText('Room 2 reserved')).toBeVisible();
+  await page.getByRole('button', { name: 'Events', exact: true }).click();
+  await expect(page.getByText('Room 2 reserved')).toHaveCount(0);
+  await page.getByRole('button', { name: 'Month' }).click();
+  await expect(page.getByRole('grid')).toBeVisible();
+  await expect(page.getByRole('columnheader', { name: 'Mon' })).toBeVisible();
+});
+
+test('J7: staff check-in desk and the public kiosk (FR-1.9 to FR-1.12, FR-1.20)', async ({ page }) => {
+  await page.goto('/admin/check-in');
+  await expect(page.getByRole('navigation', { name: 'Org admin' }).getByRole('link', { name: 'Check-in and stations' })).toHaveAttribute('aria-current', 'page');
+  await page.getByLabel('Find a person').fill('priya.n');
+  await page.getByRole('button', { name: 'Check in', exact: true }).click();
+  await expect(page.getByRole('status')).toContainText('Priya Nair (example) checked in (registered)');
+
+  // Mei Chen checked in twice in the demo data but counts once.
+  await expect(page.getByText('Unique people').locator('..')).toContainText('2');
+
+  await page.getByRole('link', { name: 'Open public kiosk' }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Board Game and Boba Night');
+  await expect(page.getByRole('navigation', { name: 'Main' })).toHaveCount(0);
+  await expect(page.getByText('Unique people')).toHaveCount(0);
+  await page.getByLabel('Tap your ISU card, or type your NetID or name').fill('Robin Guest');
+  await page.getByRole('button', { name: 'Check in' }).click();
+  await expect(page.getByRole('heading', { name: 'Welcome, Robin!' })).toBeVisible();
+
+  await page.getByRole('link', { name: 'Staff: exit kiosk' }).click();
+  await expect(page.getByText('Robin Guest · guest')).toBeVisible();
+});
+
 test('mobile: the menu opens and the pages fit a phone screen', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/events');
   await page.getByRole('button', { name: 'Open menu' }).click();
-  await page.getByRole('navigation', { name: 'Mobile' }).getByRole('link', { name: 'Organizations' }).click();
+  const mobile = page.getByRole('navigation', { name: 'Mobile' });
+  await mobile.getByRole('button', { name: 'Organizations' }).click();
+  await mobile.getByRole('link', { name: 'All Organizations' }).click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Organizations');
-  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
-  expect(overflow).toBeLessThanOrEqual(0);
+  for (const url of ['/organizations', '/calendar', '/admin/check-in', '/kiosk/board-game-boba']) {
+    await page.goto(url);
+    await page.waitForLoadState('networkidle');
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    expect(overflow, url).toBeLessThanOrEqual(0);
+  }
 });

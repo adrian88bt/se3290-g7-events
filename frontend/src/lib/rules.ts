@@ -11,6 +11,8 @@ import type {
   Org,
   OrgType,
   Registration,
+  CheckIn,
+  Station,
   RequestStatus,
   Room,
   RoomBooking,
@@ -228,4 +230,96 @@ export function formatTime(hhmm: string): string {
 
 export function makeRef(prefix: string, n: number): string {
   return `${prefix}-${String(n).padStart(4, '0')}`;
+}
+
+// ---------- check-in (FR-1.8 to FR-1.14, FR-1.20)
+
+/** Finds a registration by NetID (email name), email, confirmation code, or full name. */
+export function findRegistration(query: string, eventId: string, registrations: Registration[]): Registration | undefined {
+  const q = query.trim().toLowerCase();
+  if (!q) return undefined;
+  return registrations.find((r) => {
+    if (r.eventId !== eventId) return false;
+    const email = r.email.toLowerCase();
+    return email === q || email.split('@')[0] === q || r.id.toLowerCase() === q || r.name.toLowerCase().replace(' (example)', '') === q.replace(' (example)', '');
+  });
+}
+
+/** The key that makes a person count once, no matter how many stations they visit (FR-1.11). */
+export function personKeyFor(query: string, match: Registration | undefined): string {
+  return match ? match.id : `guest:${query.trim().toLowerCase()}`;
+}
+
+export type CheckInStats = { total: number; unique: number; walkIns: number; perStation: Record<string, number> };
+
+/** FR-1.12: totals for all stations or for the selected stations. */
+export function checkInStats(checkins: CheckIn[], stationIds?: string[]): CheckInStats {
+  const list = stationIds ? checkins.filter((c) => stationIds.includes(c.stationId)) : checkins;
+  const perStation: Record<string, number> = {};
+  for (const c of list) perStation[c.stationId] = (perStation[c.stationId] ?? 0) + 1;
+  return {
+    total: list.length,
+    unique: new Set(list.map((c) => c.personKey)).size,
+    walkIns: list.filter((c) => c.kind === 'walk_in').length,
+    perStation,
+  };
+}
+
+/** FR-1.14: export check-ins as CSV. */
+export function checkInsToCsv(checkins: CheckIn[], stations: Station[]): string {
+  const esc = (s: string) => (/[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s);
+  const rows = checkins.map((c) => {
+    const st = stations.find((s) => s.id === c.stationId);
+    return [c.at, st ? `${st.code} · ${st.name}` : c.stationId, c.displayName, c.kind].map(esc).join(',');
+  });
+  return ['time,station,person,type', ...rows].join('\n');
+}
+
+// ---------- calendar (FR-2.2, WBS 11.1)
+
+/** Monday-first weeks covering the month; days outside the month are included to fill the weeks. */
+export function monthGrid(year: number, month: number): string[][] {
+  const first = new Date(year, month, 1);
+  const start = new Date(first);
+  start.setDate(1 - ((first.getDay() + 6) % 7));
+  const weeks: string[][] = [];
+  const d = new Date(start);
+  do {
+    const week: string[] = [];
+    for (let i = 0; i < 7; i++) {
+      week.push(todayIso(d));
+      d.setDate(d.getDate() + 1);
+    }
+    weeks.push(week);
+  } while (d.getMonth() === month);
+  return weeks;
+}
+
+export type CalendarItem = {
+  id: string;
+  date: string;
+  start: string;
+  label: string;
+  kind: 'event' | 'room';
+  href?: string;
+};
+
+/**
+ * Items shown on the shared calendar: public events (cardinal chips) and room bookings that are not
+ * a public event (neutral "Reserved" chips, no details). Pending events stay hidden (FR-1.5).
+ */
+export function calendarItems(events: CommunityEvent[], bookings: RoomBooking[], show: 'all' | 'events' | 'rooms', roomName: (id: string) => string): CalendarItem[] {
+  const items: CalendarItem[] = [];
+  if (show !== 'rooms') {
+    for (const e of events.filter(isPublic)) {
+      items.push({ id: e.id, date: e.date, start: e.start, label: `${formatTime(e.start).replace(':00', '')} ${e.title}`, kind: 'event', href: `/events/${e.id}` });
+    }
+  }
+  if (show !== 'events') {
+    const publicBookings = new Set(events.filter(isPublic).map((e) => e.bookingId));
+    for (const b of bookings.filter((x) => x.status !== 'declined' && !publicBookings.has(x.id))) {
+      items.push({ id: b.id, date: b.date, start: b.start, label: `${roomName(b.roomId)} reserved`, kind: 'room' });
+    }
+  }
+  return items.sort((a, b) => (a.date + a.start).localeCompare(b.date + b.start));
 }

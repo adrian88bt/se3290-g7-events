@@ -92,6 +92,38 @@ test('desktop screens', async ({ page }) => {
   await shot(page, '19_requests_inbox');
 });
 
+test('navigation, calendar, and check-in screens', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('navigation', { name: 'Main' }).getByRole('button', { name: 'Services' }).click();
+  await shot(page, '22_menu_services', false);
+  await page.getByRole('link', { name: 'Browse classes' }).click();
+  await page.getByText('Not built in this prototype').waitFor();
+  await shot(page, '23_later_classes');
+
+  await page.goto('/calendar');
+  await page.getByRole('grid').waitFor();
+  // Show December 2026, the month with the demo events.
+  for (let i = 0; i < 3 && !(await page.getByRole('heading', { name: 'December 2026' }).count()); i++) {
+    await page.getByRole('button', { name: 'Next month' }).click();
+  }
+  await shot(page, '24_calendar_month');
+  await page.goto('/calendar?view=list');
+  await shot(page, '25_calendar_list');
+
+  await page.goto('/admin/check-in');
+  await page.getByLabel('Find a person').fill('priya.n');
+  await page.getByRole('button', { name: 'Check in', exact: true }).click();
+  await page.getByRole('status').waitFor();
+  await shot(page, '26_checkin_desk');
+  await page.goto('/kiosk/board-game-boba?station=st-bg-a');
+  await page.getByRole('heading', { level: 1 }).waitFor();
+  await shot(page, '27_kiosk', false);
+  await page.getByLabel('Tap your ISU card, or type your NetID or name').fill('Robin Guest');
+  await page.getByRole('button', { name: 'Check in' }).click();
+  await page.getByRole('heading', { name: 'Welcome, Robin!' }).waitFor();
+  await shot(page, '28_kiosk_done', false);
+});
+
 test('mobile screens', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/events');

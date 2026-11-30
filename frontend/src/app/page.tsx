@@ -18,9 +18,9 @@ import { ISU } from '@/theme/theme';
 const CORES = [
   { title: 'Community Events', text: 'Find and post events from student orgs, campus centers, and neighbors. Add a room only if you need one.', href: '/events', live: true },
   { title: 'Rooms', text: 'Rent our hall and rooms for events, meetings, and celebrations. Add approved outside catering.', href: '/rooms', live: true },
-  { title: 'Classes', text: 'Spanish, arts and crafts, and painting – taught by volunteers.', live: false },
-  { title: 'Transportation', text: 'Free rides from volunteer drivers – to classes, appointments, errands, and events.', live: false },
-  { title: 'Home Care', text: 'Volunteers help with yard work like raking leaves, light chores, and errands.', live: false },
+  { title: 'Classes', text: 'Spanish, arts and crafts, and painting – taught by volunteers.', href: '/later/classes', live: false },
+  { title: 'Transportation', text: 'Free rides from volunteer drivers – to classes, appointments, errands, and events.', href: '/later/transportation', live: false },
+  { title: 'Home Care', text: 'Volunteers help with yard work like raking leaves, light chores, and errands.', href: '/later/home-care', live: false },
 ];
 
 export default function HomePage() {
@@ -80,7 +80,7 @@ export default function HomePage() {
         </Container>
       </Box>
 
-      <Container maxWidth="lg" sx={{ py: 6 }}>
+      <Container maxWidth="lg" sx={{ py: 6 }} id="services">
         <SectionTitle>Our five core services</SectionTitle>
         <Typography color="text.secondary" sx={{ mb: 3 }}>
           This prototype builds Community Events and Rooms; the other services are shown for context.
@@ -99,14 +99,16 @@ export default function HomePage() {
                   Open {c.title} →
                 </MuiLink>
               ) : (
-                <Tag tone="neutral">Not in this prototype</Tag>
+                <MuiLink component={NextLink} href={c.href!} fontSize={13}>
+                  Coming in a later release →
+                </MuiLink>
               )}
             </Panel>
           ))}
         </Box>
       </Container>
 
-      <Box sx={{ bgcolor: ISU.sand, py: 6 }}>
+      <Box sx={{ bgcolor: ISU.sand, py: 6 }} id="get-involved">
         <Container maxWidth="lg">
           <SectionTitle>Get involved</SectionTitle>
           <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: 'repeat(3, 1fr)' }, gap: 2 }}>
