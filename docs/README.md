@@ -11,13 +11,14 @@ SE 3290 Group 7, Best Community Service. Folders are numbered in the order the p
 | [`05-stakeholders/`](05-stakeholders/) | Planned Features for Stakeholders | 1.5 | November 14, 2026 | A plain-language overview of planned features, who they serve, the timeline, and decisions needed from stakeholders. |
 | [`06-research/`](06-research/) | How the Student Innovation Center Hosts Events; Expedia comparison | 1.0 | November 13, 2026 | Benchmark research: the SIC's LibCal room booking and event request process (Word, PDF, Markdown), and what Expedia has that we don't (Markdown). |
 | [`07-risk/`](07-risk/) | Risk Management Deliverable | 1.0 | November 15, 2026 | Risk breakdown structure (5 categories, 15 groups), risk dictionary with 93 risks rated for probability and impact, a 3 × 3 probability impact matrix, the top ten risks with responses and owners, and a watch list. |
-| [`08-code-generation/`](08-code-generation/) | System Code Generation | 1.0 | November 30, 2026 | How the functional prototype was generated from the Prototype II design and SRS v4.3 with an AI coding agent: five journeys, architecture, requirements traceability, Figma comparison, test results, problems found, deployment, and prompts. |
-| [`archive/`](archive/) | Earlier versions (PDF) | — | — | `scope/` holds Scope v4.1–v4.8; `requirements/` holds SRS v3.1–v4.2; `prototype/` holds Working Prototype v1.0–v1.3; `stakeholders/` holds the stakeholder overview v1.0–v1.4. Scope and requirements also include the original ISU org events platform documents. |
+| [`08-code-generation/`](08-code-generation/) | System Code Generation | 1.1 | November 30, 2026 | How the functional prototype was generated from the Prototype II design and SRS v4.3 with an AI coding agent: five journeys, architecture, requirements traceability, Figma comparison, test results, problems found, deployment, and prompts. |
+| [`archive/`](archive/) | Earlier versions (PDF) | — | — | `scope/` holds Scope v4.1–v4.8; `requirements/` holds SRS v3.1–v4.2; `prototype/` holds Working Prototype v1.0–v1.3; `stakeholders/` holds the stakeholder overview v1.0–v1.4. Scope and requirements also include the original ISU org events platform documents.; `code-generation/` holds System Code Generation v1.0. |
 
 ## Version history
 
 | Date | Changes |
 |---|---|
+| November 30, 2026 | System Code Generation 1.1 and prototype v0.2 (tag `v0.2-prototype`): Figma header and menus, service tabs, admin side menu, later-release pages, calendar, and check-in. |
 | November 30, 2026 | System Code Generation 1.0 and functional prototype v0.1 (`frontend/`, tag `v0.1-prototype`). |
 | November 15, 2026 | Risk Management Deliverable 1.0: risk breakdown structure, risk dictionary (93 risks), probability impact matrix, top ten risks, and watch list. |
 | November 14, 2026 | SRS 4.3, Scope 4.9, Working Prototype 1.4, and stakeholder overview 1.5: “Get in touch” contact requests and the admin Requests inbox; organization Contact tab and private “Your membership” card; Share and embed (events widget, calendar feed, and link buttons), with embedded forms and a public data API in the backlog; Prototype II flow list rebuilt as 36 named flows. |
