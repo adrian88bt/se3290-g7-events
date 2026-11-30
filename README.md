@@ -32,8 +32,24 @@ Documents live in [`docs/`](docs/), one numbered folder per document. See [`docs
 
 Earlier versions (Scope v4.1–v4.8, SRS v3.1–v4.2, Working Prototype v1.0–v1.3, stakeholder overview v1.0–v1.4, and the ISU org events platform) are in [`docs/archive/`](docs/archive/).
 
-This repository is the **foundation**: project structure, tooling, CI, and a health check. No product
-features yet.
+## Functional prototype (v0.1)
+
+The `frontend/` app is a **functional prototype** of five Prototype II journeys, generated from the Figma
+design and the SRS (see [`docs/08-code-generation/`](docs/08-code-generation/)). It uses demo data saved in
+the browser; there is no real sign-in, database, email, or payment. Use **Reset demo data** in the top bar to
+start over.
+
+| Journey | Pages | Requirements |
+|---|---|---|
+| J1 Find and register for an event | `/events`, `/events/[id]` | FR-1.7, FR-1.8 |
+| J2 Host an Event (Pending room) | `/events/host`, `/dashboard` | FR-1.3 to FR-1.6, WBS 10.4 |
+| J3 Book a room with catering | `/rooms`, `/rooms/book` | FR-2.1 to FR-2.3, FR-2.7 to FR-2.10 |
+| J4 Organizations | `/organizations`, `/organizations/[slug]` | FR-8.1, FR-8.2, FR-8.11, FR-8.12 |
+| J5 Get in touch and Requests inbox | `/get-in-touch`, `/admin/requests` | FR-1.24, FR-1.25, BR-13 |
+
+Business rules live in `frontend/src/lib/rules.ts` and the mock service layer in
+`frontend/src/stores/demoStore.ts`, so a later release can swap in the Django API without changing the pages.
+The Django backend is still the foundation (health check only).
 
 ## Stack
 
@@ -55,10 +71,14 @@ backend/            Django project
   apps/accounts/    custom User model (set up before the first migration)
   apps/core/        health endpoint; migration enabling pgvector + btree_gist
 frontend/           Next.js app (App Router)
-  src/app/          layout, providers, home page
+  src/app/          pages (App Router): events, rooms, organizations, get-in-touch, dashboard, admin
+  src/components/   site header and footer, shared UI pieces
+  src/lib/          domain types and business rules (unit tested)
+  src/mocks/        demo data (all names are examples)
+  src/stores/       Zustand stores, including the mock service layer
   src/theme/        MUI theme with ISU brand colors
-  src/stores/       Zustand stores
-  e2e/              Playwright tests
+  e2e/              Playwright journey tests
+  scripts/          screenshot capture for the documents (npm run screens)
 deploy/helm/        Kubernetes chart (placeholder)
 docs/               project documents, one numbered folder each (see docs/README.md)
 .github/workflows/  GitHub Actions CI (mirrors .gitlab-ci.yml)
@@ -74,7 +94,7 @@ cp .env.example .env
 docker compose up --build
 ```
 
-- Frontend: http://localhost:3000 (shows "API: online" when the backend is reachable)
+- Frontend: http://localhost:3000
 - API health: http://localhost:8000/api/v1/health/
 - API docs (Swagger): http://localhost:8000/api/v1/docs/
 - Django admin: http://localhost:8000/admin/ (create a user with `docker compose exec backend python manage.py createsuperuser`)
@@ -96,6 +116,8 @@ cd frontend
 npm ci
 npm run dev
 ```
+
+The prototype does not need the backend: `cd frontend && npm ci && npm run dev` is enough.
 
 ## Checks
 

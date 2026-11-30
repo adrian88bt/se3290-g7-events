@@ -33,3 +33,6 @@ Thumbs.db
 desktop.ini
 .vscode/
 .idea/
+
+# Screenshot output from npm run screens
+frontend/screens/
