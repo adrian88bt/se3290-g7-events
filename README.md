@@ -35,6 +35,8 @@ Earlier versions (Scope v4.1–v4.8, SRS v3.1–v4.2, Working Prototype v1.0–v
 
 ## Functional prototype (v0.2)
 
+**Live:** https://se3290-g7-events.vercel.app (Vercel; redeploy with `npx vercel deploy --prod` in `frontend/`). To run the end-to-end tests against it: `BASE_URL=https://se3290-g7-events.vercel.app npx playwright test`.
+
 The `frontend/` app is a **functional prototype** of seven Prototype II journeys, with the Figma header and menus, generated from the Figma
 design and the SRS (see [`docs/08-code-generation/`](docs/08-code-generation/)). It uses demo data saved in
 the browser; there is no real sign-in, database, email, or payment. Use **Reset demo data** in the top bar to

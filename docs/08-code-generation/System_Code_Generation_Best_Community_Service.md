@@ -10,7 +10,7 @@ toc-title: "Contents"
 
 | Version | Date | Changes | Author |
 |---|---|---|---|
-| 1.2 | December 2, 2026 | Adds screenshots of the build, test, and deployment steps (section 6.1 and section 8.1). All checks were run again on December 2. Records the passing CI run for version 1.1, the Docker Compose deployment, and problem #15. Lists what is in the Canvas ZIP file (section 8.2). | Group 7 |
+| 1.2 | December 2, 2026 | Publishes the prototype on Vercel at https://se3290-g7-events.vercel.app; the 11 end-to-end tests pass against the live site. Adds screenshots of the build, test, and deployment steps (sections 6.1, 8.1, and 8.2). All checks were run again on December 2. Records the passing CI run for version 1.1, the Docker Compose deployment, and problem #15. Lists what is in the Canvas ZIP file (section 8.3). | Group 7 |
 | 1.1 | November 30, 2026 | Prototype v0.2. The header now matches the Figma mega menus. Adds service tabs and section pills, the org admin side menu, "Coming in a later release" pages for unbuilt screens, and two journeys: J6 calendar and J7 check-in. Traceability now covers 27 requirements, and the Must count from version 1.0 is corrected (18, not 19). Adds new figures, tests, and problems found. | Group 7 |
 | 1.0 | November 30, 2026 | First release: functional prototype v0.1 (five journeys), generation method, traceability, test results, and deployment. | Group 7 |
 
@@ -28,7 +28,7 @@ The prototype is not production code. It runs in the browser with **demo data** 
 |---|---|
 | Repository | github.com/adrian88bt/se3290-g7-events (folder `frontend/`) |
 | Commit | `3557dd5` (tag `v0.2-prototype`); version 1.0 described `2e34e4b` (tag `v0.1-prototype`) |
-| Live prototype | Vercel (see section 8) |
+| Live prototype | https://se3290-g7-events.vercel.app (Vercel; see section 8) |
 | Generated code | 34 files, about 5,800 lines: 3,006 in pages, 811 in components, 598 in business rules and navigation, 374 in demo data, 358 in the store, and 686 in tests and scripts |
 | Checks | 36 unit tests and 11 end-to-end tests pass; lint, type check, and production build pass |
 
@@ -250,6 +250,7 @@ All checks ran on November 30, 2026, and again on December 2, 2026, on Windows 1
 | End-to-end tests | `npm run test:e2e` (Chromium) | **11 of 11 pass** (15.3 s on November 30; 16.1 s on December 2) |
 | Phone layout | e2e test at 390 × 844 on 4 pages | Pass: no sideways scrolling; the menu works |
 | Screenshot review | `npm run screens` (28 screens) | Reviewed against Figma (section 5) |
+| Live site | `BASE_URL=https://se3290-g7-events.vercel.app npx playwright test` | **11 of 11 pass** against the Vercel deployment in 18.1 s (Figure 19) |
 | GitHub Actions CI | Push to `main` | Version 1.0 (`2e34e4b`): pass in frontend, backend, and e2e jobs (run 46470388393). Version 1.1 (`e8d82e7`): pass in all three jobs (run 46476825303, 3 min 13 s). |
 
 ### 6.1 Build and test screenshots
@@ -315,7 +316,7 @@ These are the places where the agent's output was wrong or incomplete, and how e
 | 12 | A kiosk test looked for "BEST COMMUNITY SERVICE" to prove the menu was hidden, but the kiosk's own "Best Community Service" label matched it. | Test failure | The test checks that the main navigation is absent. |
 | 13 | Filtering inside a Zustand selector returns a new list on every render, which can cause an endless re-render loop. | Agent's own review | The page selects the whole list and filters it outside the selector. |
 | 14 | The version 1.0 traceability summary said 19 Must requirements; the table had 18. | Recount for version 1.1 | Corrected in section 4. |
-| 15 | The Playwright test server runs `next start`, but the build uses `output: 'standalone'`. Next.js warns that the two do not match (Figure 14). The tests still pass because `next start` falls back to the normal build output. | Re-running the tests for this version | Not fixed yet. Next step: have Playwright start `node .next/standalone/server.js` after copying the static files, or drop `standalone` if Vercel stays the host. |
+| 15 | The Playwright test server runs `next start`, but the build uses `output: 'standalone'`. Next.js warns that the two do not match (Figure 14). The tests still pass because `next start` falls back to the normal build output. | Re-running the tests for this version | Not fixed yet. The Vercel deployment does not use `next start`, so it is not affected. Next step: drop `standalone` now that Vercel is the host, or have Playwright start `node .next/standalone/server.js`. |
 
 **Lesson:** the automated tests found the functional problems (#1, #10, #11). The screenshot comparison found the brand problem (#5). The human review found the biggest gap (#9). None of these would have shown up from reading the generated code alone, which is why the guide asks for runnable checks, a visual comparison, and a person who approves the plan.
 
@@ -323,18 +324,30 @@ These are the places where the agent's output was wrong or incomplete, and how e
 
 | Item | Value |
 |---|---|
-| Platform | Vercel (free Hobby plan), connected to the GitHub repository |
+| Platform | Vercel (free Hobby plan), project `se3290-g7-events` |
 | Project root | `frontend` |
 | Build command | `npm run build` (Next.js, detected automatically) |
 | Environment variables | None needed |
-| Live URL | Not yet published. The group must approve a public link first; the Docker deployment below is the tested one |
+| Live URL | **https://se3290-g7-events.vercel.app** (deployed December 2, 2026, deployment `dpl_BKLpmozPjAzkRyfYtxL5yvYD61YR`) |
 | Visibility | Public link; demo data only, so no personal data is exposed |
-| Redeploy | Every push to `main` deploys automatically |
+| Redeploy | Run `npx vercel deploy --prod` in `frontend/`. The project is not connected to GitHub yet, so a push does not deploy; `vercel git connect` turns that on |
 | Roll back | Vercel dashboard › Deployments › an earlier deployment › "Promote to Production" |
 
-### 8.1 Docker Compose deployment (tested)
+### 8.1 Vercel deployment (live)
 
-The repository's `docker-compose.yml` starts the whole development stack: PostgreSQL 17, Redis 7, the Django API on port 8000, and the prototype on port 3000. This is the deployment we ran and tested on December 2, 2026.
+We deployed the `frontend` folder with the Vercel CLI. Vercel detected Next.js, ran `npm run build` on its own build machine (1 min 12 s), and published it at the production URL. Every page we checked answers with HTTP 200. We then ran the same 11 end-to-end tests against the live site instead of a local server (Playwright reads `BASE_URL`), and all of them pass.
+
+![Figure 16. Deployment: `vercel deploy --prod` publishes the build; `vercel inspect` shows it Ready in production with the alias se3290-g7-events.vercel.app; each page returns HTTP 200.](images/ev_vercel.png)
+
+![Figure 17. The live prototype at https://se3290-g7-events.vercel.app.](images/ev_vercel_home.png)
+
+![Figure 18. The live Calendar page for December 2026, with the demo events and a room reservation.](images/ev_vercel_calendar.png)
+
+![Figure 19. Testing the deployment: all 11 end-to-end tests pass against the live Vercel site.](images/ev_e2e_live.png)
+
+### 8.2 Docker Compose deployment (local stack)
+
+The repository's `docker-compose.yml` starts the whole development stack: PostgreSQL 17, Redis 7, the Django API on port 8000, and the prototype on port 3000. We ran it on December 2, 2026. Use it to work on the prototype and the API together on one computer.
 
 | Container | Image | Port |
 |---|---|---|
@@ -343,15 +356,15 @@ The repository's `docker-compose.yml` starts the whole development stack: Postgr
 | `se3290-g7-events-db-1` | `pgvector/pgvector:pg17` (health-checked) | 5432 |
 | `se3290-g7-events-redis-1` | `redis:7-alpine` | 6379 |
 
-![Figure 16. Deployment: `docker compose up -d` starts the stack, `docker compose ps` shows all four containers up (the database healthy), and the frontend log shows the Events page served with status 200.](images/ev_docker.png)
+![Figure 20. Deployment: `docker compose up -d` starts the stack, `docker compose ps` shows all four containers up (the database healthy), and the frontend log shows the Events page served with status 200.](images/ev_docker.png)
 
-![Figure 17. The deployed prototype at http://localhost:3000, served by the frontend container.](images/ev_docker_home.png)
+![Figure 21. The prototype at http://localhost:3000, served by the frontend container.](images/ev_docker_home.png)
 
-![Figure 18. The Events page from the same container, with the service tabs and section pills.](images/ev_docker_events.png)
+![Figure 22. The Events page from the same container, with the service tabs and section pills.](images/ev_docker_events.png)
 
 **Problem found while deploying:** the first `docker compose up` failed with "ports are not available: … 0.0.0.0:3000 … Only one usage of each socket address". A `next start` server from an earlier local test was still using port 3000. Stopping it fixed the error. Only one server can use port 3000 at a time, so stop the Docker frontend (`docker compose stop frontend`) before running the Playwright tests, or the other way round.
 
-### 8.2 What is in the ZIP file
+### 8.3 What is in the ZIP file
 
 The Canvas ZIP file is the repository's `main` branch on December 2, 2026 (the commit that adds this version of the document), made with `git archive`. It holds only files tracked in Git, so it leaves out `node_modules`, build output, test reports, and the local `.env` file.
 
@@ -366,7 +379,7 @@ The Canvas ZIP file is the repository's `main` branch on December 2, 2026 (the c
 
 To run it from the ZIP file: unzip it, copy `.env.example` to `.env`, and run `docker compose up`, or use the commands below.
 
-### 8.3 Run it locally
+### 8.4 Run it locally
 
 
 
@@ -381,23 +394,23 @@ npm run build && npx playwright install chromium && npm run test:e2e
 
 ## 9. Screens
 
-![Figure 19. Home.](images/01_home.png)
+![Figure 23. Home.](images/01_home.png)
 
-![Figure 20. Host an Event, step 2: "Where is it?" with the Main Hall (needs review).](images/05_host_where.png)
+![Figure 24. Host an Event, step 2: "Where is it?" with the Main Hall (needs review).](images/05_host_where.png)
 
-![Figure 21. After submitting: the event is saved as "Pending room".](images/06_host_pending.png)
+![Figure 25. After submitting: the event is saved as "Pending room".](images/06_host_pending.png)
 
-![Figure 22. Dashboard: the pending event and the demo Rooms Coordinator box.](images/07_dashboard_pending.png)
+![Figure 26. Dashboard: the pending event and the demo Rooms Coordinator box.](images/07_dashboard_pending.png)
 
-![Figure 23. Room booking error: the booking rules in action.](images/11_book_error.png)
+![Figure 27. Room booking error: the booking rules in action.](images/11_book_error.png)
 
-![Figure 24. Asian Student Union page with the private "Your membership" card.](images/15_org_asu.png)
+![Figure 28. Asian Student Union page with the private "Your membership" card.](images/15_org_asu.png)
 
-![Figure 25. A "Coming in a later release" page: Classes, with its Figma frames and requirements.](images/23_later_classes.png)
+![Figure 29. A "Coming in a later release" page: Classes, with its Figma frames and requirements.](images/23_later_classes.png)
 
-![Figure 26. The kiosk after a check-in (32b).](images/28_kiosk_done.png)
+![Figure 30. The kiosk after a check-in (32b).](images/28_kiosk_done.png)
 
-![Figure 27. Phone layout (390 pixels): Events and an organization page.](images/mobile_pair.png)
+![Figure 31. Phone layout (390 pixels): Events and an organization page.](images/mobile_pair.png)
 
 ## 10. Known gaps and next steps
 
@@ -428,6 +441,9 @@ npm run build && npx playwright install chromium && npm run test:e2e
 | 4 | "Give me a local host." | Started the production build on http://localhost:3000 and checked that every page responded. |
 | 5 | "I don't see the subheaders at all or all the Figma screens. Is that intentional?" | Explained that the header menus, sub-navigation, and most screens had been cut, and recommended what to add before Thursday. |
 | 6 | "Go ahead and do the recommendations." | Read the header, calendar, kiosk, and check-in desk frames. Built the Figma header, service tabs, admin side menu, later-release pages, the calendar, and check-in. Added tests, fixed failures, and wrote version 1.1. |
+| 7 | "I just got this error when I ran the docker compose" (port 3000 already in use) | Found that its own `next start` server from request 4 still held port 3000, stopped it, and explained how to rerun `docker compose up`. |
+| 8 | Pasted the Canvas requirements: a document with tables, summaries, agent outputs, and screenshots of building, deployment, and testing; and a ZIP file of the repository. | Ran every check again, captured the terminal and browser output as screenshots, added sections 6.1 and 8.2, and made the ZIP file with `git archive`. |
+| 9 | Ran `npx vercel login`. | Deployed `frontend/` to Vercel production, checked each page, ran the 11 end-to-end tests against the live site, and wrote version 1.2 of this document. |
 
 ### A.2 Filled-in prompt templates (to repeat with OpenCode)
 
