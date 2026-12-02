@@ -2,7 +2,7 @@
 title: "System Code Generation"
 subtitle: "Best Community Service Platform"
 author: "Group 7 · Adrian Thongsavath, Cai Chen, Miray Hirabayashi, Winson Vetsavong"
-date: "Version 1.1 · November 30, 2026 · Functional prototype generated from the Prototype II design and SRS v4.3"
+date: "Version 1.2 · December 2, 2026 · Functional prototype generated from the Prototype II design and SRS v4.3"
 toc-title: "Contents"
 ---
 
@@ -10,6 +10,7 @@ toc-title: "Contents"
 
 | Version | Date | Changes | Author |
 |---|---|---|---|
+| 1.2 | December 2, 2026 | Adds screenshots of the build, test, and deployment steps (section 6.1 and section 8.1). All checks were run again on December 2. Records the passing CI run for version 1.1, the Docker Compose deployment, and problem #15. Lists what is in the Canvas ZIP file (section 8.2). | Group 7 |
 | 1.1 | November 30, 2026 | Prototype v0.2. The header now matches the Figma mega menus. Adds service tabs and section pills, the org admin side menu, "Coming in a later release" pages for unbuilt screens, and two journeys: J6 calendar and J7 check-in. Traceability now covers 27 requirements, and the Must count from version 1.0 is corrected (18, not 19). Adds new figures, tests, and problems found. | Group 7 |
 | 1.0 | November 30, 2026 | First release: functional prototype v0.1 (five journeys), generation method, traceability, test results, and deployment. | Group 7 |
 
@@ -238,20 +239,35 @@ The figures put each Figma frame next to the built page at the same width (1,440
 
 ## 6. Test results
 
-All checks ran on November 30, 2026, on Windows 11 with Node 24, on the code at commit `3557dd5`. GitHub Actions runs the same frontend checks on every push.
+All checks ran on November 30, 2026, and again on December 2, 2026, on Windows 11 with Node 24.20 and npm 11.19, on the code at commit `3557dd5` (the December run used `e8d82e7`, which only adds documents). GitHub Actions runs the same checks on every push.
 
 | Check | Command | Result |
 |---|---|---|
 | Lint | `npm run lint` | Pass, no warnings |
 | Type check | `npm run typecheck` | Pass |
 | Unit tests | `npm test` | **36 of 36 pass** (4 files) |
-| Production build | `npm run build` | Pass; 16 routes |
-| End-to-end tests | `npm run test:e2e` (Chromium) | **11 of 11 pass** in 15.3 s |
+| Production build | `npm run build` | Pass; 16 routes, 14 static pages |
+| End-to-end tests | `npm run test:e2e` (Chromium) | **11 of 11 pass** (15.3 s on November 30; 16.1 s on December 2) |
 | Phone layout | e2e test at 390 × 844 on 4 pages | Pass: no sideways scrolling; the menu works |
 | Screenshot review | `npm run screens` (28 screens) | Reviewed against Figma (section 5) |
-| GitHub Actions CI | Push to `main` | Version 1.0 (`2e34e4b`): pass in frontend, backend, and e2e jobs (run 46470388393). Version 1.1: see the Actions tab. |
+| GitHub Actions CI | Push to `main` | Version 1.0 (`2e34e4b`): pass in frontend, backend, and e2e jobs (run 46470388393). Version 1.1 (`e8d82e7`): pass in all three jobs (run 46476825303, 3 min 13 s). |
 
-**End-to-end tests:**
+### 6.1 Build and test screenshots
+
+These screenshots were taken on December 2, 2026. Each shows the real terminal output of the command; only the window frame was added.
+
+![Figure 11. Build step 1: tool versions, lint, and type check. Both exit with no errors or warnings.](images/ev_checks.png)
+
+![Figure 12. Build step 2: the production build compiles and lists the 16 routes.](images/ev_build.png)
+
+![Figure 13. Testing: 36 unit tests pass in 4 files (business rules, the demo store, and the API status checks).](images/ev_unit.png)
+
+![Figure 14. Testing: all 11 end-to-end tests pass in Chromium. The warning on the first line is problem #15 in section 7.](images/ev_e2e.png)
+
+![Figure 15. Testing: GitHub Actions. The last five pushes pass; run 46476825303 (version 1.1) passes the frontend, backend, and e2e jobs.](images/ev_ci.png)
+
+### 6.2 What the end-to-end tests prove
+
 
 | Test | What it proves |
 |---|---|
@@ -299,6 +315,7 @@ These are the places where the agent's output was wrong or incomplete, and how e
 | 12 | A kiosk test looked for "BEST COMMUNITY SERVICE" to prove the menu was hidden, but the kiosk's own "Best Community Service" label matched it. | Test failure | The test checks that the main navigation is absent. |
 | 13 | Filtering inside a Zustand selector returns a new list on every render, which can cause an endless re-render loop. | Agent's own review | The page selects the whole list and filters it outside the selector. |
 | 14 | The version 1.0 traceability summary said 19 Must requirements; the table had 18. | Recount for version 1.1 | Corrected in section 4. |
+| 15 | The Playwright test server runs `next start`, but the build uses `output: 'standalone'`. Next.js warns that the two do not match (Figure 14). The tests still pass because `next start` falls back to the normal build output. | Re-running the tests for this version | Not fixed yet. Next step: have Playwright start `node .next/standalone/server.js` after copying the static files, or drop `standalone` if Vercel stays the host. |
 
 **Lesson:** the automated tests found the functional problems (#1, #10, #11). The screenshot comparison found the brand problem (#5). The human review found the biggest gap (#9). None of these would have shown up from reading the generated code alone, which is why the guide asks for runnable checks, a visual comparison, and a person who approves the plan.
 
@@ -310,12 +327,48 @@ These are the places where the agent's output was wrong or incomplete, and how e
 | Project root | `frontend` |
 | Build command | `npm run build` (Next.js, detected automatically) |
 | Environment variables | None needed |
-| Live URL | Added when the deployment is approved and published |
+| Live URL | Not yet published. The group must approve a public link first; the Docker deployment below is the tested one |
 | Visibility | Public link; demo data only, so no personal data is exposed |
 | Redeploy | Every push to `main` deploys automatically |
 | Roll back | Vercel dashboard › Deployments › an earlier deployment › "Promote to Production" |
 
-**Run it locally:**
+### 8.1 Docker Compose deployment (tested)
+
+The repository's `docker-compose.yml` starts the whole development stack: PostgreSQL 17, Redis 7, the Django API on port 8000, and the prototype on port 3000. This is the deployment we ran and tested on December 2, 2026.
+
+| Container | Image | Port |
+|---|---|---|
+| `se3290-g7-events-frontend-1` | `node:22-alpine` (runs `npm ci && npm run dev`) | 3000 |
+| `se3290-g7-events-backend-1` | built from `backend/` (Django) | 8000 |
+| `se3290-g7-events-db-1` | `pgvector/pgvector:pg17` (health-checked) | 5432 |
+| `se3290-g7-events-redis-1` | `redis:7-alpine` | 6379 |
+
+![Figure 16. Deployment: `docker compose up -d` starts the stack, `docker compose ps` shows all four containers up (the database healthy), and the frontend log shows the Events page served with status 200.](images/ev_docker.png)
+
+![Figure 17. The deployed prototype at http://localhost:3000, served by the frontend container.](images/ev_docker_home.png)
+
+![Figure 18. The Events page from the same container, with the service tabs and section pills.](images/ev_docker_events.png)
+
+**Problem found while deploying:** the first `docker compose up` failed with "ports are not available: … 0.0.0.0:3000 … Only one usage of each socket address". A `next start` server from an earlier local test was still using port 3000. Stopping it fixed the error. Only one server can use port 3000 at a time, so stop the Docker frontend (`docker compose stop frontend`) before running the Playwright tests, or the other way round.
+
+### 8.2 What is in the ZIP file
+
+The Canvas ZIP file is the repository's `main` branch on December 2, 2026 (the commit that adds this version of the document), made with `git archive`. It holds only files tracked in Git, so it leaves out `node_modules`, build output, test reports, and the local `.env` file.
+
+| Folder | Contents |
+|---|---|
+| `frontend/` | The generated prototype: `src/` (pages, components, rules, demo data, store), `e2e/` tests, the screenshot script, and its configuration |
+| `backend/` | The Django API foundation: settings, the accounts and core apps, a health check at `/api/v1/health/`, and API docs at `/api/v1/docs/` |
+| `deploy/helm/` | A Helm chart for a later Kubernetes deployment (not used by the prototype) |
+| `docs/` | All Group 7 deliverables, including this document in `08-code-generation/` |
+| `.github/workflows/` | The CI pipeline (frontend, backend, and e2e jobs) |
+| `docker-compose.yml`, `.env.example`, `README.md` | Running the stack and setup steps |
+
+To run it from the ZIP file: unzip it, copy `.env.example` to `.env`, and run `docker compose up`, or use the commands below.
+
+### 8.3 Run it locally
+
+
 
 ```sh
 git clone https://github.com/adrian88bt/se3290-g7-events.git
@@ -328,23 +381,23 @@ npm run build && npx playwright install chromium && npm run test:e2e
 
 ## 9. Screens
 
-![Figure 11. Home.](images/01_home.png)
+![Figure 19. Home.](images/01_home.png)
 
-![Figure 12. Host an Event, step 2: "Where is it?" with the Main Hall (needs review).](images/05_host_where.png)
+![Figure 20. Host an Event, step 2: "Where is it?" with the Main Hall (needs review).](images/05_host_where.png)
 
-![Figure 13. After submitting: the event is saved as "Pending room".](images/06_host_pending.png)
+![Figure 21. After submitting: the event is saved as "Pending room".](images/06_host_pending.png)
 
-![Figure 14. Dashboard: the pending event and the demo Rooms Coordinator box.](images/07_dashboard_pending.png)
+![Figure 22. Dashboard: the pending event and the demo Rooms Coordinator box.](images/07_dashboard_pending.png)
 
-![Figure 15. Room booking error: the booking rules in action.](images/11_book_error.png)
+![Figure 23. Room booking error: the booking rules in action.](images/11_book_error.png)
 
-![Figure 16. Asian Student Union page with the private "Your membership" card.](images/15_org_asu.png)
+![Figure 24. Asian Student Union page with the private "Your membership" card.](images/15_org_asu.png)
 
-![Figure 17. A "Coming in a later release" page: Classes, with its Figma frames and requirements.](images/23_later_classes.png)
+![Figure 25. A "Coming in a later release" page: Classes, with its Figma frames and requirements.](images/23_later_classes.png)
 
-![Figure 18. The kiosk after a check-in (32b).](images/28_kiosk_done.png)
+![Figure 26. The kiosk after a check-in (32b).](images/28_kiosk_done.png)
 
-![Figure 19. Phone layout (390 pixels): Events and an organization page.](images/mobile_pair.png)
+![Figure 27. Phone layout (390 pixels): Events and an organization page.](images/mobile_pair.png)
 
 ## 10. Known gaps and next steps
 
